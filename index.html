@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
+            color-scheme: dark;
             --bg: #0b0b0d;
             --panel: #141417;
             --panel2: #1b1b20;
@@ -519,6 +520,26 @@
                 gap: 8px
             }
         }
+
+        /* Keep native form controls and their icons visible on the dark theme. */
+        input[type="date"] {
+            color-scheme: dark
+        }
+
+            input[type="date"]::-webkit-calendar-picker-indicator {
+                filter: invert(1);
+                opacity: 1;
+                cursor: pointer
+            }
+
+        select {
+            color-scheme: dark
+        }
+
+            select option {
+                background: #141417;
+                color: #f5f2ec
+            }
     </style>
 </head>
 <body>
@@ -567,95 +588,90 @@
     <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© <span id="year"></span> MODERN SALON. All rights reserved.</span><span>Premium grooming, thoughtfully scheduled. · <a class="admin-link" href="#" id="footerAdmin">Staff login</a></span></div></footer>
 
     <script>
-        /* CONFIG: paste your deployed Apps Script Web App URL below. */
-        // IMPORTANT: Paste the deployed Apps Script Web App URL ending in /exec here.
-        // Do NOT paste the Google Sheets URL or the script.googleusercontent.com redirect URL.
+/* CONFIG: paste your deployed Apps Script Web App URL below. */
+// IMPORTANT: Paste the deployed Apps Script Web App URL ending in /exec here.
+// Do NOT paste the Google Sheets URL or the script.googleusercontent.com redirect URL.
 const API_URL = "https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec";
-        const $ = id => document.getElementById(id);
-        const state = { services: [], barbers: [], slots: [], token: sessionStorage.getItem('ms_admin_token') || '', tab: 'appointments', appointments: [] };
-        const money = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n) || 0);
-        const dateISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        function api(action, data = {}) {
-            if (API_URL.startsWith('PASTE_')) return Promise.reject(new Error('Setup needed: paste your Apps Script Web App URL ending in /exec into API_URL in index.html. Do not paste the Google Sheet URL.'));
-            if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL.trim())) {
-                return Promise.reject(new Error('Invalid API_URL. Use the Apps Script Web App URL that starts https://script.google.com/macros/s/ and ends /exec.'));
-            }
-            return fetch(API_URL.trim(), {
-                method: 'POST',
-                // text/plain avoids a browser CORS preflight for this Apps Script endpoint.
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action, ...data }),
-                redirect: 'follow'
-            }).then(async r => {
-                const raw = await r.text();
-                let result;
-                try { result = JSON.parse(raw); }
-                catch (_) { throw new Error('Apps Script did not return JSON. Check deployment access (Anyone), /exec URL, and Apps Script execution log.'); }
-                if (!r.ok || !result.ok) throw new Error(result.error || `API request failed (${r.status})`);
-                return result.data;
-            }).catch(err => {
-                if (err instanceof TypeError) throw new Error('Could not reach Apps Script. Check the /exec URL and browser console for a CORS/network error. If CORS is blocked, the Apps Script backend must be updated to support the GitHub Pages frontend.');
-                throw err;
-            });
-        }
-        function showStatus(el, msg, error = false) { el.textContent = msg; el.classList.toggle('error', error); el.style.display = 'block' }
-        function localWhatsApp(number, message) { const n = (number || '').replace(/\D/g, ''); if (!n) return; window.open(`https://wa.me/${n}?text=${encodeURIComponent(message)}`, '_blank') }
-        async function init() {
-            $('year').textContent = new Date().getFullYear();
-            $('bookingDate').min = dateISO(new Date()); $('bookingDate').value = dateISO(new Date());
-            $('adminOpen').onclick = $('footerAdmin').onclick = e => { e.preventDefault(); $('publicView').classList.add('hidden'); $('adminView').style.display = 'block'; window.scrollTo(0, 0) };
-            $('serviceId').onchange = loadSlots; $('bookingDate').onchange = loadSlots; $('barberId').onchange = loadSlots;
-            $('bookingForm').onsubmit = submitBooking; $('loginBtn').onclick = login; $('logoutBtn').onclick = logout;
-            document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-            try { const d = await api('publicInit'); state.services = d.services || []; state.barbers = d.barbers || []; renderServices(); renderSelects(); $('salonContact').textContent = d.settings?.phone ? `Salon contact: ${d.settings.phone}` : ''; } catch (e) { $('servicesGrid').innerHTML = '<div class="service">Connect the Google Apps Script backend to load the salon menu.</div>'; console.warn(e) }
-        }
-        function renderServices() {
-            $('servicesGrid').innerHTML = state.services.map(s => `<div class="service"><div class="eyebrow">${esc(s.category || 'GROOMING')}</div><h3>${esc(s.name)}</h3><div class="duration">${Number(s.duration)} minutes</div><div class="price">${money(s.price)}</div></div>`).join('') || '<div class="service">Services will appear here.</div>';
-        }
-        function renderSelects() {
-            $('serviceId').innerHTML = '<option value="">Choose a service</option>' + state.services.map(s => `<option value="${esc(s.id)}">${esc(s.name)} · ${money(s.price)} · ${s.duration} min</option>`).join('');
-            $('barberId').innerHTML = '<option value="ANY">Any available barber</option>' + state.barbers.filter(b => String(b.active) !== 'false').map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
-        }
-        async function loadSlots() {
-            const serviceId = $('serviceId').value, date = $('bookingDate').value, barberId = $('barberId').value;
-            $('selectedTime').value = ''; if (!serviceId || !date) { $('slots').innerHTML = '<span class="note">Select a service and date first.</span>'; return }
-            $('slots').innerHTML = '<span class="note">Checking availability…</span>';
-            try {
-                const d = await api('availability', { serviceId, date, barberId }); state.slots = d.slots || []; $('slots').innerHTML = state.slots.map(s => `<button type="button" class="slot" data-time="${esc(s.time)}" ${s.available ? '' : 'disabled'}>${esc(s.label || s.time)}</button>`).join('') || '<span class="note">No slots available for this date.</span>';
-                document.querySelectorAll('.slot:not(:disabled)').forEach(b => b.onclick = () => { document.querySelectorAll('.slot').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); $('selectedTime').value = b.dataset.time });
-            } catch (e) { $('slots').innerHTML = `<span class="note">${esc(e.message)}</span>` }
-        }
-        async function submitBooking(e) {
-            e.preventDefault(); const time = $('selectedTime').value; if (!time) { showStatus($('bookingStatus'), 'Please select an available time slot.', true); return }
-            const phone = $('customerPhone').value.replace(/\D/g, ''); if (!/^[6-9]\d{9}$/.test(phone)) { showStatus($('bookingStatus'), 'Enter a valid 10-digit Indian mobile number.', true); return }
-            const payload = { serviceId: $('serviceId').value, date: $('bookingDate').value, time, barberId: $('barberId').value, name: $('customerName').value.trim(), phone, notes: $('customerNotes').value.trim() };
-            $('bookBtn').disabled = true; $('bookBtn').textContent = 'Saving…';
-            try { const d = await api('createBooking', payload); showStatus($('bookingStatus'), `Booking confirmed! Reference: ${d.bookingId}. Assigned barber: ${d.barberName}. Please save this reference.`); $('bookingForm').reset(); $('bookingDate').value = dateISO(new Date()); $('selectedTime').value = ''; await loadSlots(); if (d.whatsappNumber) localWhatsApp(d.whatsappNumber, `Hello Modern Salon, my appointment is confirmed. Booking ID: ${d.bookingId}. Service: ${d.serviceName}. Date: ${d.date}, Time: ${d.time}. Barber: ${d.barberName}.`); }
-            catch (err) { showStatus($('bookingStatus'), err.message, true); await loadSlots() }
-            finally { $('bookBtn').disabled = false; $('bookBtn').textContent = 'Confirm booking' }
-        }
-        async function login() {
-            try { const d = await api('adminLogin', { pin: $('adminPin').value }); state.token = d.token; sessionStorage.setItem('ms_admin_token', d.token); $('loginPanel').classList.add('hidden'); $('dashboard').classList.remove('hidden'); await loadAdmin() } catch (e) { showStatus($('loginStatus'), e.message, true) }
-        }
-        async function logout() { try { await api('adminLogout', { token: state.token }) } catch (e) { } state.token = ''; sessionStorage.removeItem('ms_admin_token'); $('dashboard').classList.add('hidden'); $('loginPanel').classList.remove('hidden') }
-        async function admin(action, data = {}) { return api(action, { ...data, token: state.token }) }
-        async function loadAdmin() { try { const d = await admin('dashboard'); $('sToday').textContent = d.todayCount; $('sPending').textContent = d.pendingCount; $('sCompleted').textContent = d.completedCount; $('sRevenue').textContent = money(d.todayRevenue); await switchTab(state.tab) } catch (e) { if (/session|token|login/i.test(e.message)) logout(); else alert(e.message) } }
-        async function switchTab(tab) {
-            state.tab = tab; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab)); const el = $('tabContent'); el.innerHTML = '<p class="muted">Loading…</p>';
-            try {
-                if (tab === 'appointments') {
-                    const d = await admin('listAppointments', { dateFrom: dateISO(new Date(Date.now() - 7 * 86400000)), dateTo: dateISO(new Date(Date.now() + 30 * 86400000)) }); state.appointments = d.appointments || []; el.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Appointments</h3><button class="btn small" onclick="loadAdmin()">Refresh</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Date / Time</th><th>Barber</th><th>Status</th><th>Actions</th></tr></thead><tbody>${state.appointments.map(a => `<tr><td>${esc(a.id)}</td><td>${esc(a.customerName)}<br><span class="muted">${esc(a.phone)}</span></td><td>${esc(a.serviceName)}</td><td>${esc(a.date)}<br>${esc(a.time)}</td><td>${esc(a.barberName)}</td><td><span class="pill ${esc(a.status.toLowerCase())}">${esc(a.status)}</span></td><td><div class="actions"><button class="btn small" onclick="changeStatus('${esc(a.id)}','CONFIRMED')">Confirm</button><button class="btn small" onclick="reschedule('${esc(a.id)}')">Move</button><button class="btn small" onclick="changeStatus('${esc(a.id)}','CANCELLED')">Cancel</button><button class="btn small" onclick="changeStatus('${esc(a.id)}','COMPLETED')">Done</button></div></td></tr>`).join('')}</tbody></table></div>`;
-                } else if (tab === 'barbers') {
-                    const d = await admin('listBarbers'); el.innerHTML = `<h3>Barbers</h3><form id="barberForm" class="row2"><div class="field"><label>BARBER NAME</label><input id="newBarberName" required></div><div class="field"><label>PHONE (OPTIONAL)</label><input id="newBarberPhone"></div><button class="btn gold">Add barber</button></form><div class="table-wrap"><table class="table"><thead><tr><th>Barber ID</th><th>Name</th><th>Phone</th><th>Active</th></tr></thead><tbody>${(d.barbers || []).map(b => `<tr><td>${esc(b.id)}</td><td>${esc(b.name)}</td><td>${esc(b.phone || '')}</td><td>${b.active ? 'Yes' : 'No'}</td></tr>`).join('')}</tbody></table></div>`; $('barberForm').onsubmit = async e => { e.preventDefault(); await admin('addBarber', { name: $('newBarberName').value, phone: $('newBarberPhone').value }); switchTab('barbers') };
-                } else if (tab === 'services') {
-                    const d = await admin('listServices'); el.innerHTML = `<h3>Services</h3><form id="serviceForm" class="row2"><div class="field"><label>SERVICE NAME</label><input id="newServiceName" required></div><div class="field"><label>PRICE (₹)</label><input id="newServicePrice" type="number" min="0" required></div><div class="field"><label>DURATION (MINUTES)</label><input id="newServiceDuration" type="number" min="5" step="5" value="30" required></div><div class="field"><label>CATEGORY</label><input id="newServiceCategory" value="Grooming"></div><button class="btn gold">Add service</button></form><div class="table-wrap"><table class="table"><thead><tr><th>Service</th><th>Price</th><th>Duration</th><th>Active</th></tr></thead><tbody>${(d.services || []).map(s => `<tr><td>${esc(s.name)}</td><td>${money(s.price)}</td><td>${s.duration} min</td><td>${s.active ? 'Yes' : 'No'}</td></tr>`).join('')}</tbody></table></div>`; $('serviceForm').onsubmit = async e => { e.preventDefault(); await admin('addService', { name: $('newServiceName').value, price: $('newServicePrice').value, duration: $('newServiceDuration').value, category: $('newServiceCategory').value }); switchTab('services') };
-                } else if (tab === 'payments') { const d = await admin('paymentReport'); el.innerHTML = `<h3>Payment tracking</h3><div class="stats"><div class="stat"><span class="muted">Total collected</span><b>${money(d.totalCollected)}</b></div><div class="stat"><span class="muted">Cash</span><b>${money(d.cash)}</b></div><div class="stat"><span class="muted">UPI</span><b>${money(d.upi)}</b></div><div class="stat"><span class="muted">Online</span><b>${money(d.online)}</b></div></div><p class="note">Payment entries are created from completed or paid appointments. Record payment against an appointment using the payment action in the appointment detail workflow (admin extension).</p>` }
-            } catch (e) { el.innerHTML = `<p class="muted">${esc(e.message)}</p>` }
-        }
-        async function changeStatus(id, status) { let paymentMethod = ''; if (status === 'COMPLETED') { paymentMethod = prompt('Payment method: CASH / UPI / ONLINE', 'UPI') || ''; if (!paymentMethod) return } if (!confirm(`Change ${id} to ${status}?`)) return; try { await admin('updateAppointment', { bookingId: id, status, paymentMethod }); await loadAdmin() } catch (e) { alert(e.message) } }
-        async function reschedule(id) { const date = prompt('New date (YYYY-MM-DD)'); if (!date) return; const time = prompt('New time (HH:MM, 24-hour)'); if (!time) return; const barberId = prompt('Barber ID or ANY (see barber list)'); try { await admin('rescheduleAppointment', { bookingId: id, date, time, barberId: barberId || 'ANY' }); await loadAdmin() } catch (e) { alert(e.message) } }
-        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
-        init();
+const $ = id => document.getElementById(id);
+const state = {services:[],barbers:[],slots:[],token:sessionStorage.getItem('ms_admin_token')||'',tab:'appointments',appointments:[]};
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
+const dateISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function api(action,data={}) {
+          if(API_URL.startsWith('PASTE_')) return Promise.reject(new Error('Setup needed: paste your Apps Script Web App URL ending in /exec into API_URL in index.html. Do not paste the Google Sheet URL.'));
+          if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL.trim())) {
+            return Promise.reject(new Error('Invalid API_URL. Use the Apps Script Web App URL that starts https://script.google.com/macros/s/ and ends /exec.'));
+          }
+          return fetch(API_URL.trim(),{
+            method:'POST',
+            // text/plain avoids a browser CORS preflight for this Apps Script endpoint.
+            headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify({action,...data}),
+            redirect:'follow'
+          }).then(async r=>{
+            const raw=await r.text();
+            let result;
+            try { result=JSON.parse(raw); }
+            catch (_) { throw new Error('Apps Script did not return JSON. Check deployment access (Anyone), /exec URL, and Apps Script execution log.'); }
+            if(!r.ok || !result.ok) throw new Error(result.error||`API request failed (${r.status})`);
+            return result.data;
+          }).catch(err=>{
+            if(err instanceof TypeError) throw new Error('Could not reach Apps Script. Check the /exec URL and browser console for a CORS/network error. If CORS is blocked, the Apps Script backend must be updated to support the GitHub Pages frontend.');
+            throw err;
+          });
+}
+function showStatus(el,msg,error=false){el.textContent=msg;el.classList.toggle('error',error);el.style.display='block'}
+function localWhatsApp(number,message){const n=(number||'').replace(/\D/g,'');if(!n)return;window.open(`https://wa.me/${n}?text=${encodeURIComponent(message)}`,'_blank')}
+async function init(){
+          $('year').textContent=new Date().getFullYear();
+          $('bookingDate').min=dateISO(new Date());$('bookingDate').value=dateISO(new Date());
+          $('adminOpen').onclick=$('footerAdmin').onclick=e=>{e.preventDefault();$('publicView').classList.add('hidden');$('adminView').style.display='block';window.scrollTo(0,0)};
+          $('serviceId').onchange=loadSlots;$('bookingDate').onchange=loadSlots;$('barberId').onchange=loadSlots;
+          $('bookingForm').onsubmit=submitBooking;$('loginBtn').onclick=login;$('logoutBtn').onclick=logout;
+          document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+          try{const d=await api('publicInit');state.services=d.services||[];state.barbers=d.barbers||[];renderServices();renderSelects();$('salonContact').textContent=d.settings?.phone?`Salon contact: ${d.settings.phone}`:'';}catch(e){$('servicesGrid').innerHTML='<div class="service">Connect the Google Apps Script backend to load the salon menu.</div>';console.warn(e)}
+}
+function renderServices(){
+          $('servicesGrid').innerHTML=state.services.map(s=>`<div class="service"><div class="eyebrow">${esc(s.category||'GROOMING')}</div><h3>${esc(s.name)}</h3><div class="duration">${Number(s.duration)} minutes</div><div class="price">${money(s.price)}</div></div>`).join('')||'<div class="service">Services will appear here.</div>';
+}
+function renderSelects(){
+          $('serviceId').innerHTML='<option value="">Choose a service</option>'+state.services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${money(s.price)} · ${s.duration} min</option>`).join('');
+          $('barberId').innerHTML='<option value="ANY">Any available barber</option>'+state.barbers.filter(b=>String(b.active)!=='false').map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+}
+async function loadSlots(){
+          const serviceId=$('serviceId').value,date=$('bookingDate').value,barberId=$('barberId').value;
+          $('selectedTime').value='';if(!serviceId||!date){$('slots').innerHTML='<span class="note">Select a service and date first.</span>';return}
+          $('slots').innerHTML='<span class="note">Checking availability…</span>';
+          try{const d=await api('availability',{serviceId,date,barberId});state.slots=d.slots||[];$('slots').innerHTML=state.slots.map(s=>`<button type="button" class="slot" data-time="${esc(s.time)}" ${s.available?'':'disabled'}>${esc(s.label||s.time)}</button>`).join('')||'<span class="note">No slots available for this date.</span>';
+            document.querySelectorAll('.slot:not(:disabled)').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('selectedTime').value=b.dataset.time});
+          }catch(e){$('slots').innerHTML=`<span class="note">${esc(e.message)}</span>`}
+}
+async function submitBooking(e){
+          e.preventDefault();const time=$('selectedTime').value;if(!time){showStatus($('bookingStatus'),'Please select an available time slot.',true);return}
+          const phone=$('customerPhone').value.replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(phone)){showStatus($('bookingStatus'),'Enter a valid 10-digit Indian mobile number.',true);return}
+          const payload={serviceId:$('serviceId').value,date:$('bookingDate').value,time,barberId:$('barberId').value,name:$('customerName').value.trim(),phone,notes:$('customerNotes').value.trim()};
+          $('bookBtn').disabled=true;$('bookBtn').textContent='Saving…';
+          try{const d=await api('createBooking',payload);showStatus($('bookingStatus'),`Booking confirmed! Reference: ${d.bookingId}. Assigned barber: ${d.barberName}. Please save this reference.`);$('bookingForm').reset();$('bookingDate').value=dateISO(new Date());$('selectedTime').value='';await loadSlots();if(d.whatsappNumber)localWhatsApp(d.whatsappNumber,`Hello Modern Salon, my appointment is confirmed. Booking ID: ${d.bookingId}. Service: ${d.serviceName}. Date: ${d.date}, Time: ${d.time}. Barber: ${d.barberName}.`);}
+          catch(err){showStatus($('bookingStatus'),err.message,true);await loadSlots()}
+          finally{$('bookBtn').disabled=false;$('bookBtn').textContent='Confirm booking'}
+}
+async function login(){
+          try{const d=await api('adminLogin',{pin:$('adminPin').value});state.token=d.token;sessionStorage.setItem('ms_admin_token',d.token);$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');await loadAdmin()}catch(e){showStatus($('loginStatus'),e.message,true)}
+}
+async function logout(){try{await api('adminLogout',{token:state.token})}catch(e){}state.token='';sessionStorage.removeItem('ms_admin_token');$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden')}
+async function admin(action,data={}){return api(action,{...data,token:state.token})}
+async function loadAdmin(){try{const d=await admin('dashboard');$('sToday').textContent=d.todayCount;$('sPending').textContent=d.pendingCount;$('sCompleted').textContent=d.completedCount;$('sRevenue').textContent=money(d.todayRevenue);await switchTab(state.tab)}catch(e){if(/session|token|login/i.test(e.message))logout();else alert(e.message)}}
+async function switchTab(tab){state.tab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const el=$('tabContent');el.innerHTML='<p class="muted">Loading…</p>';
+          try{
+            if(tab==='appointments'){const d=await admin('listAppointments',{dateFrom:dateISO(new Date(Date.now()-7*86400000)),dateTo:dateISO(new Date(Date.now()+30*86400000))});state.appointments=d.appointments||[];el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Appointments</h3><button class="btn small" onclick="loadAdmin()">Refresh</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Date / Time</th><th>Barber</th><th>Status</th><th>Actions</th></tr></thead><tbody>${state.appointments.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(a.customerName)}<br><span class="muted">${esc(a.phone)}</span></td><td>${esc(a.serviceName)}</td><td>${esc(a.date)}<br>${esc(a.time)}</td><td>${esc(a.barberName)}</td><td><span class="pill ${esc(a.status.toLowerCase())}">${esc(a.status)}</span></td><td><div class="actions"><button class="btn small" onclick="changeStatus('${esc(a.id)}','CONFIRMED')">Confirm</button><button class="btn small" onclick="reschedule('${esc(a.id)}')">Move</button><button class="btn small" onclick="changeStatus('${esc(a.id)}','CANCELLED')">Cancel</button><button class="btn small" onclick="changeStatus('${esc(a.id)}','COMPLETED')">Done</button></div></td></tr>`).join('')}</tbody></table></div>`;
+            }else if(tab==='barbers'){const d=await admin('listBarbers');el.innerHTML=`<h3>Barbers</h3><form id="barberForm" class="row2"><div class="field"><label>BARBER NAME</label><input id="newBarberName" required></div><div class="field"><label>PHONE (OPTIONAL)</label><input id="newBarberPhone"></div><button class="btn gold">Add barber</button></form><div class="table-wrap"><table class="table"><thead><tr><th>Barber ID</th><th>Name</th><th>Phone</th><th>Active</th></tr></thead><tbody>${(d.barbers||[]).map(b=>`<tr><td>${esc(b.id)}</td><td>${esc(b.name)}</td><td>${esc(b.phone||'')}</td><td>${b.active?'Yes':'No'}</td></tr>`).join('')}</tbody></table></div>`;$('barberForm').onsubmit=async e=>{e.preventDefault();await admin('addBarber',{name:$('newBarberName').value,phone:$('newBarberPhone').value});switchTab('barbers')};
+            }else if(tab==='services'){const d=await admin('listServices');el.innerHTML=`<h3>Services</h3><form id="serviceForm" class="row2"><div class="field"><label>SERVICE NAME</label><input id="newServiceName" required></div><div class="field"><label>PRICE (₹)</label><input id="newServicePrice" type="number" min="0" required></div><div class="field"><label>DURATION (MINUTES)</label><input id="newServiceDuration" type="number" min="5" step="5" value="30" required></div><div class="field"><label>CATEGORY</label><input id="newServiceCategory" value="Grooming"></div><button class="btn gold">Add service</button></form><div class="table-wrap"><table class="table"><thead><tr><th>Service</th><th>Price</th><th>Duration</th><th>Active</th></tr></thead><tbody>${(d.services||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${money(s.price)}</td><td>${s.duration} min</td><td>${s.active?'Yes':'No'}</td></tr>`).join('')}</tbody></table></div>`;$('serviceForm').onsubmit=async e=>{e.preventDefault();await admin('addService',{name:$('newServiceName').value,price:$('newServicePrice').value,duration:$('newServiceDuration').value,category:$('newServiceCategory').value});switchTab('services')};
+            }else if(tab==='payments'){const d=await admin('paymentReport');el.innerHTML=`<h3>Payment tracking</h3><div class="stats"><div class="stat"><span class="muted">Total collected</span><b>${money(d.totalCollected)}</b></div><div class="stat"><span class="muted">Cash</span><b>${money(d.cash)}</b></div><div class="stat"><span class="muted">UPI</span><b>${money(d.upi)}</b></div><div class="stat"><span class="muted">Online</span><b>${money(d.online)}</b></div></div><p class="note">Payment entries are created from completed or paid appointments. Record payment against an appointment using the payment action in the appointment detail workflow (admin extension).</p>`}
+          }catch(e){el.innerHTML=`<p class="muted">${esc(e.message)}</p>`}
+}
+async function changeStatus(id,status){let paymentMethod='';if(status==='COMPLETED'){paymentMethod=prompt('Payment method: CASH / UPI / ONLINE','UPI')||'';if(!paymentMethod)return}if(!confirm(`Change ${id} to ${status}?`))return;try{await admin('updateAppointment',{bookingId:id,status,paymentMethod});await loadAdmin()}catch(e){alert(e.message)}}
+async function reschedule(id){const date=prompt('New date (YYYY-MM-DD)');if(!date)return;const time=prompt('New time (HH:MM, 24-hour)');if(!time)return;const barberId=prompt('Barber ID or ANY (see barber list)');try{await admin('rescheduleAppointment',{bookingId:id,date,time,barberId:barberId||'ANY'});await loadAdmin()}catch(e){alert(e.message)}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+init();
     </script>
 </body>
 </html>
