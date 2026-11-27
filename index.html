@@ -570,7 +570,7 @@
         /* CONFIG: paste your deployed Apps Script Web App URL below. */
         // IMPORTANT: Paste the deployed Apps Script Web App URL ending in /exec here.
         // Do NOT paste the Google Sheets URL or the script.googleusercontent.com redirect URL.
-        const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const API_URL = "https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec";
         const $ = id => document.getElementById(id);
         const state = { services: [], barbers: [], slots: [], token: sessionStorage.getItem('ms_admin_token') || '', tab: 'appointments', appointments: [] };
         const money = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n) || 0);
