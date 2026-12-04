@@ -752,44 +752,6 @@
   const dateInput = $('apptDate'), timeSelect = $('apptTime');
   const feedback = $('apptFeedback'), submitButton = $('apptSubmit');
   const servicePriceLabel = $('apptServicePrice');
-  const serviceGroups = [
-    { category: 'Hair Cut & Styling', items: [
-      { name: 'Hair Cut Men', price: 150 },
-      { name: 'Hair Cut Kids', price: 130 },
-      { name: 'Clean Shave', price: 80 },
-      { name: 'Beard Trim', price: 100 },
-      { name: 'Beard Styles', price: 120 },
-      { name: 'Hair Cut and Clean Shave', price: 200 },
-      { name: 'Hair Cut and Beard Styles', price: 230 }
-    ]},
-    { category: 'Hair Colour', items: [
-      { name: 'L’Oréal Black', price: 400 },
-      { name: 'Dark Brown', price: 500 },
-      { name: 'Garnier Black', price: 250 },
-      { name: 'Garnier Burgundy', price: 350 },
-      { name: 'Nyomi Fruit Gel Black', price: 200 },
-      { name: 'Black Henna', price: 150 },
-      { name: 'Streax Hair Colours', price: 350 },
-      { name: 'Hair Wash', price: 50 },
-      { name: 'Hair Spa (L’Oréal)', price: 500 }
-    ]},
-    { category: 'Facial', items: [
-      { name: 'Gold Facial (Lotus)', price: 1500 },
-      { name: 'Fruit Facial', price: 600 },
-      { name: 'Diamond Bleach (VLCC)', price: 400 },
-      { name: 'D-TAN (Raaga)', price: 300 },
-      { name: 'Face Scrub', price: 100 },
-      { name: 'Face Massage', price: 250 }
-    ]},
-    { category: 'Head Massage', items: [
-      { name: 'Olive Oil', price: 400, aliases: ['Head Massage - Olive Oil', 'Olive Oil Head Massage'] },
-      { name: 'Gingelly Oil', price: 300, aliases: ['Head Massage - Gingelly Oil', 'Gingelly Oil Head Massage'] },
-      { name: 'Navaratna Oil', price: 250, aliases: ['Head Massage - Navaratna Oil', 'Navaratna Oil Head Massage'] }
-    ]}
-  ];
-  const normaliseServiceName = value => String(value || '').toLowerCase()
-    .replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-
   function show(message, error) {
     feedback.textContent = message;
     feedback.className = (error ? 'text-danger' : 'text-primary') + ' mt-2';
@@ -813,40 +775,44 @@
     dateInput.min = local.toISOString().slice(0,10);
   }
   async function loadInit() {
+    serviceSelect.disabled = true;
+    barberSelect.disabled = true;
     try {
       const data = await api('publicInit');
+      const services = (data.services || []).filter(s => String(s.active).toLowerCase() !== 'false' && String(s.active) !== '0');
       serviceSelect.innerHTML = '<option value="">Choose a service</option>';
-      const sheetServices = data.services || [];
-      const byName = new Map(sheetServices.map(s => [normaliseServiceName(s.name), s]));
-      let matchedCount = 0;
-      serviceGroups.forEach(group => {
-        const optgroup = document.createElement('optgroup');
-        optgroup.label = group.category;
-        group.items.forEach(item => {
-          const possibleNames = [item.name].concat(item.aliases || []);
-          const sheetService = possibleNames
-            .map(name => byName.get(normaliseServiceName(name)))
-            .find(Boolean);
-          if (sheetService) {
-            option(optgroup, sheetService.id, item.name + ' – ₹' + Number(item.price).toLocaleString('en-IN'));
-            matchedCount++;
-          }
-        });
-        if (optgroup.children.length) serviceSelect.appendChild(optgroup);
+      const groups = new Map();
+      services.forEach(service => {
+        const category = String(service.category || 'Other').trim() || 'Other';
+        if (!groups.has(category)) groups.set(category, []);
+        groups.get(category).push(service);
       });
-      if (!sheetServices.length) {
-        serviceSelect.innerHTML = '<option value="">No services configured in Google Sheets</option>';
-        show('Please add the salon price-list services to the Services sheet in Google Sheets. Booking remains connected to the live sheet.', true);
-      } else if (matchedCount < 25) {
-        show(matchedCount + ' of 25 price-list services are connected to Google Sheets. Add the missing service records to the Services sheet to enable their bookings.', true);
+      [...groups.keys()].sort((a,b) => a.localeCompare(b)).forEach(category => {
+        const group = document.createElement('optgroup');
+        group.label = category;
+        groups.get(category).sort((a,b) => String(a.name).localeCompare(String(b.name))).forEach(service => {
+          const price = Number(service.price || 0);
+          option(group, service.id, service.name + ' – ₹' + price.toLocaleString('en-IN'));
+        });
+        serviceSelect.appendChild(group);
+      });
+      if (!services.length) {
+        serviceSelect.innerHTML = '<option value="">No active services available</option>';
+        show('No active services found in Google Sheets. Add or activate services in the admin dashboard.', true);
       } else {
-        show('All 25 price-list services are ready for booking.', false);
+        show(services.length + ' services loaded from Google Sheets.', false);
       }
       barberSelect.innerHTML = '';
       option(barberSelect, 'ANY', 'Any Available Stylist');
-      (data.barbers || []).filter(b => ['vijay','siva'].includes(String(b.name).toLowerCase())).forEach(b => option(barberSelect, b.id, b.name));
+      (data.barbers || [])
+        .filter(b => String(b.active).toLowerCase() !== 'false' && String(b.active) !== '0')
+        .sort((a,b) => String(a.name).localeCompare(String(b.name)))
+        .forEach(b => option(barberSelect, b.id, b.name));
+      serviceSelect.disabled = false;
+      barberSelect.disabled = false;
     } catch (e) {
-      show(e.message, true);
+      serviceSelect.innerHTML = '<option value="">Unable to load services</option>';
+      show(e.message || 'Unable to connect to the booking service.', true);
     }
   }
 
@@ -874,12 +840,17 @@
   barberSelect.addEventListener('change', loadSlots);
   dateInput.addEventListener('change', loadSlots);
   form.addEventListener('submit', async function (e) {
-    e.preventDefault(); if (!form.reportValidity()) return;
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (!serviceSelect.value || !dateInput.value || !timeSelect.value) {
+      show('Please choose a service, date and available time slot.', true);
+      return;
+    }
     submitButton.disabled = true; submitButton.textContent = 'SAVING BOOKING...';
     try {
       const result = await api('createBooking', {
         name:$('apptName').value.trim(),
-        phone:$('apptPhone').value.replace(/\\D/g,''),
+        phone:$('apptPhone').value.replace(/\D/g,''),
         serviceId:serviceSelect.value,
         barberId:barberSelect.value || 'ANY',
         date:dateInput.value,
