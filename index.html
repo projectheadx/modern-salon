@@ -472,38 +472,7 @@
 			<div class="row g-0 align-items-stretch">
 				<div class="col-lg-6">
 					<div class="bg-secondary h-100 d-flex flex-column p-4 p-md-5">
-						<h4 class="text-primary text-uppercase mb-3">Hair Cut & Styling</h4>
-						<div class="modern-price-row"><span>Hair Cut Men</span><strong>₹150</strong></div>
-						<div class="modern-price-row"><span>Hair Cut Kids</span><strong>₹130</strong></div>
-						<div class="modern-price-row"><span>Clean Shave</span><strong>₹80</strong></div>
-						<div class="modern-price-row"><span>Beard Trim</span><strong>₹100</strong></div>
-						<div class="modern-price-row"><span>Beard Styles</span><strong>₹120</strong></div>
-						<div class="modern-price-row"><span>Hair Cut and Clean Shave</span><strong>₹200</strong></div>
-						<div class="modern-price-row"><span>Hair Cut and Beard Styles</span><strong>₹230</strong></div>
-
-						<h4 class="text-primary text-uppercase mt-4 mb-3">Hair Colour</h4>
-						<div class="modern-price-row"><span>L’Oréal Black</span><strong>₹400</strong></div>
-						<div class="modern-price-row"><span>Dark Brown</span><strong>₹500</strong></div>
-						<div class="modern-price-row"><span>Garnier Black</span><strong>₹250</strong></div>
-						<div class="modern-price-row"><span>Garnier Burgundy</span><strong>₹350</strong></div>
-						<div class="modern-price-row"><span>Nyomi Fruit Gel Black</span><strong>₹200</strong></div>
-						<div class="modern-price-row"><span>Black Henna</span><strong>₹150</strong></div>
-						<div class="modern-price-row"><span>Streax Hair Colours</span><strong>₹350</strong></div>
-						<div class="modern-price-row"><span>Hair Wash</span><strong>₹50</strong></div>
-						<div class="modern-price-row"><span>Hair Spa (L’Oréal)</span><strong>₹500</strong></div>
-
-						<h4 class="text-primary text-uppercase mt-4 mb-3">Facial</h4>
-						<div class="modern-price-row"><span>Gold Facial (Lotus)</span><strong>₹1,500</strong></div>
-						<div class="modern-price-row"><span>Fruit Facial</span><strong>₹600</strong></div>
-						<div class="modern-price-row"><span>Diamond Bleach (VLCC)</span><strong>₹400</strong></div>
-						<div class="modern-price-row"><span>D-TAN (Raaga)</span><strong>₹300</strong></div>
-						<div class="modern-price-row"><span>Face Scrub</span><strong>₹100</strong></div>
-						<div class="modern-price-row"><span>Face Massage</span><strong>₹250</strong></div>
-
-						<h4 class="text-primary text-uppercase mt-4 mb-3">Head Massage</h4>
-						<div class="modern-price-row"><span>Olive Oil</span><strong>₹400</strong></div>
-						<div class="modern-price-row"><span>Gingelly Oil</span><strong>₹300</strong></div>
-						<div class="modern-price-row"><span>Navaratna Oil</span><strong>₹250</strong></div>
+						<div id="modernPriceList"><p class="text-light">Loading salon services and prices...</p></div>
 						<small class="text-light mt-3">All prices are in Indian Rupees (INR).</small>
 					</div>
 				</div>
@@ -774,12 +743,33 @@
     const now = new Date(), local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
     dateInput.min = local.toISOString().slice(0,10);
   }
+  function renderPriceList(services) {
+    const host = document.getElementById('modernPriceList');
+    if (!host) return;
+    const active = (services || []).filter(s => String(s.active).toLowerCase() !== 'false' && String(s.active) !== '0');
+    const groups = new Map();
+    active.forEach(s => {
+      const category = String(s.category || 'Other').trim() || 'Other';
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(s);
+    });
+    host.innerHTML = [...groups.keys()].sort((a,b)=>a.localeCompare(b)).map(category =>
+      '<h4 class="text-primary text-uppercase mt-3 mb-3">' + escapeHtml(category) + '</h4>' +
+      groups.get(category).sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(service =>
+        '<div class="modern-price-row"><span>' + escapeHtml(service.name) + '</span><strong>₹' + Number(service.price || 0).toLocaleString('en-IN') + '</strong></div>'
+      ).join('')
+    ).join('') || '<p class="text-light">No active services available. Please contact the salon.</p>';
+  }
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
   async function loadInit() {
     serviceSelect.disabled = true;
     barberSelect.disabled = true;
     try {
       const data = await api('publicInit');
       const services = (data.services || []).filter(s => String(s.active).toLowerCase() !== 'false' && String(s.active) !== '0');
+      renderPriceList(services);
       serviceSelect.innerHTML = '<option value="">Choose a service</option>';
       const groups = new Map();
       services.forEach(service => {

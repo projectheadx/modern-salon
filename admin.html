@@ -1,65 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modern Salon | Admin Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-<style>
-:root{--gold:#d1b27a;--bg:#080808;--panel:#151515;--line:#393127;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:14px Roboto,Arial,sans-serif}
-button,input,select{font:inherit}a{color:var(--gold);text-decoration:none}
-.top{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font:600 25px Oswald;color:var(--gold);letter-spacing:1px}.wrap{max-width:1400px;margin:auto;padding:24px}
-.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.login{max-width:420px;margin:9vh auto}.login h1{font:600 26px Oswald;color:var(--gold)}
-input,select{background:#090909;border:1px solid #49433a;color:white;padding:11px;border-radius:6px;width:100%}
-.btn{border:0;border-radius:6px;padding:10px 14px;background:var(--gold);color:#090909;font-weight:700;cursor:pointer}
-.btn:disabled{opacity:.55;cursor:not-allowed}.btn.alt{background:#29251e;color:var(--gold);border:1px solid var(--line)}.btn.danger{background:#5d2525;color:white}
-.error{color:#ff8585;margin-top:10px}.ok{color:var(--gold);margin-top:10px}.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
-.stat small{color:var(--muted)}.stat strong{display:block;font:600 28px Oswald;color:var(--gold);margin-top:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#1a1a1a;border:1px solid var(--line);color:#ddd;border-radius:6px;padding:10px 14px;cursor:pointer}.tabs button.active{background:var(--gold);color:#090909}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar>*{max-width:220px}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px;border-bottom:1px solid #37322a;vertical-align:top}th{color:var(--gold);font-weight:700;background:#101010}td small{color:var(--muted)}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:7px 9px;font-size:12px}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#302a20;color:var(--gold);font-size:11px}
-.msg{padding:10px 12px;border-radius:6px;background:#171717;margin:12px 0}.muted{color:var(--muted)}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:14px}.top{padding:14px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
-</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Modern Salon | Admin Dashboard</title>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<style>
+		:root {
+			--gold: #d1b27a;
+			--bg: #080808;
+			--panel: #151515;
+			--line: #393127;
+			--muted: #aaa
+		}
+
+		* {
+			box-sizing: border-box
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: #f5f5f5;
+			font: 14px Roboto,Arial,sans-serif
+		}
+
+		button, input, select {
+			font: inherit
+		}
+
+		a {
+			color: var(--gold);
+			text-decoration: none
+		}
+
+		.top {
+			padding: 18px 24px;
+			border-bottom: 1px solid var(--line);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px
+		}
+
+		.brand {
+			font: 600 25px Oswald;
+			color: var(--gold);
+			letter-spacing: 1px
+		}
+
+		.wrap {
+			max-width: 1400px;
+			margin: auto;
+			padding: 24px
+		}
+
+		.panel, .stat {
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			padding: 18px
+		}
+
+		.login {
+			max-width: 420px;
+			margin: 9vh auto
+		}
+
+			.login h1 {
+				font: 600 26px Oswald;
+				color: var(--gold)
+			}
+
+		input, select {
+			background: #090909;
+			border: 1px solid #49433a;
+			color: white;
+			padding: 11px;
+			border-radius: 6px;
+			width: 100%
+		}
+
+		.btn {
+			border: 0;
+			border-radius: 6px;
+			padding: 10px 14px;
+			background: var(--gold);
+			color: #090909;
+			font-weight: 700;
+			cursor: pointer
+		}
+
+			.btn:disabled {
+				opacity: .55;
+				cursor: not-allowed
+			}
+
+			.btn.alt {
+				background: #29251e;
+				color: var(--gold);
+				border: 1px solid var(--line)
+			}
+
+			.btn.danger {
+				background: #5d2525;
+				color: white
+			}
+
+		.error {
+			color: #ff8585;
+			margin-top: 10px
+		}
+
+		.ok {
+			color: var(--gold);
+			margin-top: 10px
+		}
+
+		.hidden {
+			display: none !important
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(4,minmax(0,1fr));
+			gap: 14px;
+			margin: 18px 0
+		}
+
+		.stat small {
+			color: var(--muted)
+		}
+
+		.stat strong {
+			display: block;
+			font: 600 28px Oswald;
+			color: var(--gold);
+			margin-top: 8px
+		}
+
+		.tabs {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin: 18px 0
+		}
+
+			.tabs button {
+				background: #1a1a1a;
+				border: 1px solid var(--line);
+				color: #ddd;
+				border-radius: 6px;
+				padding: 10px 14px;
+				cursor: pointer
+			}
+
+				.tabs button.active {
+					background: var(--gold);
+					color: #090909
+				}
+
+		.toolbar {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+			flex-wrap: wrap;
+			margin-bottom: 14px
+		}
+
+			.toolbar > * {
+				max-width: 220px
+			}
+
+		.table-wrap {
+			overflow: auto
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			min-width: 850px
+		}
+
+		th, td {
+			text-align: left;
+			padding: 11px;
+			border-bottom: 1px solid #37322a;
+			vertical-align: top
+		}
+
+		th {
+			color: var(--gold);
+			font-weight: 700;
+			background: #101010
+		}
+
+		td small {
+			color: var(--muted)
+		}
+
+		.actions {
+			display: flex;
+			gap: 6px;
+			flex-wrap: wrap
+		}
+
+			.actions .btn {
+				padding: 7px 9px;
+				font-size: 12px
+			}
+
+		.badge {
+			display: inline-block;
+			padding: 4px 8px;
+			border-radius: 20px;
+			background: #302a20;
+			color: var(--gold);
+			font-size: 11px
+		}
+
+		.msg {
+			padding: 10px 12px;
+			border-radius: 6px;
+			background: #171717;
+			margin: 12px 0
+		}
+
+		.muted {
+			color: var(--muted)
+		}
+
+		@media(max-width:850px) {
+			.grid {
+				grid-template-columns: repeat(2,minmax(0,1fr))
+			}
+
+			.wrap {
+				padding: 14px
+			}
+
+			.top {
+				padding: 14px
+			}
+		}
+
+		@media(max-width:480px) {
+			.grid {
+				grid-template-columns: 1fr 1fr
+			}
+
+			.stat strong {
+				font-size: 23px
+			}
+		}
+	</style>
 </head>
 <body>
-<header class="top"><div class="brand"><i class="fas fa-cut"></i> MODERN SALON <span class="muted">/ ADMIN</span></div><div><a href="index.html">View Website</a> <button id="logoutBtn" class="btn alt hidden">Logout</button></div></header>
-<main class="wrap">
-<section id="loginPanel" class="panel login">
-<h1>Admin Login</h1><p class="muted">Sign in to manage salon appointments and reports.</p>
-<form id="loginForm"><label>Admin PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Enter admin PIN"><button class="btn" style="width:100%;margin-top:14px" id="loginBtn">LOGIN</button></form>
-<div id="loginMsg"></div>
-</section>
-<section id="appPanel" class="hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font:600 30px Oswald;margin:0;color:var(--gold)">Dashboard Overview</h1><p class="muted">Modern Salon appointment management</p></div><button class="btn alt" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button></div>
-<div class="grid">
-<div class="stat"><small>Today's Appointments</small><strong id="todayCount">0</strong></div>
-<div class="stat"><small>Pending / Confirmed</small><strong id="pendingCount">0</strong></div>
-<div class="stat"><small>Completed</small><strong id="completedCount">0</strong></div>
-<div class="stat"><small>Today's Collection</small><strong id="todayRevenue">₹0</strong></div>
-</div>
-<div class="tabs">
-<button class="active" data-tab="appointments">Appointments</button><button data-tab="customers">Customers</button><button data-tab="barbers">Barbers</button><button data-tab="services">Services</button><button data-tab="payments">Payments</button>
-</div>
-<div id="globalMsg" class="msg hidden"></div>
-<section class="panel tabPanel" id="tab-appointments">
-<h2>Appointments</h2><div class="toolbar"><label>From <input type="date" id="apptFrom"></label><label>To <input type="date" id="apptTo"></label><button class="btn" id="loadAppointments">Load</button></div>
-<div class="table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Date / Time</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
-</section>
-<section class="panel tabPanel hidden" id="tab-customers"><h2>Customers</h2><div class="toolbar"><input id="customerSearch" placeholder="Search name or mobile"><button class="btn" id="loadCustomers">Search</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Bookings</th><th>Visits</th><th>Last Visit</th><th>Total Spent</th></tr></thead><tbody id="customersBody"></tbody></table></div></section>
-<section class="panel tabPanel hidden" id="tab-barbers"><h2>Barbers / Stylists</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Status</th><th>Created</th></tr></thead><tbody id="barbersBody"></tbody></table></div></section>
-<section class="panel tabPanel hidden" id="tab-services"><h2>Services</h2><div class="table-wrap"><table><thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th></tr></thead><tbody id="servicesBody"></tbody></table></div></section>
-<section class="panel tabPanel hidden" id="tab-payments"><h2>Payment Report</h2><div class="toolbar"><label>From <input type="date" id="payFrom"></label><label>To <input type="date" id="payTo"></label><button class="btn" id="loadPayments">Load Report</button></div><div class="grid"><div class="stat"><small>Total Collected</small><strong id="collected">₹0</strong></div><div class="stat"><small>Cash</small><strong id="cash">₹0</strong></div><div class="stat"><small>UPI</small><strong id="upi">₹0</strong></div><div class="stat"><small>Outstanding</small><strong id="outstanding">₹0</strong></div></div><p class="muted" id="paymentMeta"></p></section>
-</section>
-</main>
-<script>
-(function(){
+	<header class="top"><div class="brand"><i class="fas fa-cut"></i> MODERN SALON <span class="muted">/ ADMIN</span></div><div><a href="index.html">View Website</a> <button id="logoutBtn" class="btn alt hidden">Logout</button></div></header>
+	<main class="wrap">
+		<section id="loginPanel" class="panel login">
+			<h1>Admin Login</h1><p class="muted">Sign in to manage salon appointments and reports.</p>
+			<form id="loginForm"><label>Admin PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Enter admin PIN"><button class="btn" style="width:100%;margin-top:14px" id="loginBtn">LOGIN</button></form>
+			<div id="loginMsg"></div>
+		</section>
+		<section id="appPanel" class="hidden">
+			<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font:600 30px Oswald;margin:0;color:var(--gold)">Dashboard Overview</h1><p class="muted">Modern Salon appointment management</p></div><button class="btn alt" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button></div>
+			<div class="grid">
+				<div class="stat"><small>Today's Appointments</small><strong id="todayCount">0</strong></div>
+				<div class="stat"><small>Pending / Confirmed</small><strong id="pendingCount">0</strong></div>
+				<div class="stat"><small>Completed</small><strong id="completedCount">0</strong></div>
+				<div class="stat"><small>Today's Collection</small><strong id="todayRevenue">₹0</strong></div>
+			</div>
+			<div class="tabs">
+				<button class="active" data-tab="appointments">Appointments</button><button data-tab="customers">Customers</button><button data-tab="barbers">Barbers</button><button data-tab="services">Services</button><button data-tab="payments">Payments</button>
+			</div>
+			<div id="globalMsg" class="msg hidden"></div>
+			<section class="panel tabPanel" id="tab-appointments">
+				<h2>Appointments</h2><div class="toolbar"><label>From <input type="date" id="apptFrom"></label><label>To <input type="date" id="apptTo"></label><button class="btn" id="loadAppointments">Load</button></div>
+				<div class="table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Date / Time</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
+			</section>
+			<section class="panel tabPanel hidden" id="tab-customers"><h2>Customers</h2><div class="toolbar"><input id="customerSearch" placeholder="Search name or mobile"><button class="btn" id="loadCustomers">Search</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Bookings</th><th>Visits</th><th>Last Visit</th><th>Total Spent</th></tr></thead><tbody id="customersBody"></tbody></table></div></section>
+			<section class="panel tabPanel hidden" id="tab-barbers"><h2>Barbers / Stylists</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Status</th><th>Created</th></tr></thead><tbody id="barbersBody"></tbody></table></div></section>
+			<section class="panel tabPanel hidden" id="tab-services">
+				<h2>Services Management</h2>
+				<form id="serviceForm" class="toolbar" style="align-items:end;gap:10px;flex-wrap:wrap">
+					<label style="flex:2;min-width:180px">Service Name<input id="serviceName" required placeholder="Service name"></label>
+					<label style="flex:1;min-width:150px">Category<input id="serviceCategory" required placeholder="Hair Cut & Styling"></label>
+					<label style="width:120px">Price (₹)<input id="servicePrice" type="number" min="0" step="1" required></label>
+					<label style="width:130px">Duration (min)<input id="serviceDuration" type="number" min="5" step="5" value="30" required></label>
+					<button class="btn" id="saveServiceBtn" type="submit">Add Service</button><button class="btn alt hidden" id="cancelServiceEdit" type="button">Cancel Edit</button>
+					<input type="hidden" id="serviceId">
+				</form>
+				<p class="muted">Changes are saved to Google Sheets and immediately appear on the website price list and booking form.</p>
+				<div class="table-wrap"><table><thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="servicesBody"></tbody></table></div>
+			</section>
+			<section class="panel tabPanel hidden" id="tab-payments"><h2>Payment Report</h2><div class="toolbar"><label>From <input type="date" id="payFrom"></label><label>To <input type="date" id="payTo"></label><button class="btn" id="loadPayments">Load Report</button></div><div class="grid"><div class="stat"><small>Total Collected</small><strong id="collected">₹0</strong></div><div class="stat"><small>Cash</small><strong id="cash">₹0</strong></div><div class="stat"><small>UPI</small><strong id="upi">₹0</strong></div><div class="stat"><small>Outstanding</small><strong id="outstanding">₹0</strong></div></div><p class="muted" id="paymentMeta"></p></section>
+		</section>
+	</main>
+	<script>(function(){
 const API_URL='https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
 const $=id=>document.getElementById(id);let token=sessionStorage.getItem('modernSalonAdminToken')||'';
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
@@ -79,7 +318,11 @@ async function loadDashboard(){const d=await api('dashboard');$('todayCount').te
 async function loadAppointments(){const d=await api('listAppointments',{dateFrom:$('apptFrom').value||'0000-00-00',dateTo:$('apptTo').value||'9999-99-99'});const rows=d.appointments||[];$('appointmentsBody').innerHTML=rows.length?rows.map(a=>`<tr><td><b>${esc(a.id)}</b><br><small>${esc(a.createdAt||'')}</small></td><td>${esc(a.customerName)}<br><small>${esc(a.phone)}</small></td><td>${esc(a.serviceName)}</td><td>${esc(a.barberName)}</td><td>${esc(String(a.date||'').slice(0,10))}<br>${esc(a.time)}</td><td>${money(a.price)}<br><small>Paid ${money(a.paidAmount)} / Due ${money(a.balanceAmount)}</small></td><td><span class="badge">${esc(a.status)}</span></td><td><div class="actions">${String(a.status).toUpperCase()!=='CANCELLED'&&String(a.status).toUpperCase()!=='COMPLETED'?`<button class="btn" data-action="confirm" data-id="${esc(a.id)}">Confirm</button><button class="btn alt" data-action="complete" data-id="${esc(a.id)}">Complete</button><button class="btn danger" data-action="cancel" data-id="${esc(a.id)}">Cancel</button>`:''}${Number(a.balanceAmount)>0&&String(a.status).toUpperCase()!=='CANCELLED'?`<button class="btn alt" data-action="pay" data-id="${esc(a.id)}" data-balance="${Number(a.balanceAmount)}">Add Payment</button>`:''}</div></td></tr>`).join(''):'<tr><td colspan="8">No appointments found for this date range.</td></tr>'}
 async function loadCustomers(){const d=await api('listCustomers',{search:$('customerSearch').value});const rows=d.customers||[];$('customersBody').innerHTML=rows.length?rows.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${c.bookingCount||0}</td><td>${c.visitCount||0}</td><td>${esc(String(c.lastVisit||'').slice(0,10))}</td><td>${money(c.totalSpent)}</td></tr>`).join(''):'<tr><td colspan="6">No customers found.</td></tr>'}
 async function loadBarbers(){const d=await api('listBarbers');$('barbersBody').innerHTML=(d.barbers||[]).map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td><span class="badge">${String(b.active)==='true'?'Active':'Inactive'}</span></td><td>${esc(b.createdAt)}</td></tr>`).join('')||'<tr><td colspan="4">No stylists configured.</td></tr>'}
-async function loadServices(){const d=await api('listServices');$('servicesBody').innerHTML=(d.services||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.category)}</td><td>${money(s.price)}</td><td>${esc(s.duration)} min</td><td><span class="badge">${String(s.active)==='true'?'Active':'Inactive'}</span></td></tr>`).join('')||'<tr><td colspan="5">No services configured.</td></tr>'}
+async function loadServices(){const d=await api('listServices');const rows=d.services||[];$('servicesBody').innerHTML=rows.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.category)}</td><td>${money(s.price)}</td><td>${esc(s.duration)} min</td><td><span class="badge">${String(s.active)==='true'?'Active':'Inactive'}</span></td><td class="actions"><button class="btn alt" data-service-action="edit" data-id="${esc(s.id)}">Edit</button>${String(s.active)==='true'?`<button class="btn danger" data-service-action="deactivate" data-id="${esc(s.id)}">Deactivate</button>`:`<button class="btn" data-service-action="restore" data-id="${esc(s.id)}">Restore</button>`}</td></tr>`).join('')||'<tr><td colspan="6">No services configured.</td></tr>';window._salonServices=rows}
+function resetServiceForm(){ $('serviceForm').reset();$('serviceId').value='';$('serviceDuration').value=30;$('saveServiceBtn').textContent='Add Service';$('cancelServiceEdit').classList.add('hidden') }
+$('serviceForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('serviceId').value;const payload={id,name:$('serviceName').value.trim(),category:$('serviceCategory').value.trim(),price:Number($('servicePrice').value),duration:Number($('serviceDuration').value)};try{if(id)await api('updateService',payload);else await api('addService',payload);message(id?'Service updated.':'Service added. Website price list and booking options will use this service.',false);resetServiceForm();await loadServices()}catch(err){message(err.message,true)}});
+$('cancelServiceEdit').addEventListener('click',resetServiceForm);
+$('servicesBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-service-action]');if(!b)return;const id=b.dataset.id,act=b.dataset.serviceAction;const item=(window._salonServices||[]).find(x=>String(x.id)===String(id));if(!item)return;try{if(act==='edit'){$('serviceId').value=item.id;$('serviceName').value=item.name;$('serviceCategory').value=item.category;$('servicePrice').value=item.price;$('serviceDuration').value=item.duration;$('saveServiceBtn').textContent='Update Service';$('cancelServiceEdit').classList.remove('hidden');$('serviceName').focus();return}if(act==='deactivate'&&!confirm('Deactivate '+item.name+'?'))return;await api(act==='deactivate'?'deleteService':'restoreService',{id});message(act==='deactivate'?'Service deactivated.':'Service restored.',false);await loadServices()}catch(err){message(err.message,true)}});
 async function loadPayments(){const d=await api('paymentReport',{dateFrom:$('payFrom').value||'0000-00-00',dateTo:$('payTo').value||'9999-99-99'});$('collected').textContent=money(d.totalCollected);$('cash').textContent=money(d.cash);$('upi').textContent=money(d.upi);$('outstanding').textContent=money(d.outstanding);$('paymentMeta').textContent=(d.transactions||0)+' paid transactions. Online: '+money(d.online)}
 async function loadTab(tab){hideMessage();try{if(tab==='appointments')await loadAppointments();if(tab==='customers')await loadCustomers();if(tab==='barbers')await loadBarbers();if(tab==='services')await loadServices();if(tab==='payments')await loadPayments()}catch(e){message(e.message,true)}}
 async function refreshAll(){hideMessage();try{await loadDashboard();await loadAppointments()}catch(e){message(e.message,true);if(/session expired/i.test(e.message)){token='';sessionStorage.removeItem('modernSalonAdminToken');showLogin()}}}
@@ -88,6 +331,6 @@ $('loadCustomers').addEventListener('click',()=>loadTab('customers').catch(e=>me
 $('loadPayments').addEventListener('click',()=>loadTab('payments').catch(e=>message(e.message,true)));
 $('appointmentsBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,act=b.dataset.action;try{b.disabled=true;if(act==='confirm'){await api('updateAppointment',{bookingId:id,status:'CONFIRMED'})}else if(act==='complete'){const method=(prompt('Payment method for balance collection: CASH, UPI or ONLINE','UPI')||'UPI').toUpperCase();await api('updateAppointment',{bookingId:id,status:'COMPLETED',paymentMethod:method})}else if(act==='cancel'){if(!confirm('Cancel this appointment?'))return;await api('updateAppointment',{bookingId:id,status:'CANCELLED'})}else if(act==='pay'){const amount=prompt('Enter payment amount. Outstanding: '+money(b.dataset.balance),b.dataset.balance);if(amount===null)return;const method=(prompt('Payment method: CASH, UPI or ONLINE','UPI')||'').toUpperCase();await api('recordPayment',{bookingId:id,amount:Number(amount),method})}message('Appointment updated successfully.',false);await refreshAll()}catch(err){message(err.message,true)}finally{b.disabled=false}});
 if(token){showApp()}else{showLogin()}
-})();
-</script>
-</body></html>
+})();</script>
+</body>
+</html>
