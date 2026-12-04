@@ -1,93 +1,1431 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modern Salon | Admin Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-<style>
-:root{--gold:#d1b27a;--bg:#080808;--panel:#151515;--line:#393127;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:14px Roboto,Arial,sans-serif}
-button,input,select{font:inherit}a{color:var(--gold);text-decoration:none}
-.top{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font:600 25px Oswald;color:var(--gold);letter-spacing:1px}.wrap{max-width:1400px;margin:auto;padding:24px}
-.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.login{max-width:420px;margin:9vh auto}.login h1{font:600 26px Oswald;color:var(--gold)}
-input,select{background:#090909;border:1px solid #49433a;color:white;padding:11px;border-radius:6px;width:100%}
-.btn{border:0;border-radius:6px;padding:10px 14px;background:var(--gold);color:#090909;font-weight:700;cursor:pointer}
-.btn:disabled{opacity:.55;cursor:not-allowed}.btn.alt{background:#29251e;color:var(--gold);border:1px solid var(--line)}.btn.danger{background:#5d2525;color:white}
-.error{color:#ff8585;margin-top:10px}.ok{color:var(--gold);margin-top:10px}.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
-.stat small{color:var(--muted)}.stat strong{display:block;font:600 28px Oswald;color:var(--gold);margin-top:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#1a1a1a;border:1px solid var(--line);color:#ddd;border-radius:6px;padding:10px 14px;cursor:pointer}.tabs button.active{background:var(--gold);color:#090909}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar>*{max-width:220px}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px;border-bottom:1px solid #37322a;vertical-align:top}th{color:var(--gold);font-weight:700;background:#101010}td small{color:var(--muted)}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:7px 9px;font-size:12px}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#302a20;color:var(--gold);font-size:11px}
-.msg{padding:10px 12px;border-radius:6px;background:#171717;margin:12px 0}.muted{color:var(--muted)}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:14px}.top{padding:14px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}}
-</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Modern Salon | Admin Dashboard</title>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+	<style>
+		:root {
+			--gold: #d1b27a;
+			--bg: #080808;
+			--panel: #151515;
+			--panel2: #101010;
+			--line: #393127;
+			--muted: #aaa
+		}
+
+		* {
+			box-sizing: border-box
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: #f5f5f5;
+			font: 14px Roboto,Arial,sans-serif
+		}
+
+		button, input, select, textarea {
+			font: inherit
+		}
+
+		a {
+			color: var(--gold);
+			text-decoration: none
+		}
+
+		.top {
+			padding: 16px 24px;
+			border-bottom: 1px solid var(--line);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap
+		}
+
+		.brand {
+			font: 600 24px Oswald;
+			color: var(--gold);
+			letter-spacing: 1px
+		}
+
+		.wrap {
+			max-width: 1440px;
+			margin: auto;
+			padding: 24px
+		}
+
+		.panel, .stat {
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			padding: 18px;
+			margin-bottom: 18px
+		}
+
+		.login {
+			max-width: 420px;
+			margin: 9vh auto
+		}
+
+			.login h1 {
+				font: 600 26px Oswald;
+				color: var(--gold)
+			}
+
+		label {
+			display: block;
+			font-size: 12px;
+			color: #ccc;
+			margin-bottom: 4px
+		}
+
+		input, select, textarea {
+			background: #090909;
+			border: 1px solid #49433a;
+			color: #fff;
+			padding: 10px;
+			border-radius: 6px;
+			width: 100%
+		}
+
+		.btn {
+			border: 0;
+			border-radius: 6px;
+			padding: 9px 13px;
+			background: var(--gold);
+			color: #090909;
+			font-weight: 700;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px
+		}
+
+			.btn:hover {
+				filter: brightness(1.06)
+			}
+
+			.btn:disabled {
+				opacity: .55;
+				cursor: not-allowed
+			}
+
+			.btn.alt {
+				background: #29251e;
+				color: var(--gold);
+				border: 1px solid var(--line)
+			}
+
+			.btn.wa {
+				background: #1b4d2e;
+				color: #d9ffea;
+				border: 1px solid #2e7d4b
+			}
+
+			.btn.danger {
+				background: #5d2525;
+				color: #fff
+			}
+
+		.error {
+			color: #ff8585;
+			margin-top: 10px
+		}
+
+		.ok {
+			color: var(--gold);
+			margin-top: 10px
+		}
+
+		.hidden {
+			display: none !important
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(4,minmax(0,1fr));
+			gap: 14px;
+			margin: 16px 0
+		}
+
+		.grid-2 {
+			display: grid;
+			grid-template-columns: repeat(2,minmax(0,1fr));
+			gap: 16px;
+			margin-top: 16px
+		}
+
+		.stat small {
+			color: var(--muted)
+		}
+
+		.stat strong {
+			display: block;
+			font: 600 28px Oswald;
+			color: var(--gold);
+			margin-top: 8px
+		}
+
+		.tabs {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin: 18px 0
+		}
+
+			.tabs button {
+				background: #1a1a1a;
+				border: 1px solid var(--line);
+				color: #ddd;
+				border-radius: 6px;
+				padding: 10px 14px;
+				cursor: pointer;
+				font-weight: 500
+			}
+
+				.tabs button.active {
+					background: var(--gold);
+					color: #090909;
+					font-weight: 700
+				}
+
+		.toolbar {
+			display: flex;
+			gap: 10px;
+			align-items: flex-end;
+			flex-wrap: wrap;
+			margin-bottom: 14px
+		}
+
+			.toolbar .field {
+				min-width: 165px;
+				max-width: 240px;
+				flex: 1
+			}
+
+		.section-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+			margin-bottom: 12px
+		}
+
+			.section-head h2, .section-head h3 {
+				margin: 0;
+				font: 600 20px Oswald;
+				color: var(--gold)
+			}
+
+		.table-wrap {
+			overflow: auto
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			min-width: 820px
+		}
+
+		th, td {
+			text-align: left;
+			padding: 10px;
+			border-bottom: 1px solid #37322a;
+			vertical-align: top
+		}
+
+		th {
+			color: var(--gold);
+			font-weight: 700;
+			background: var(--panel2)
+		}
+
+		td small {
+			color: var(--muted)
+		}
+
+		.actions {
+			display: flex;
+			gap: 6px;
+			flex-wrap: wrap
+		}
+
+			.actions .btn {
+				padding: 6px 8px;
+				font-size: 12px
+			}
+
+		.badge {
+			display: inline-block;
+			padding: 4px 8px;
+			border-radius: 20px;
+			background: #302a20;
+			color: var(--gold);
+			font-size: 11px
+		}
+
+		.msg {
+			padding: 10px 14px;
+			border-radius: 6px;
+			background: #171717;
+			border: 1px solid var(--line);
+			margin: 12px 0;
+			font-weight: 500
+		}
+
+		.muted {
+			color: var(--muted)
+		}
+
+		.modal-backdrop {
+			position: fixed;
+			inset: 0;
+			background: rgba(0,0,0,.78);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+			z-index: 999
+		}
+
+		.modal-box {
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			width: 100%;
+			max-width: 520px;
+			max-height: 90vh;
+			overflow: auto;
+			padding: 20px
+		}
+
+		.modal-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 14px
+		}
+
+			.modal-head h3 {
+				margin: 0;
+				font: 600 20px Oswald;
+				color: var(--gold)
+			}
+
+		.form-row {
+			margin-bottom: 12px
+		}
+
+		.form-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 10px
+		}
+
+		@media(max-width:900px) {
+			.grid {
+				grid-template-columns: repeat(2,minmax(0,1fr))
+			}
+
+			.grid-2 {
+				grid-template-columns: 1fr
+			}
+		}
+
+		@media(max-width:600px) {
+			.grid {
+				grid-template-columns: 1fr 1fr
+			}
+
+			.form-grid {
+				grid-template-columns: 1fr
+			}
+
+			.wrap {
+				padding: 14px
+			}
+
+			.top {
+				padding: 14px
+			}
+		}
+	</style>
 </head>
 <body>
-<header class="top"><div class="brand"><i class="fas fa-cut"></i> MODERN SALON <span class="muted">/ ADMIN</span></div><div><a href="index.html">View Website</a> <button id="logoutBtn" class="btn alt hidden">Logout</button></div></header>
-<main class="wrap">
-<section id="loginPanel" class="panel login">
-<h1>Admin Login</h1><p class="muted">Sign in to manage salon appointments and reports.</p>
-<form id="loginForm"><label>Admin PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Enter admin PIN"><button class="btn" style="width:100%;margin-top:14px" id="loginBtn">LOGIN</button></form>
-<div id="loginMsg"></div>
-</section>
-<section id="appPanel" class="hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font:600 30px Oswald;margin:0;color:var(--gold)">Dashboard Overview</h1><p class="muted">Modern Salon appointment management</p></div><button class="btn alt" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button></div>
-<div class="grid">
-<div class="stat"><small>Today's Appointments</small><strong id="todayCount">0</strong></div>
-<div class="stat"><small>Pending / Confirmed</small><strong id="pendingCount">0</strong></div>
-<div class="stat"><small>Completed</small><strong id="completedCount">0</strong></div>
-<div class="stat"><small>Today's Collection</small><strong id="todayRevenue">₹0</strong></div>
-</div>
-<div class="tabs">
-<button class="active" data-tab="appointments">Appointments</button><button data-tab="customers">Customers</button><button data-tab="barbers">Barbers</button><button data-tab="services">Services</button><button data-tab="payments">Payments</button>
-</div>
-<div id="globalMsg" class="msg hidden"></div>
-<section class="panel tabPanel" id="tab-appointments">
-<h2>Appointments</h2><div class="toolbar"><label>From <input type="date" id="apptFrom"></label><label>To <input type="date" id="apptTo"></label><button class="btn" id="loadAppointments">Load</button></div>
-<div class="table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Date / Time</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
-</section>
-<section class="panel tabPanel hidden" id="tab-customers"><h2>Customers</h2><div class="toolbar"><input id="customerSearch" placeholder="Search name or mobile"><button class="btn" id="loadCustomers">Search</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Bookings</th><th>Visits</th><th>Last Visit</th><th>Total Spent</th></tr></thead><tbody id="customersBody"></tbody></table></div></section>
-<section class="panel tabPanel hidden" id="tab-barbers"><h2>Barbers / Stylists</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Status</th><th>Created</th></tr></thead><tbody id="barbersBody"></tbody></table></div></section>
-<section class="panel tabPanel hidden" id="tab-services"><h2>Services</h2><div class="table-wrap"><table><thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th></tr></thead><tbody id="servicesBody"></tbody></table></div></section>
-<section class="panel tabPanel hidden" id="tab-payments"><h2>Payment Report</h2><div class="toolbar"><label>From <input type="date" id="payFrom"></label><label>To <input type="date" id="payTo"></label><button class="btn" id="loadPayments">Load Report</button></div><div class="grid"><div class="stat"><small>Total Collected</small><strong id="collected">₹0</strong></div><div class="stat"><small>Cash</small><strong id="cash">₹0</strong></div><div class="stat"><small>UPI</small><strong id="upi">₹0</strong></div><div class="stat"><small>Outstanding</small><strong id="outstanding">₹0</strong></div></div><p class="muted" id="paymentMeta"></p></section>
-</section>
-</main>
-<script>
+	<header class="top">
+		<div class="brand"><i class="fas fa-cut"></i> MODERN SALON <span class="muted">/ ADMIN</span></div>
+		<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+			<button id="openImportBtn" class="btn alt hidden"><i class="fas fa-file-excel"></i> Import Excel</button>
+			<a href="index.html">View Website</a>
+			<button id="logoutBtn" class="btn alt hidden">Logout</button>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<section id="loginPanel" class="panel login">
+			<h1>Admin Login</h1>
+			<p class="muted">Sign in to manage salon appointments, barbers, services, and reports.</p>
+			<form id="loginForm">
+				<div class="form-row">
+					<label>Admin PIN</label>
+					<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Enter admin PIN">
+				</div>
+				<button class="btn" style="width:100%;justify-content:center;margin-top:8px" id="loginBtn">LOGIN</button>
+			</form>
+			<div id="loginMsg"></div>
+		</section>
+
+		<section id="appPanel" class="hidden">
+			<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+				<div>
+					<h1 style="font:600 30px Oswald;margin:0;color:var(--gold)">Dashboard Overview</h1>
+					<p class="muted" style="margin:4px 0 0">Modern Salon management &amp; reports</p>
+				</div>
+				<div style="display:flex;gap:8px;flex-wrap:wrap">
+					<button class="btn" id="openAddApptBtn"><i class="fas fa-plus"></i> New Appointment</button>
+					<button class="btn alt" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+				</div>
+			</div>
+
+			<div class="grid">
+				<div class="stat"><small>Today's Orders</small><strong id="todayCount">0</strong></div>
+				<div class="stat"><small>Total Orders</small><strong id="totalOrders">0</strong></div>
+				<div class="stat"><small>Completed Today</small><strong id="completedCount">0</strong></div>
+				<div class="stat"><small>Today's Revenue</small><strong id="todayRevenue">₹0</strong></div>
+			</div>
+
+			<div class="tabs">
+				<button class="active" data-tab="appointments">Appointments</button>
+				<button data-tab="customers">Customers</button>
+				<button data-tab="barbers">Barbers</button>
+				<button data-tab="services">Services</button>
+				<button data-tab="payments">Payments &amp; Barber Report</button>
+			</div>
+
+			<div id="globalMsg" class="msg hidden"></div>
+
+			<!-- APPOINTMENTS TAB -->
+			<section class="panel tabPanel" id="tab-appointments">
+				<div class="section-head">
+					<h2>Appointments</h2>
+					<div style="display:flex;gap:8px;flex-wrap:wrap">
+						<button class="btn" id="addApptBtn2"><i class="fas fa-plus"></i> Add Appointment</button>
+						<button class="btn alt" data-import-entity="APPOINTMENTS"><i class="fas fa-file-excel"></i> Import Excel</button>
+					</div>
+				</div>
+				<div class="toolbar">
+					<div class="field"><label>From</label><input type="date" id="apptFrom"></div>
+					<div class="field"><label>To</label><input type="date" id="apptTo"></div>
+					<div class="field"><label>Barber</label><select id="apptBarberFilter"><option value="ALL">All Barbers</option></select></div>
+					<div class="field"><label>Search</label><input id="apptSearch" placeholder="Booking ID, name, phone"></div>
+					<button class="btn" id="loadAppointments">Load</button>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th>Booking</th>
+								<th>Customer</th>
+								<th>Service</th>
+								<th>Stylist / Barber</th>
+								<th>Date / Time (12h)</th>
+								<th>Amount</th>
+								<th>Status</th>
+								<th>Actions &amp; WhatsApp</th>
+							</tr>
+						</thead>
+						<tbody id="appointmentsBody"><tr><td colspan="8">Loading...</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- CUSTOMERS TAB -->
+			<section class="panel tabPanel hidden" id="tab-customers">
+				<div class="section-head">
+					<h2>Customers</h2>
+					<button class="btn alt" data-import-entity="CUSTOMERS"><i class="fas fa-file-excel"></i> Import Excel</button>
+				</div>
+				<div class="toolbar">
+					<div class="field"><label>Search</label><input id="customerSearch" placeholder="Search name or mobile"></div>
+					<button class="btn" id="loadCustomers">Search</button>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead><tr><th>Name</th><th>Mobile</th><th>Bookings</th><th>Visits</th><th>Last Visit</th><th>Total Spent</th></tr></thead>
+						<tbody id="customersBody"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- BARBERS TAB -->
+			<section class="panel tabPanel hidden" id="tab-barbers">
+				<div class="section-head">
+					<h2>Barbers / Stylists</h2>
+					<div style="display:flex;gap:8px;flex-wrap:wrap">
+						<button class="btn" id="openAddBarberBtn"><i class="fas fa-user-plus"></i> Add Barber</button>
+						<button class="btn alt" data-import-entity="BARBERS"><i class="fas fa-file-excel"></i> Import Excel</button>
+					</div>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead><tr><th>Name</th><th>Phone</th><th>Shift</th><th>Status</th><th>Actions</th></tr></thead>
+						<tbody id="barbersBody"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- SERVICES TAB -->
+			<section class="panel tabPanel hidden" id="tab-services">
+				<div class="section-head">
+					<h2>Services</h2>
+					<div style="display:flex;gap:8px;flex-wrap:wrap">
+						<button class="btn" id="openAddServiceBtn"><i class="fas fa-plus-circle"></i> Add Service</button>
+						<button class="btn alt" data-import-entity="SERVICES"><i class="fas fa-file-excel"></i> Import Excel</button>
+					</div>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+						<tbody id="servicesBody"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- PAYMENTS & BARBER-WISE / DAY-WISE REPORT TAB -->
+			<section class="panel tabPanel hidden" id="tab-payments">
+				<div class="section-head">
+					<h2>Payment Report (Barber-wise &amp; Day-wise)</h2>
+				</div>
+				<div class="toolbar">
+					<div class="field"><label>From Date</label><input type="date" id="payFrom"></div>
+					<div class="field"><label>To Date</label><input type="date" id="payTo"></div>
+					<div class="field"><label>Barber Filter</label><select id="payBarberFilter"><option value="ALL">All Barbers</option></select></div>
+					<button class="btn" id="loadPayments">Load Report</button>
+				</div>
+				<div class="grid">
+					<div class="stat"><small>Total Collected</small><strong id="collected">₹0</strong></div>
+					<div class="stat"><small>Cash</small><strong id="cash">₹0</strong></div>
+					<div class="stat"><small>UPI / Online</small><strong id="upi">₹0</strong></div>
+					<div class="stat"><small>Outstanding</small><strong id="outstanding">₹0</strong></div>
+				</div>
+				<p class="muted" id="paymentMeta"></p>
+
+				<div class="grid-2">
+					<div class="panel" style="margin:0">
+						<div class="section-head"><h3>Barber-wise Report (Bookings &amp; Earnings)</h3></div>
+						<div class="table-wrap" style="min-width:0">
+							<table style="min-width:460px">
+								<thead><tr><th>Barber</th><th>Bookings</th><th>Completed</th><th>Earnings</th><th>Pending</th></tr></thead>
+								<tbody id="barberReportBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+							</table>
+						</div>
+					</div>
+
+					<div class="panel" style="margin:0">
+						<div class="section-head"><h3>Day-wise Payment Collection</h3></div>
+						<div class="table-wrap" style="min-width:0">
+							<table style="min-width:460px">
+								<thead><tr><th>Date</th><th>Txns</th><th>Cash</th><th>UPI</th><th>Total</th></tr></thead>
+								<tbody id="dayReportBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</section>
+		</section>
+	</main>
+
+	<!-- APPOINTMENT ADD / EDIT / RESCHEDULE MODAL -->
+	<div id="apptModal" class="modal-backdrop hidden">
+		<div class="modal-box">
+			<div class="modal-head">
+				<h3 id="apptModalTitle">Appointment</h3>
+				<button class="btn alt" type="button" data-close="apptModal">&times;</button>
+			</div>
+			<form id="apptForm">
+				<input type="hidden" id="apptMode" value="add">
+				<input type="hidden" id="apptEditId">
+				<div class="form-grid" id="apptCustFields">
+					<div class="form-row"><label>Customer Name</label><input id="apptCustName" required placeholder="Customer name"></div>
+					<div class="form-row"><label>Mobile (10 digits)</label><input id="apptCustPhone" required placeholder="9876543210"></div>
+				</div>
+				<div class="form-grid" id="apptSvcFields">
+					<div class="form-row"><label>Service</label><select id="apptServiceId"></select></div>
+					<div class="form-row"><label>Barber</label><select id="apptBarberId"></select></div>
+				</div>
+				<div class="form-grid">
+					<div class="form-row"><label>Date</label><input type="date" id="apptDate" required></div>
+					<div class="form-row"><label>Time (e.g. 02:30 PM or 14:30)</label><input id="apptTime" required placeholder="02:30 PM"></div>
+				</div>
+				<div class="form-row" id="apptNotesRow"><label>Notes</label><input id="apptNotes" placeholder="Optional notes"></div>
+				<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+					<button class="btn alt" type="button" data-close="apptModal">Close</button>
+					<button class="btn" type="submit" id="apptSaveBtn">Save</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- REASSIGN BARBER MODAL -->
+	<div id="reassignModal" class="modal-backdrop hidden">
+		<div class="modal-box">
+			<div class="modal-head">
+				<h3>Reassign Barber</h3>
+				<button class="btn alt" type="button" data-close="reassignModal">&times;</button>
+			</div>
+			<form id="reassignForm">
+				<input type="hidden" id="reassignBookingId">
+				<p class="muted" id="reassignInfo"></p>
+				<div class="form-row">
+					<label>Select New Barber</label>
+					<select id="reassignBarberSelect" required></select>
+				</div>
+				<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+					<button class="btn alt" type="button" data-close="reassignModal">Cancel</button>
+					<button class="btn" type="submit">Assign Barber</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- BARBER ADD / EDIT MODAL -->
+	<div id="barberModal" class="modal-backdrop hidden">
+		<div class="modal-box">
+			<div class="modal-head">
+				<h3 id="barberModalTitle">Add Barber</h3>
+				<button class="btn alt" type="button" data-close="barberModal">&times;</button>
+			</div>
+			<form id="barberForm">
+				<input type="hidden" id="barberIdInput">
+				<div class="form-row"><label>Barber Name</label><input id="barberNameInput" required placeholder="Enter name"></div>
+				<div class="form-row"><label>Phone (Optional, 10 digits)</label><input id="barberPhoneInput" placeholder="9876543210"></div>
+				<div class="form-grid">
+					<div class="form-row"><label>Shift Start</label><input id="barberStartInput" value="07:00 AM"></div>
+					<div class="form-row"><label>Shift End</label><input id="barberEndInput" value="10:00 PM"></div>
+				</div>
+				<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+					<button class="btn alt" type="button" data-close="barberModal">Cancel</button>
+					<button class="btn" type="submit">Save Barber</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- SERVICE ADD / EDIT MODAL -->
+	<div id="serviceModal" class="modal-backdrop hidden">
+		<div class="modal-box">
+			<div class="modal-head">
+				<h3 id="serviceModalTitle">Add Service</h3>
+				<button class="btn alt" type="button" data-close="serviceModal">&times;</button>
+			</div>
+			<form id="serviceForm">
+				<input type="hidden" id="serviceIdInput">
+				<div class="form-row"><label>Service Name</label><input id="serviceNameInput" required placeholder="e.g. Hair Cut Men"></div>
+				<div class="form-row"><label>Category</label><input id="serviceCategoryInput" required placeholder="e.g. Hair Cut & Styling"></div>
+				<div class="form-grid">
+					<div class="form-row"><label>Price (₹)</label><input type="number" id="servicePriceInput" min="0" step="1" required placeholder="150"></div>
+					<div class="form-row"><label>Duration (mins)</label><input type="number" id="serviceDurationInput" min="5" step="5" required placeholder="30"></div>
+				</div>
+				<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+					<button class="btn alt" type="button" data-close="serviceModal">Cancel</button>
+					<button class="btn" type="submit">Save Service</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- WHATSAPP MESSAGE MODAL -->
+	<div id="waModal" class="modal-backdrop hidden">
+		<div class="modal-box">
+			<div class="modal-head">
+				<h3><i class="fab fa-whatsapp"></i> Customer WhatsApp Message</h3>
+				<button class="btn alt" type="button" data-close="waModal">&times;</button>
+			</div>
+			<input type="hidden" id="waBookingId">
+			<input type="hidden" id="waPhone">
+			<div class="form-row">
+				<label>Message Template Type</label>
+				<select id="waTypeSelect">
+					<option value="CONFIRMATION">Booking Confirmation</option>
+					<option value="RESCHEDULE">Reschedule</option>
+					<option value="BARBER_CHANGE">Barber Change</option>
+					<option value="CANCELLED">Cancellation</option>
+				</select>
+			</div>
+			<div class="form-row">
+				<label>Message Preview</label>
+				<textarea id="waMessageText" rows="7"></textarea>
+			</div>
+			<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+				<button class="btn alt" type="button" id="waCopyBtn"><i class="far fa-copy"></i> Copy</button>
+				<a class="btn wa" id="waSendLink" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Send on WhatsApp</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- EXCEL IMPORT MODAL -->
+	<div id="importModal" class="modal-backdrop hidden">
+		<div class="modal-box">
+			<div class="modal-head">
+				<h3><i class="fas fa-file-excel"></i> Import Excel / CSV</h3>
+				<button class="btn alt" type="button" data-close="importModal">&times;</button>
+			</div>
+			<form id="importForm">
+				<div class="form-row">
+					<label>Select Data Type</label>
+					<select id="importEntitySelect">
+						<option value="APPOINTMENTS">Appointments (customerName, phone, serviceName, barberName, date, time, price, status)</option>
+						<option value="BARBERS">Barbers (name, phone)</option>
+						<option value="SERVICES">Services (name, category, price, duration)</option>
+						<option value="CUSTOMERS">Customers (name, phone)</option>
+					</select>
+				</div>
+				<div class="form-row">
+					<label>Choose Excel (.xlsx, .xls) or CSV File</label>
+					<input type="file" id="importFileInput" accept=".xlsx,.xls,.csv" required>
+				</div>
+				<p class="muted" id="importPreviewInfo">Select a file to preview rows.</p>
+				<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+					<button class="btn alt" type="button" data-close="importModal">Cancel</button>
+					<button class="btn" type="submit" id="importSubmitBtn">Import Data</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script>
 (function(){
-const API_URL='https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
-const $=id=>document.getElementById(id);let token=sessionStorage.getItem('modernSalonAdminToken')||'';
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function message(t,bad){$('globalMsg').textContent=t;$('globalMsg').classList.remove('hidden');$('globalMsg').style.color=bad?'#ff8585':'var(--gold)';}
-function hideMessage(){$('globalMsg').classList.add('hidden')}
-async function api(action,data={}){const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data,token})});const json=await res.json();if(!json.ok)throw Error(json.error||'Request failed');return json.data}
-function showApp(){ $('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');refreshAll();}
-function showLogin(){ $('loginPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');$('logoutBtn').classList.add('hidden');}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginMsg').textContent='Signing in...';try{const d=await api('adminLogin',{pin:$('pin').value});token=d.token;sessionStorage.setItem('modernSalonAdminToken',token);$('pin').value='';$('loginMsg').textContent='';showApp()}catch(err){$('loginMsg').className='error';$('loginMsg').textContent=err.message}finally{$('loginBtn').disabled=false}});
-$('logoutBtn').addEventListener('click',async()=>{try{await api('adminLogout')}catch(e){}token='';sessionStorage.removeItem('modernSalonAdminToken');showLogin()});
-$('refreshBtn').addEventListener('click',refreshAll);
-document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tabPanel').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+btn.dataset.tab));loadTab(btn.dataset.tab)}));
-function today(){const d=new Date(),local=new Date(d-d.getTimezoneOffset()*60000);return local.toISOString().slice(0,10)}
-$('apptFrom').value=today();$('apptTo').value=today();$('payFrom').value=today();$('payTo').value=today();
-async function loadDashboard(){const d=await api('dashboard');$('todayCount').textContent=d.todayCount||0;$('pendingCount').textContent=d.pendingCount||0;$('completedCount').textContent=d.completedCount||0;$('todayRevenue').textContent=money(d.todayRevenue)}
-async function loadAppointments(){const d=await api('listAppointments',{dateFrom:$('apptFrom').value||'0000-00-00',dateTo:$('apptTo').value||'9999-99-99'});const rows=d.appointments||[];$('appointmentsBody').innerHTML=rows.length?rows.map(a=>`<tr><td><b>${esc(a.id)}</b><br><small>${esc(a.createdAt||'')}</small></td><td>${esc(a.customerName)}<br><small>${esc(a.phone)}</small></td><td>${esc(a.serviceName)}</td><td>${esc(a.barberName)}</td><td>${esc(String(a.date||'').slice(0,10))}<br>${esc(a.time)}</td><td>${money(a.price)}<br><small>Paid ${money(a.paidAmount)} / Due ${money(a.balanceAmount)}</small></td><td><span class="badge">${esc(a.status)}</span></td><td><div class="actions">${String(a.status).toUpperCase()!=='CANCELLED'&&String(a.status).toUpperCase()!=='COMPLETED'?`<button class="btn" data-action="confirm" data-id="${esc(a.id)}">Confirm</button><button class="btn alt" data-action="complete" data-id="${esc(a.id)}">Complete</button><button class="btn danger" data-action="cancel" data-id="${esc(a.id)}">Cancel</button>`:''}${Number(a.balanceAmount)>0&&String(a.status).toUpperCase()!=='CANCELLED'?`<button class="btn alt" data-action="pay" data-id="${esc(a.id)}" data-balance="${Number(a.balanceAmount)}">Add Payment</button>`:''}</div></td></tr>`).join(''):'<tr><td colspan="8">No appointments found for this date range.</td></tr>'}
-async function loadCustomers(){const d=await api('listCustomers',{search:$('customerSearch').value});const rows=d.customers||[];$('customersBody').innerHTML=rows.length?rows.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${c.bookingCount||0}</td><td>${c.visitCount||0}</td><td>${esc(String(c.lastVisit||'').slice(0,10))}</td><td>${money(c.totalSpent)}</td></tr>`).join(''):'<tr><td colspan="6">No customers found.</td></tr>'}
-async function loadBarbers(){const d=await api('listBarbers');$('barbersBody').innerHTML=(d.barbers||[]).map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td><span class="badge">${String(b.active)==='true'?'Active':'Inactive'}</span></td><td>${esc(b.createdAt)}</td></tr>`).join('')||'<tr><td colspan="4">No stylists configured.</td></tr>'}
-async function loadServices(){const d=await api('listServices');$('servicesBody').innerHTML=(d.services||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.category)}</td><td>${money(s.price)}</td><td>${esc(s.duration)} min</td><td><span class="badge">${String(s.active)==='true'?'Active':'Inactive'}</span></td></tr>`).join('')||'<tr><td colspan="5">No services configured.</td></tr>'}
-async function loadPayments(){const d=await api('paymentReport',{dateFrom:$('payFrom').value||'0000-00-00',dateTo:$('payTo').value||'9999-99-99'});$('collected').textContent=money(d.totalCollected);$('cash').textContent=money(d.cash);$('upi').textContent=money(d.upi);$('outstanding').textContent=money(d.outstanding);$('paymentMeta').textContent=(d.transactions||0)+' paid transactions. Online: '+money(d.online)}
-async function loadTab(tab){hideMessage();try{if(tab==='appointments')await loadAppointments();if(tab==='customers')await loadCustomers();if(tab==='barbers')await loadBarbers();if(tab==='services')await loadServices();if(tab==='payments')await loadPayments()}catch(e){message(e.message,true)}}
-async function refreshAll(){hideMessage();try{await loadDashboard();await loadAppointments()}catch(e){message(e.message,true);if(/session expired/i.test(e.message)){token='';sessionStorage.removeItem('modernSalonAdminToken');showLogin()}}}
-$('loadAppointments').addEventListener('click',()=>loadTab('appointments').catch(e=>message(e.message,true)));
-$('loadCustomers').addEventListener('click',()=>loadTab('customers').catch(e=>message(e.message,true)));
-$('loadPayments').addEventListener('click',()=>loadTab('payments').catch(e=>message(e.message,true)));
-$('appointmentsBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id,act=b.dataset.action;try{b.disabled=true;if(act==='confirm'){await api('updateAppointment',{bookingId:id,status:'CONFIRMED'})}else if(act==='complete'){const method=(prompt('Payment method for balance collection: CASH, UPI or ONLINE','UPI')||'UPI').toUpperCase();await api('updateAppointment',{bookingId:id,status:'COMPLETED',paymentMethod:method})}else if(act==='cancel'){if(!confirm('Cancel this appointment?'))return;await api('updateAppointment',{bookingId:id,status:'CANCELLED'})}else if(act==='pay'){const amount=prompt('Enter payment amount. Outstanding: '+money(b.dataset.balance),b.dataset.balance);if(amount===null)return;const method=(prompt('Payment method: CASH, UPI or ONLINE','UPI')||'').toUpperCase();await api('recordPayment',{bookingId:id,amount:Number(amount),method})}message('Appointment updated successfully.',false);await refreshAll()}catch(err){message(err.message,true)}finally{b.disabled=false}});
-if(token){showApp()}else{showLogin()}
+const API_URL = 'https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('modernSalonAdminToken') || '';
+let barbersCache = [];
+let servicesCache = [];
+let appointmentsCache = [];
+let parsedImportRows = [];
+
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const openModal = id => $(id).classList.remove('hidden');
+const closeModal = id => $(id).classList.add('hidden');
+
+function message(t, bad) {
+  $('globalMsg').textContent = t;
+  $('globalMsg').classList.remove('hidden');
+  $('globalMsg').style.color = bad ? '#ff8585' : 'var(--gold)';
+}
+function hideMessage() { $('globalMsg').classList.add('hidden'); }
+
+async function api(action, data = {}) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({action, ...data, token})
+  });
+  const json = await res.json();
+  if (!json.ok) throw Error(json.error || 'Request failed');
+  return json.data;
+}
+
+function buildWaUrl(phone, text) {
+  let num = String(phone || '').replace(/\D/g, '');
+  if (num.length === 10) num = '91' + num;
+  return num ? ('https://wa.me/' + num + '?text=' + encodeURIComponent(text || '')) : '';
+}
+
+function showApp() {
+  $('loginPanel').classList.add('hidden');
+  $('appPanel').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('openImportBtn').classList.remove('hidden');
+  refreshAll();
+}
+
+function showLogin() {
+  $('loginPanel').classList.remove('hidden');
+  $('appPanel').classList.add('hidden');
+  $('logoutBtn').classList.add('hidden');
+  $('openImportBtn').classList.add('hidden');
+}
+
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => closeModal(btn.dataset.close));
+});
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginBtn').disabled = true;
+  $('loginMsg').textContent = 'Signing in...';
+  try {
+    const d = await api('adminLogin', {pin: $('pin').value});
+    token = d.token;
+    sessionStorage.setItem('modernSalonAdminToken', token);
+    $('pin').value = '';
+    $('loginMsg').textContent = '';
+    showApp();
+  } catch (err) {
+    $('loginMsg').className = 'error';
+    $('loginMsg').textContent = err.message;
+  } finally {
+    $('loginBtn').disabled = false;
+  }
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  try { await api('adminLogout'); } catch (e) {}
+  token = '';
+  sessionStorage.removeItem('modernSalonAdminToken');
+  showLogin();
+});
+
+$('refreshBtn').addEventListener('click', refreshAll);
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === btn));
+    document.querySelectorAll('.tabPanel').forEach(x => x.classList.toggle('hidden', x.id !== 'tab-' + btn.dataset.tab));
+    loadTab(btn.dataset.tab);
+  });
+});
+
+function today() {
+  const d = new Date(), local = new Date(d - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+$('apptFrom').value = today();
+$('apptTo').value = today();
+$('payFrom').value = today();
+$('payTo').value = today();
+
+async function syncMetaDropdowns() {
+  try {
+    const [bRes, sRes] = await Promise.all([api('listBarbers'), api('listServices')]);
+    barbersCache = (bRes.barbers || []).filter(b => String(b.active) === 'true' || b.active === true);
+    servicesCache = (sRes.services || []).filter(s => String(s.active) === 'true' || s.active === true);
+
+    const opts = barbersCache.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+    $('apptBarberFilter').innerHTML = `<option value="ALL">All Barbers</option>` + opts;
+    $('payBarberFilter').innerHTML = `<option value="ALL">All Barbers</option>` + opts;
+    $('apptBarberId').innerHTML = `<option value="ANY">Auto Assign (Any Available)</option>` + opts;
+    $('reassignBarberSelect').innerHTML = opts;
+    $('apptServiceId').innerHTML = servicesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${money(s.price)})</option>`).join('');
+  } catch (e) {}
+}
+
+async function loadDashboard() {
+  const d = await api('dashboard');
+  $('todayCount').textContent = d.todayOrders ?? d.todayCount ?? 0;
+  $('totalOrders').textContent = d.totalOrders ?? 0;
+  $('completedCount').textContent = d.completedCount ?? 0;
+  $('todayRevenue').textContent = money(d.todayRevenue);
+}
+
+async function loadAppointments() {
+  const d = await api('listAppointments', {
+    dateFrom: $('apptFrom').value || '0000-00-00',
+    dateTo: $('apptTo').value || '9999-99-99',
+    barberId: $('apptBarberFilter').value || 'ALL',
+    search: $('apptSearch').value || ''
+  });
+  appointmentsCache = d.appointments || [];
+  $('appointmentsBody').innerHTML = appointmentsCache.length ? appointmentsCache.map(a => {
+    const st = String(a.status || '').toUpperCase();
+    const isOpen = st !== 'CANCELLED' && st !== 'COMPLETED';
+    return `<tr>
+      <td><b>${esc(a.id)}</b><br><small>${esc(a.createdAt || '')}</small></td>
+      <td>${esc(a.customerName)}<br><small>${esc(a.phone)}</small></td>
+      <td>${esc(a.serviceName)}</td>
+      <td><b>${esc(a.barberName)}</b></td>
+      <td>${esc(String(a.date || '').slice(0, 10))}<br><b>${esc(a.time)}</b></td>
+      <td>${money(a.price)}<br><small>Paid ${money(a.paidAmount)} / Due ${money(a.balanceAmount)}</small></td>
+      <td><span class="badge">${esc(a.status)}</span></td>
+      <td>
+        <div class="actions">
+          ${isOpen ? `<button class="btn" data-action="confirm" data-id="${esc(a.id)}">Confirm</button>` : ''}
+          ${isOpen ? `<button class="btn alt" data-action="complete" data-id="${esc(a.id)}">Complete</button>` : ''}
+          ${isOpen ? `<button class="btn alt" data-action="reschedule" data-id="${esc(a.id)}">Reschedule</button>` : ''}
+          ${isOpen ? `<button class="btn alt" data-action="reassign" data-id="${esc(a.id)}">Reassign</button>` : ''}
+          ${isOpen ? `<button class="btn alt" data-action="edit" data-id="${esc(a.id)}">Edit</button>` : ''}
+          ${Number(a.balanceAmount) > 0 && st !== 'CANCELLED' ? `<button class="btn alt" data-action="pay" data-id="${esc(a.id)}" data-balance="${Number(a.balanceAmount)}">Pay</button>` : ''}
+          ${st !== 'CANCELLED' ? `<button class="btn danger" data-action="cancel" data-id="${esc(a.id)}">Cancel</button>` : ''}
+          <button class="btn danger" data-action="delete" data-id="${esc(a.id)}">Delete</button>
+          <button class="btn wa" data-action="whatsapp" data-id="${esc(a.id)}"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="8">No appointments found for this filter.</td></tr>';
+}
+
+async function loadCustomers() {
+  const d = await api('listCustomers', {search: $('customerSearch').value});
+  const rows = d.customers || [];
+  $('customersBody').innerHTML = rows.length ? rows.map(c => `<tr>
+    <td>${esc(c.name)}</td>
+    <td>${esc(c.phone)}</td>
+    <td>${c.bookingCount || 0}</td>
+    <td>${c.visitCount || 0}</td>
+    <td>${esc(String(c.lastVisit || '').slice(0, 10))}</td>
+    <td>${money(c.totalSpent)}</td>
+  </tr>`).join('') : '<tr><td colspan="6">No customers found.</td></tr>';
+}
+
+async function loadBarbers() {
+  const d = await api('listBarbers');
+  const list = d.barbers || [];
+  $('barbersBody').innerHTML = list.length ? list.map(b => {
+    const active = String(b.active) === 'true' || b.active === true;
+    return `<tr>
+      <td><b>${esc(b.name)}</b></td>
+      <td>${esc(b.phone || '-')}</td>
+      <td><small>${esc(b.startTime || '07:00 AM')} - ${esc(b.endTime || '10:00 PM')}</small></td>
+      <td><span class="badge">${active ? 'Active' : 'Inactive'}</span></td>
+      <td>
+        <div class="actions">
+          <button class="btn alt" data-baction="edit" data-id="${esc(b.id)}">Edit</button>
+          ${active
+            ? `<button class="btn danger" data-baction="deactivate" data-id="${esc(b.id)}">Deactivate</button>`
+            : `<button class="btn" data-baction="restore" data-id="${esc(b.id)}">Restore</button>`}
+          <button class="btn danger" data-baction="hardDelete" data-id="${esc(b.id)}">Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="5">No barbers configured.</td></tr>';
+}
+
+async function loadServices() {
+  const d = await api('listServices');
+  const list = d.services || [];
+  $('servicesBody').innerHTML = list.length ? list.map(s => {
+    const active = String(s.active) === 'true' || s.active === true;
+    return `<tr>
+      <td><b>${esc(s.name)}</b></td>
+      <td>${esc(s.category)}</td>
+      <td>${money(s.price)}</td>
+      <td>${esc(s.duration)} min</td>
+      <td><span class="badge">${active ? 'Active' : 'Inactive'}</span></td>
+      <td>
+        <div class="actions">
+          <button class="btn alt" data-saction="edit" data-id="${esc(s.id)}">Edit</button>
+          ${active
+            ? `<button class="btn danger" data-saction="deactivate" data-id="${esc(s.id)}">Deactivate</button>`
+            : `<button class="btn" data-saction="restore" data-id="${esc(s.id)}">Restore</button>`}
+          <button class="btn danger" data-saction="hardDelete" data-id="${esc(s.id)}">Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6">No services configured.</td></tr>';
+}
+
+async function loadPayments() {
+  const dateFrom = $('payFrom').value || '0000-00-00';
+  const dateTo = $('payTo').value || '9999-99-99';
+  const barberId = $('payBarberFilter').value || 'ALL';
+
+  const [pRes, bPerf] = await Promise.all([
+    api('paymentReport', {dateFrom, dateTo, barberId}),
+    api('barberPerformance', {dateFrom, dateTo, barberId})
+  ]);
+
+  $('collected').textContent = money(pRes.totalCollected);
+  $('cash').textContent = money(pRes.cash);
+  $('upi').textContent = money(Number(pRes.upi || 0) + Number(pRes.online || 0));
+  $('outstanding').textContent = money(pRes.outstanding);
+  $('paymentMeta').textContent = `${pRes.transactions || 0} paid transactions | UPI: ${money(pRes.upi)} | Online: ${money(pRes.online)}`;
+
+  const bRows = bPerf.barbers || [];
+  $('barberReportBody').innerHTML = bRows.length ? bRows.map(b => `<tr>
+    <td><b>${esc(b.name)}</b></td>
+    <td>${b.activeBookings ?? b.appointments ?? 0}</td>
+    <td>${b.completed ?? 0}</td>
+    <td><b>${money(b.earnedAmount)}</b></td>
+    <td>${money(b.pendingAmount)}</td>
+  </tr>`).join('') : '<tr><td colspan="5">No barber data for selected filter.</td></tr>';
+
+  const dRows = pRes.byDay || [];
+  $('dayReportBody').innerHTML = dRows.length ? dRows.map(r => `<tr>
+    <td><b>${esc(r.date)}</b></td>
+    <td>${r.transactions || 0}</td>
+    <td>${money(r.cash)}</td>
+    <td>${money(Number(r.upi || 0) + Number(r.online || 0))}</td>
+    <td><b>${money(r.totalCollected)}</b></td>
+  </tr>`).join('') : '<tr><td colspan="5">No payments found for selected dates.</td></tr>';
+}
+
+async function loadTab(tab) {
+  hideMessage();
+  try {
+    if (tab === 'appointments') await loadAppointments();
+    if (tab === 'customers') await loadCustomers();
+    if (tab === 'barbers') await loadBarbers();
+    if (tab === 'services') await loadServices();
+    if (tab === 'payments') await loadPayments();
+  } catch (e) {
+    message(e.message, true);
+  }
+}
+
+async function refreshAll() {
+  hideMessage();
+  try {
+    await syncMetaDropdowns();
+    await loadDashboard();
+    await loadAppointments();
+  } catch (e) {
+    message(e.message, true);
+    if (/session expired/i.test(e.message)) {
+      token = '';
+      sessionStorage.removeItem('modernSalonAdminToken');
+      showLogin();
+    }
+  }
+}
+
+$('loadAppointments').addEventListener('click', () => loadTab('appointments'));
+$('loadCustomers').addEventListener('click', () => loadTab('customers'));
+$('loadPayments').addEventListener('click', () => loadTab('payments'));
+
+/* WHATSAPP MODAL LOGIC */
+async function openWhatsappForBooking(bookingId, preferredType) {
+  const appt = appointmentsCache.find(x => String(x.id) === String(bookingId));
+  if (!appt) return;
+  let type = preferredType || (String(appt.status).toUpperCase() === 'CANCELLED' ? 'CANCELLED' : 'CONFIRMATION');
+  $('waBookingId').value = appt.id;
+  $('waPhone').value = appt.phone || '';
+  $('waTypeSelect').value = type;
+
+  try {
+    const res = await api('getWhatsappMessage', {bookingId: appt.id, type});
+    const wa = res.whatsapp || {};
+    $('waMessageText').value = wa.message || '';
+    $('waSendLink').href = wa.url || buildWaUrl(appt.phone, wa.message);
+  } catch (e) {
+    const fallback = (appt.whatsapp && appt.whatsapp.message) || `Hello ${appt.customerName}, your appointment (${appt.id}) is on ${appt.date} at ${appt.time}.`;
+    $('waMessageText').value = fallback;
+    $('waSendLink').href = buildWaUrl(appt.phone, fallback);
+  }
+  openModal('waModal');
+}
+
+$('waTypeSelect').addEventListener('change', async () => {
+  const id = $('waBookingId').value;
+  const type = $('waTypeSelect').value;
+  try {
+    const res = await api('getWhatsappMessage', {bookingId: id, type});
+    const wa = res.whatsapp || {};
+    $('waMessageText').value = wa.message || '';
+    $('waSendLink').href = wa.url || buildWaUrl($('waPhone').value, wa.message);
+  } catch (e) {}
+});
+
+$('waMessageText').addEventListener('input', () => {
+  $('waSendLink').href = buildWaUrl($('waPhone').value, $('waMessageText').value);
+});
+
+$('waCopyBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('waMessageText').value);
+    message('WhatsApp message copied!', false);
+  } catch (e) {}
+});
+
+/* APPOINTMENT ADD / EDIT / RESCHEDULE MODAL */
+function openAddApptModal() {
+  $('apptMode').value = 'add';
+  $('apptEditId').value = '';
+  $('apptModalTitle').textContent = 'New Appointment';
+  $('apptCustFields').classList.remove('hidden');
+  $('apptSvcFields').classList.remove('hidden');
+  $('apptNotesRow').classList.remove('hidden');
+  $('apptCustName').required = true;
+  $('apptCustPhone').required = true;
+  $('apptCustName').value = '';
+  $('apptCustPhone').value = '';
+  $('apptDate').value = today();
+  $('apptTime').value = '10:00 AM';
+  $('apptNotes').value = '';
+  if (servicesCache.length) $('apptServiceId').value = servicesCache[0].id;
+  $('apptBarberId').value = 'ANY';
+  openModal('apptModal');
+}
+
+$('openAddApptBtn').addEventListener('click', openAddApptModal);
+$('addApptBtn2').addEventListener('click', openAddApptModal);
+
+function openRescheduleApptModal(appt) {
+  $('apptMode').value = 'reschedule';
+  $('apptEditId').value = appt.id;
+  $('apptModalTitle').textContent = 'Reschedule Appointment — ' + appt.id;
+  $('apptCustFields').classList.add('hidden');
+  $('apptSvcFields').classList.add('hidden');
+  $('apptNotesRow').classList.add('hidden');
+  $('apptCustName').required = false;
+  $('apptCustPhone').required = false;
+  $('apptDate').value = String(appt.date || '').slice(0, 10) || today();
+  $('apptTime').value = appt.time || '10:00 AM';
+  openModal('apptModal');
+}
+
+function openEditApptModal(appt) {
+  $('apptMode').value = 'edit';
+  $('apptEditId').value = appt.id;
+  $('apptModalTitle').textContent = 'Edit Appointment — ' + appt.id;
+  $('apptCustFields').classList.remove('hidden');
+  $('apptSvcFields').classList.remove('hidden');
+  $('apptNotesRow').classList.remove('hidden');
+  $('apptCustName').required = true;
+  $('apptCustPhone').required = true;
+  $('apptCustName').value = appt.customerName || '';
+  $('apptCustPhone').value = appt.phone || '';
+  if (appt.serviceId) $('apptServiceId').value = appt.serviceId;
+  if (appt.barberId) $('apptBarberId').value = appt.barberId;
+  $('apptDate').value = String(appt.date || '').slice(0, 10) || today();
+  $('apptTime').value = appt.time || '10:00 AM';
+  $('apptNotes').value = appt.notes || '';
+  openModal('apptModal');
+}
+
+$('apptForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const mode = $('apptMode').value;
+  $('apptSaveBtn').disabled = true;
+  try {
+    if (mode === 'add') {
+      const res = await api('adminCreateBooking', {
+        name: $('apptCustName').value.trim(),
+        phone: $('apptCustPhone').value.trim(),
+        serviceId: $('apptServiceId').value,
+        barberId: $('apptBarberId').value,
+        date: $('apptDate').value,
+        time: $('apptTime').value.trim(),
+        notes: $('apptNotes').value.trim()
+      });
+      closeModal('apptModal');
+      message('Appointment created! ID: ' + res.bookingId, false);
+      await refreshAll();
+      if (res.bookingId) openWhatsappForBooking(res.bookingId, 'CONFIRMATION');
+    } else if (mode === 'reschedule') {
+      const id = $('apptEditId').value;
+      const res = await api('rescheduleAppointment', {
+        bookingId: id,
+        date: $('apptDate').value,
+        time: $('apptTime').value.trim()
+      });
+      closeModal('apptModal');
+      message(res.message || 'Rescheduled!', false);
+      await refreshAll();
+      openWhatsappForBooking(id, 'RESCHEDULE');
+    } else {
+      const id = $('apptEditId').value;
+      const res = await api('editAppointment', {
+        bookingId: id,
+        customerName: $('apptCustName').value.trim(),
+        phone: $('apptCustPhone').value.trim(),
+        serviceId: $('apptServiceId').value,
+        barberId: $('apptBarberId').value,
+        date: $('apptDate').value,
+        time: $('apptTime').value.trim(),
+        notes: $('apptNotes').value.trim()
+      });
+      closeModal('apptModal');
+      message(res.message || 'Updated!', false);
+      await refreshAll();
+    }
+  } catch (err) {
+    message(err.message, true);
+  } finally {
+    $('apptSaveBtn').disabled = false;
+  }
+});
+
+/* REASSIGN BARBER SUBMIT */
+$('reassignForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const bookingId = $('reassignBookingId').value;
+  const newBarberId = $('reassignBarberSelect').value;
+  try {
+    const res = await api('assignBarber', {bookingId, barberId: newBarberId});
+    closeModal('reassignModal');
+    message(res.message || 'Barber reassigned!', false);
+    await refreshAll();
+    openWhatsappForBooking(bookingId, 'BARBER_CHANGE');
+  } catch (err) {
+    message(err.message, true);
+  }
+});
+
+/* APPOINTMENTS TABLE ACTIONS */
+$('appointmentsBody').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-action]');
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.action;
+  const appt = appointmentsCache.find(x => String(x.id) === String(id));
+
+  if (act === 'whatsapp') {
+    await openWhatsappForBooking(id);
+    return;
+  }
+  if (act === 'reschedule' && appt) {
+    openRescheduleApptModal(appt);
+    return;
+  }
+  if (act === 'edit' && appt) {
+    openEditApptModal(appt);
+    return;
+  }
+  if (act === 'reassign' && appt) {
+    $('reassignBookingId').value = appt.id;
+    $('reassignInfo').textContent = `Booking ${appt.id} (${appt.customerName} - ${appt.date} ${appt.time}) | Current Barber: ${appt.barberName}`;
+    if (barbersCache.length) {
+      const other = barbersCache.find(x => String(x.id) !== String(appt.barberId));
+      $('reassignBarberSelect').value = other ? other.id : barbersCache[0].id;
+    }
+    openModal('reassignModal');
+    return;
+  }
+
+  try {
+    b.disabled = true;
+    if (act === 'confirm') {
+      await api('updateAppointment', {bookingId: id, status: 'CONFIRMED'});
+      message('Appointment confirmed.', false);
+      await refreshAll();
+    } else if (act === 'complete') {
+      const method = (prompt('Payment method for balance collection: CASH, UPI or ONLINE', 'UPI') || 'UPI').toUpperCase();
+      await api('updateAppointment', {bookingId: id, status: 'COMPLETED', paymentMethod: method});
+      message('Appointment completed & payment recorded.', false);
+      await refreshAll();
+    } else if (act === 'cancel') {
+      if (!confirm('Cancel this appointment?')) return;
+      const reason = prompt('Cancellation reason (optional):', 'Cancelled by admin') || 'Cancelled by admin';
+      await api('updateAppointment', {bookingId: id, status: 'CANCELLED', reason});
+      message('Appointment cancelled.', false);
+      await refreshAll();
+      openWhatsappForBooking(id, 'CANCELLED');
+    } else if (act === 'delete') {
+      if (!confirm('Permanently delete this appointment row?')) return;
+      await api('deleteAppointment', {bookingId: id, hardDelete: true, forceDelete: true});
+      message('Appointment deleted.', false);
+      await refreshAll();
+    } else if (act === 'pay') {
+      const amount = prompt('Enter payment amount. Outstanding: ' + money(b.dataset.balance), b.dataset.balance);
+      if (amount === null) return;
+      const method = (prompt('Payment method: CASH, UPI or ONLINE', 'UPI') || '').toUpperCase();
+      await api('recordPayment', {bookingId: id, amount: Number(amount), method});
+      message('Payment recorded.', false);
+      await refreshAll();
+    }
+  } catch (err) {
+    message(err.message, true);
+  } finally {
+    b.disabled = false;
+  }
+});
+
+/* BARBERS CRUD */
+$('openAddBarberBtn').addEventListener('click', () => {
+  $('barberModalTitle').textContent = 'Add Barber';
+  $('barberIdInput').value = '';
+  $('barberNameInput').value = '';
+  $('barberPhoneInput').value = '';
+  $('barberStartInput').value = '07:00 AM';
+  $('barberEndInput').value = '10:00 PM';
+  openModal('barberModal');
+});
+
+$('barberForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('barberIdInput').value.trim();
+  const payload = {
+    name: $('barberNameInput').value.trim(),
+    phone: $('barberPhoneInput').value.trim(),
+    startTime: $('barberStartInput').value.trim(),
+    endTime: $('barberEndInput').value.trim()
+  };
+  try {
+    if (id) {
+      await api('updateBarber', {id, ...payload});
+      message('Barber updated!', false);
+    } else {
+      await api('addBarber', payload);
+      message('Barber added!', false);
+    }
+    closeModal('barberModal');
+    await syncMetaDropdowns();
+    await loadBarbers();
+  } catch (err) {
+    message(err.message, true);
+  }
+});
+
+$('barbersBody').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-baction]');
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.baction;
+  try {
+    if (act === 'edit') {
+      const res = await api('listBarbers');
+      const item = (res.barbers || []).find(x => String(x.id) === String(id));
+      if (!item) return;
+      $('barberModalTitle').textContent = 'Edit Barber';
+      $('barberIdInput').value = item.id;
+      $('barberNameInput').value = item.name || '';
+      $('barberPhoneInput').value = item.phone || '';
+      $('barberStartInput').value = item.startTime || '07:00 AM';
+      $('barberEndInput').value = item.endTime || '10:00 PM';
+      openModal('barberModal');
+    } else if (act === 'deactivate') {
+      if (!confirm('Deactivate this barber?')) return;
+      await api('deleteBarber', {id, hardDelete: false});
+      message('Barber deactivated.', false);
+      await syncMetaDropdowns();
+      await loadBarbers();
+    } else if (act === 'restore') {
+      await api('restoreBarber', {id});
+      message('Barber restored.', false);
+      await syncMetaDropdowns();
+      await loadBarbers();
+    } else if (act === 'hardDelete') {
+      if (!confirm('Permanently delete this barber?')) return;
+      await api('deleteBarber', {id, hardDelete: true, forceDelete: true});
+      message('Barber deleted.', false);
+      await syncMetaDropdowns();
+      await loadBarbers();
+    }
+  } catch (err) {
+    message(err.message, true);
+  }
+});
+
+/* SERVICES CRUD */
+$('openAddServiceBtn').addEventListener('click', () => {
+  $('serviceModalTitle').textContent = 'Add Service';
+  $('serviceIdInput').value = '';
+  $('serviceNameInput').value = '';
+  $('serviceCategoryInput').value = 'Hair Cut & Styling';
+  $('servicePriceInput').value = '';
+  $('serviceDurationInput').value = '30';
+  openModal('serviceModal');
+});
+
+$('serviceForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('serviceIdInput').value.trim();
+  const payload = {
+    name: $('serviceNameInput').value.trim(),
+    category: $('serviceCategoryInput').value.trim(),
+    price: Number($('servicePriceInput').value),
+    duration: Number($('serviceDurationInput').value)
+  };
+  try {
+    if (id) {
+      await api('updateService', {id, ...payload});
+      message('Service updated!', false);
+    } else {
+      await api('addService', payload);
+      message('Service added!', false);
+    }
+    closeModal('serviceModal');
+    await syncMetaDropdowns();
+    await loadServices();
+  } catch (err) {
+    message(err.message, true);
+  }
+});
+
+$('servicesBody').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-saction]');
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.saction;
+  try {
+    if (act === 'edit') {
+      const res = await api('listServices');
+      const item = (res.services || []).find(x => String(x.id) === String(id));
+      if (!item) return;
+      $('serviceModalTitle').textContent = 'Edit Service';
+      $('serviceIdInput').value = item.id;
+      $('serviceNameInput').value = item.name || '';
+      $('serviceCategoryInput').value = item.category || '';
+      $('servicePriceInput').value = item.price ?? 0;
+      $('serviceDurationInput').value = item.duration ?? 30;
+      openModal('serviceModal');
+    } else if (act === 'deactivate') {
+      if (!confirm('Deactivate this service?')) return;
+      await api('deleteService', {id, hardDelete: false});
+      message('Service deactivated.', false);
+      await syncMetaDropdowns();
+      await loadServices();
+    } else if (act === 'restore') {
+      await api('restoreService', {id});
+      message('Service restored.', false);
+      await syncMetaDropdowns();
+      await loadServices();
+    } else if (act === 'hardDelete') {
+      if (!confirm('Permanently delete this service?')) return;
+      await api('deleteService', {id, hardDelete: true});
+      message('Service deleted.', false);
+      await syncMetaDropdowns();
+      await loadServices();
+    }
+  } catch (err) {
+    message(err.message, true);
+  }
+});
+
+/* EXCEL IMPORT FOR ALL ENTITIES */
+function openImportModal(entity) {
+  parsedImportRows = [];
+  $('importFileInput').value = '';
+  $('importPreviewInfo').textContent = 'Select a file to preview rows.';
+  if (entity) $('importEntitySelect').value = entity;
+  openModal('importModal');
+}
+
+$('openImportBtn').addEventListener('click', () => openImportModal('APPOINTMENTS'));
+document.querySelectorAll('[data-import-entity]').forEach(btn => {
+  btn.addEventListener('click', () => openImportModal(btn.dataset.importEntity));
+});
+
+$('importFileInput').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, {type: 'array'});
+  const firstSheet = wb.SheetNames[0];
+  const sheet = wb.Sheets[firstSheet];
+  parsedImportRows = XLSX.utils.sheet_to_json(sheet, {defval: ''});
+  $('importPreviewInfo').textContent = `Loaded ${parsedImportRows.length} row(s) from "${firstSheet}". Click "Import Data" to upload.`;
+});
+
+$('importForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!parsedImportRows.length) {
+    message('Please select a valid Excel/CSV file with rows.', true);
+    return;
+  }
+  $('importSubmitBtn').disabled = true;
+  try {
+    const entity = $('importEntitySelect').value;
+    const res = await api('importExcel', {entity, rows: parsedImportRows});
+    closeModal('importModal');
+    message(res.message || 'Excel imported successfully!', false);
+    await refreshAll();
+    if (entity === 'BARBERS') await loadBarbers();
+    if (entity === 'SERVICES') await loadServices();
+    if (entity === 'CUSTOMERS') await loadCustomers();
+  } catch (err) {
+    message(err.message, true);
+  } finally {
+    $('importSubmitBtn').disabled = false;
+  }
+});
+
+if (token) { showApp(); } else { showLogin(); }
 })();
-</script>
-</body></html>
+	</script>
+</body>
+</html>
