@@ -753,9 +753,9 @@
       if (!groups.has(category)) groups.set(category, []);
       groups.get(category).push(s);
     });
-    host.innerHTML = [...groups.keys()].sort((a,b)=>a.localeCompare(b)).map(category =>
+    host.innerHTML = [...groups.keys()].sort((a,b)=>{const order=['Hair Cut & Styling','Hair Colour','Facial','Head Massage'];const ai=order.indexOf(a),bi=order.indexOf(b);return (ai<0?99:ai)-(bi<0?99:bi)||a.localeCompare(b)}).map(category =>
       '<h4 class="text-primary text-uppercase mt-3 mb-3">' + escapeHtml(category) + '</h4>' +
-      groups.get(category).sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(service =>
+      groups.get(category).map(service =>
         '<div class="modern-price-row"><span>' + escapeHtml(service.name) + '</span><strong>₹' + Number(service.price || 0).toLocaleString('en-IN') + '</strong></div>'
       ).join('')
     ).join('') || '<p class="text-light">No active services available. Please contact the salon.</p>';
@@ -777,10 +777,10 @@
         if (!groups.has(category)) groups.set(category, []);
         groups.get(category).push(service);
       });
-      [...groups.keys()].sort((a,b) => a.localeCompare(b)).forEach(category => {
+      [...groups.keys()].sort((a,b)=>{const order=['Hair Cut & Styling','Hair Colour','Facial','Head Massage'];const ai=order.indexOf(a),bi=order.indexOf(b);return (ai<0?99:ai)-(bi<0?99:bi)||a.localeCompare(b)}).forEach(category => {
         const group = document.createElement('optgroup');
         group.label = category;
-        groups.get(category).sort((a,b) => String(a.name).localeCompare(String(b.name))).forEach(service => {
+        groups.get(category).forEach(service => {
           const price = Number(service.price || 0);
           option(group, service.id, service.name + ' – ₹' + price.toLocaleString('en-IN'));
         });
