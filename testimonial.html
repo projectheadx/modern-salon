@@ -122,6 +122,17 @@
 			font-size: 20px;
 			letter-spacing: 3px
 		}
+
+		/* Write review CTA section */
+		.write-review-box {
+			border: 1px solid #332d23;
+			background: #151515
+		}
+
+			.write-review-box .google-icon {
+				font-size: 46px;
+				color: var(--ms-gold)
+			}
 	</style>
 </head>
 
@@ -174,11 +185,36 @@
 			<div class="bg-secondary p-4 p-md-5 text-center rating-summary">
 				<span class="num d-block">5.0</span>
 				<div class="stars mb-2">★★★★★</div>
-				<p class="text-light mb-0">Based on public Google reviews for Modern Salon</p>
+				<p class="text-light mb-3">Based on public Google reviews for Modern Salon</p>
+				<a class="btn btn-primary px-4 py-2" href="https://search.google.com/local/writereview?placeid=ChIJVVVVVVVVVVVVVVVVVVVVVV" target="_blank" rel="noopener">
+					<i class="fab fa-google me-2"></i>Write Your Review on Google
+				</a>
 			</div>
 		</div>
 	</div>
 	<!-- Rating Summary End -->
+	<!-- Write Review CTA Start -->
+	<div class="container-xxl pb-5 wow fadeInUp" data-wow-delay="0.1s">
+		<div class="container">
+			<div class="write-review-box p-4 p-md-5">
+				<div class="row align-items-center g-4">
+					<div class="col-lg-2 text-center text-lg-start">
+						<i class="fab fa-google google-icon"></i>
+					</div>
+					<div class="col-lg-6">
+						<h3 class="text-uppercase mb-2">Loved Your Visit?</h3>
+						<p class="text-light mb-0">Your review helps other customers find us. It only takes a minute — share your experience on Google and help Modern Salon grow.</p>
+					</div>
+					<div class="col-lg-4 text-lg-end text-center">
+						<a class="btn btn-primary py-3 px-4" href="https://search.google.com/local/writereview?placeid=ChIJVVVVVVVVVVVVVVVVVVVVVV" target="_blank" rel="noopener">
+							<i class="fab fa-google me-2"></i>Write Your Review
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Write Review CTA End -->
 	<!-- Testimonial Start -->
 	<div class="container-xxl py-5">
 		<div class="container">
