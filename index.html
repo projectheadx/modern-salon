@@ -794,7 +794,11 @@
 								<div class="col-md-6"><label class="form-label" for="apptPhone">Mobile Number *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptPhone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digit mobile number" required></div>
 								<div class="col-md-6"><label class="form-label" for="apptService">Select Service *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptService" required><option value="">Loading all salon services...</option></select><small id="apptServicePrice" class="text-primary d-block mt-2"></small></div>
 								<div class="col-md-6"><label class="form-label" for="apptStylist">Preferred Stylist *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptStylist" required><option value="ANY">Any Available Stylist</option></select></div>
-								<div class="col-md-6"><label class="form-label" for="apptDate">Appointment Date *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptDate" type="date" required></div>
+								<div class="col-md-6">
+									<label class="form-label" for="apptDate">Appointment Date *</label>
+									<!-- Added onclick="this.showPicker()" to open the calendar anywhere on click -->
+									<input class="form-control bg-dark border-0 text-light py-3" id="apptDate" type="date" required onclick="this.showPicker()">
+								</div>
 								<div class="col-md-6"><label class="form-label" for="apptTime">Available Time Slot *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptTime" required disabled><option value="">Choose date and service first</option></select></div>
 								<div class="col-12"><label class="form-label" for="apptNotes">Additional Notes</label><textarea class="form-control bg-dark border-0 text-light py-3" id="apptNotes" rows="3" placeholder="Any special request (optional)"></textarea></div>
 								<div class="col-12">
