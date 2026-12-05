@@ -172,7 +172,7 @@
 				<a href="testimonial.html" class="nav-item nav-link">Reviews</a>
 				<a href="contact.html" class="nav-item nav-link active">Contact</a>
 			</div>
-			<a href="index.html#appointment" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
+			<a href="appointment.html" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
 		</div>
 	</nav>
 	<!-- Navbar End -->
@@ -226,7 +226,7 @@
 					<div class="bg-secondary p-5 h-100">
 						<p class="d-inline-block bg-dark text-primary py-1 px-4">Send A Message</p>
 						<h1 class="text-uppercase mb-4">Have Any Query? Please Contact Us!</h1>
-						<p class="mb-4">Prefer to book directly? <a href="index.html#appointment" class="text-primary">Make an appointment online</a> or call us at <a href="tel:+919789861660" class="text-primary">+91 97898 61660</a>.</p>
+						<p class="mb-4">Prefer to book directly? <a href="appointment.html" class="text-primary">Make an appointment online</a> or call us at <a href="tel:+919789861660" class="text-primary">+91 97898 61660</a>.</p>
 						<form id="contactForm">
 							<div class="row g-3">
 								<div class="col-md-6">
@@ -246,7 +246,7 @@
 									<textarea class="form-control py-3" id="contactMessage" rows="5" placeholder="Write your message here" required></textarea>
 								</div>
 								<div class="col-12">
-									<button class="btn btn-primary w-100 py-3" type="submit">SEND MESSAGE <i class="fa fa-paper-plane ms-2"></i></button>
+									<button class="btn btn-primary w-100 py-3" type="submit">SEND ON WHATSAPP <i class="fab fa-whatsapp ms-2"></i></button>
 									<div id="contactFeedback" class="mt-3" aria-live="polite"></div>
 								</div>
 							</div>
@@ -270,14 +270,14 @@
 			<div class="bg-secondary text-center p-5 wow fadeInUp" data-wow-delay="0.1s">
 				<h1 class="text-uppercase mb-3">Ready For A Fresh Look?</h1>
 				<p class="text-light mb-4">Book your appointment with Vijay or Siva today.</p>
-				<a href="index.html#appointment" class="btn btn-primary py-3 px-4 me-2">Book Appointment <i class="fa fa-calendar-check ms-2"></i></a>
+				<a href="appointment.html" class="btn btn-primary py-3 px-4 me-2">Book Appointment <i class="fa fa-calendar-check ms-2"></i></a>
 				<a href="tel:+919789861660" class="btn btn-outline-light py-3 px-4"><i class="fa fa-phone-alt me-2"></i>Call Now</a>
 			</div>
 		</div>
 	</div>
 	<!-- CTA End -->
 	<!-- Footer Start -->
-	<div class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+	<div id="contact" class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
 		<div class="container py-5">
 			<div class="row g-5">
 				<div class="col-lg-6 col-md-6">
@@ -308,7 +308,7 @@
 					<a class="btn btn-link" href="team.html">Our Stylists</a>
 					<a class="btn btn-link" href="price.html">Price List</a>
 					<a class="btn btn-link" href="testimonial.html">Reviews</a>
-					<a class="btn btn-link" href="index.html#appointment">Book Appointment</a>
+					<a class="btn btn-link" href="appointment.html">Book Appointment</a>
 					<a class="btn btn-link" href="tel:+919789861660">Call the Salon</a>
 				</div>
 			</div>
@@ -342,12 +342,13 @@
 	<script src="js/main.js"></script>
 
 	<script>
-		// Client-side only contact form handler — opens the user's email app.
-		// Replace this with a backend/Apps Script endpoint if you want server-side delivery.
+		// Contact form → opens WhatsApp with the message pre-filled.
+		// The salon's WhatsApp number is 91 97898 61660 (country code + number).
 		(function () {
 			var form = document.getElementById('contactForm');
 			if (!form) return;
 			var feedback = document.getElementById('contactFeedback');
+			var WHATSAPP_NUMBER = '919789861660'; // India country code + mobile number (no +, no spaces)
 			form.addEventListener('submit', function (e) {
 				e.preventDefault();
 				var name = document.getElementById('contactName').value.trim();
@@ -359,12 +360,15 @@
 					feedback.textContent = 'Please enter your name, a valid 10-digit mobile number and a message.';
 					return;
 				}
-				// Opens the visitor's mail app addressed to the salon.
-				var mailto = 'mailto:Modern%20Salon?subject=' + encodeURIComponent(subject)
-					+ '&body=' + encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\n\n' + message);
-				window.location.href = mailto;
+				var text = 'Hello Modern Salon,\n\n'
+					+ 'Name: ' + name + '\n'
+					+ 'Phone: ' + phone + '\n'
+					+ 'Subject: ' + subject + '\n\n'
+					+ message;
+				var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+				window.open(url, '_blank', 'noopener');
 				feedback.className = 'text-primary mt-3';
-				feedback.textContent = 'Opening your email app… If nothing happens, please call +91 97898 61660 directly.';
+				feedback.textContent = 'Opening WhatsApp… If nothing happens, please call +91 97898 61660 directly.';
 			});
 		})();
 	</script>
