@@ -339,8 +339,15 @@
 				}
 
 		@keyframes successPop {
-			0% { transform: scale(.9); opacity: 0 }
-			100% { transform: scale(1); opacity: 1 }
+			0% {
+				transform: scale(.9);
+				opacity: 0
+			}
+
+			100% {
+				transform: scale(1);
+				opacity: 1
+			}
 		}
 
 		/* ---- Inline spinner ---- */
@@ -357,7 +364,9 @@
 		}
 
 		@keyframes spin {
-			to { transform: rotate(360deg) }
+			to {
+				transform: rotate(360deg)
+			}
 		}
 
 		#apptFeedback.loading,
@@ -430,6 +439,80 @@
 			animation: spin 0.6s linear infinite;
 			margin-right: 8px;
 			vertical-align: middle
+		}
+
+		/* ========================================= */
+		/* FLOATING APPOINTMENT BUTTON STYLES        */
+		/* ========================================= */
+		.floating-appointment-btn {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			background-color: var(--ms-gold, #d1b27a);
+			color: #090909;
+			padding: 12px 24px;
+			border-radius: 50px;
+			font-weight: 700;
+			font-size: 16px;
+			text-transform: uppercase;
+			box-shadow: 0 4px 15px rgba(209, 178, 122, 0.4);
+			z-index: 9999;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			text-decoration: none;
+			animation: float-bounce 2s infinite ease-in-out;
+			transition: all 0.3s ease;
+		}
+
+			.floating-appointment-btn:hover {
+				background-color: #e5c68d;
+				color: #090909;
+				transform: translateY(-5px);
+				box-shadow: 0 6px 20px rgba(209, 178, 122, 0.6);
+				animation-play-state: paused;
+			}
+
+			.floating-appointment-btn i {
+				font-size: 20px;
+			}
+
+		/* Animation */
+		@keyframes float-bounce {
+			0%, 100% {
+				transform: translateY(0);
+			}
+
+			50% {
+				transform: translateY(-10px);
+			}
+		}
+
+		/* Mobile View - Make it smaller and circular */
+		@media (max-width: 768px) {
+			.floating-appointment-btn {
+				bottom: 20px;
+				right: 20px;
+				padding: 15px;
+				border-radius: 50%;
+				width: 60px;
+				height: 60px;
+				justify-content: center;
+			}
+
+				.floating-appointment-btn .btn-text {
+					display: none; /* Hide text on mobile */
+				}
+
+				.floating-appointment-btn i {
+					font-size: 24px;
+					margin: 0;
+				}
+			/* Make sure it doesn't hide the Back to Top button */
+			.back-to-top {
+				bottom: 90px !important;
+				right: 25px !important;
+			}
 		}
 	</style>
 
@@ -923,6 +1006,14 @@
 	<!-- Back to Top -->
 	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
 
+	<!-- ========================================= -->
+	<!-- FLOATING APPOINTMENT BUTTON HTML          -->
+	<!-- ========================================= -->
+	<a href="appointment.html" class="floating-appointment-btn" title="Book Appointment">
+		<i class="fa fa-calendar-alt"></i>
+		<span class="btn-text">Book Now</span>
+	</a>
+
 	<!-- JavaScript Libraries -->
 	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -1160,98 +1251,6 @@
 		  loadInit();
 })();
 	</script>
-
-
-
-
-	<script>
-
-		<!-- Floating Appointment Button Start -->
-			<a href="appointment.html" class="floating-appointment-btn" title="Book Appointment">
-				<i class="fa fa-calendar-alt"></i>
-				<span class="btn-text">Book Now</span>
-			</a>
-
-
-
-
-	</script>
-
-	<!-- Floating Appointment Button End -->
-
-	<style>
-		/* Floating Appointment Button CSS */
-		.floating-appointment-btn {
-			position: fixed;
-			bottom: 30px;
-			right: 30px;
-			background-color: var(--ms-gold, #d1b27a);
-			color: #090909;
-			padding: 12px 24px;
-			border-radius: 50px;
-			font-weight: 700;
-			font-size: 16px;
-			text-transform: uppercase;
-			box-shadow: 0 4px 15px rgba(209, 178, 122, 0.4);
-			z-index: 9999;
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			text-decoration: none;
-			animation: float-bounce 2s infinite ease-in-out;
-			transition: all 0.3s ease;
-		}
-
-			.floating-appointment-btn:hover {
-				background-color: #e5c68d;
-				color: #090909;
-				transform: translateY(-5px);
-				box-shadow: 0 6px 20px rgba(209, 178, 122, 0.6);
-				animation-play-state: paused;
-			}
-
-			.floating-appointment-btn i {
-				font-size: 20px;
-			}
-
-		/* Animation */
-		@keyframes float-bounce {
-			0%, 100% {
-				transform: translateY(0);
-			}
-
-			50% {
-				transform: translateY(-10px);
-			}
-		}
-
-		/* Mobile View - Make it smaller and circular */
-		@media (max-width: 768px) {
-			.floating-appointment-btn {
-				bottom: 20px;
-				right: 20px;
-				padding: 15px;
-				border-radius: 50%;
-				width: 60px;
-				height: 60px;
-				justify-content: center;
-			}
-
-				.floating-appointment-btn .btn-text {
-					display: none; /* Hide text on mobile */
-				}
-
-				.floating-appointment-btn i {
-					font-size: 24px;
-					margin: 0;
-				}
-			/* Make sure it doesn't hide the Back to Top button */
-			.back-to-top {
-				bottom: 90px !important;
-				right: 25px !important;
-			}
-		}
-	</style>
 </body>
 
 </html>
