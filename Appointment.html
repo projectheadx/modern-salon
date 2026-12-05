@@ -132,6 +132,164 @@
 					font-size: 22px;
 					color: var(--ms-gold)
 				}
+
+		/* ---- Success message (green, big) ---- */
+		.booking-success {
+			display: none;
+			background: #0d3b1e;
+			border: 1px solid #28a745;
+			border-left: 4px solid #28a745;
+			color: #d4f5dd;
+			padding: 18px 20px;
+			margin-top: 16px;
+			border-radius: 4px;
+			text-align: center;
+			animation: successPop 0.4s ease
+		}
+
+			.booking-success.show {
+				display: block
+			}
+
+			.booking-success .success-title {
+				font-size: 1.4rem;
+				font-weight: 700;
+				color: #4ade80;
+				margin-bottom: 8px;
+				display: block
+			}
+
+				.booking-success .success-title i {
+					margin-right: 8px
+				}
+
+			.booking-success .success-detail {
+				font-size: 1rem;
+				color: #c3f0d0;
+				margin-bottom: 12px;
+				display: block;
+				line-height: 1.5
+			}
+
+			.booking-success .whatsapp-share {
+				background: #25d366;
+				color: #fff;
+				font-weight: 600;
+				padding: 10px 22px;
+				border-radius: 4px;
+				display: inline-block;
+				text-decoration: none;
+				transition: .2s;
+				margin-top: 6px
+			}
+
+				.booking-success .whatsapp-share:hover {
+					background: #1da851;
+					color: #fff
+				}
+
+		@keyframes successPop {
+			0% {
+				transform: scale(.9);
+				opacity: 0
+			}
+
+			100% {
+				transform: scale(1);
+				opacity: 1
+			}
+		}
+
+		/* ---- Inline spinners ---- */
+		.slot-loader {
+			display: inline-block;
+			width: 14px;
+			height: 14px;
+			border: 2px solid #d1b27a;
+			border-top-color: transparent;
+			border-radius: 50%;
+			animation: spin 0.6s linear infinite;
+			margin-right: 8px;
+			vertical-align: middle
+		}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg)
+			}
+		}
+
+		#apptFeedback.loading,
+		#apptFeedback.success,
+		#apptFeedback.error {
+			padding: 10px 14px;
+			border-radius: 4px;
+			margin-top: 14px
+		}
+
+		#apptFeedback.loading {
+			background: #1a1a1a;
+			border-left: 3px solid #d1b27a;
+			color: #eee
+		}
+
+		#apptFeedback.error {
+			background: #2a0e0e;
+			border-left: 3px solid #dc3545;
+			color: #ffb3b8
+		}
+
+		/* ---- WhatsApp share block ---- */
+		.whatsapp-share-box {
+			display: none;
+			background: #151515;
+			border: 1px dashed #25d366;
+			padding: 18px;
+			border-radius: 4px;
+			margin-top: 18px;
+			text-align: center
+		}
+
+			.whatsapp-share-box.show {
+				display: block
+			}
+
+			.whatsapp-share-box .wa-title {
+				color: #25d366;
+				font-weight: 700;
+				font-size: 1rem;
+				margin-bottom: 10px;
+				display: block
+			}
+
+			.whatsapp-share-box .btn-wa {
+				background: #25d366;
+				color: #fff;
+				font-weight: 600;
+				padding: 12px 26px;
+				border-radius: 4px;
+				display: inline-block;
+				text-decoration: none;
+				transition: .2s
+			}
+
+				.whatsapp-share-box .btn-wa:hover {
+					background: #1da851;
+					color: #fff
+				}
+
+		/* Button spinner (inside BOOK APPOINTMENT button) */
+		.btn .btn-loader {
+			display: inline-block;
+			width: 16px;
+			height: 16px;
+			border: 2px solid #090909;
+			border-top-color: transparent;
+			border-radius: 50%;
+			animation: spin 0.6s linear infinite;
+			margin-right: 8px;
+			vertical-align: middle
+		}
 	</style>
 </head>
 
@@ -146,7 +304,7 @@
 	<!-- Navbar Start -->
 	<nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
 		<a href="index.html" class="navbar-brand ms-4 ms-lg-0">
-			<h1 class="mb-0 text-primary text-uppercase"><!--<i class="fa fa-cut me-3"></i>-->Modern Salon</h1>
+			<h1 class="mb-0 text-primary text-uppercase">Modern Salon</h1>
 		</a>
 		<button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
 			<span class="navbar-toggler-icon"></span>
@@ -227,9 +385,30 @@
 								<div class="col-md-6"><label class="form-label" for="apptDate">Appointment Date *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptDate" type="date" required></div>
 								<div class="col-md-6"><label class="form-label" for="apptTime">Available Time Slot *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptTime" required disabled><option value="">Choose date and service first</option></select></div>
 								<div class="col-12"><label class="form-label" for="apptNotes">Additional Notes</label><textarea class="form-control bg-dark border-0 text-light py-3" id="apptNotes" rows="3" placeholder="Any special request (optional)"></textarea></div>
-								<div class="col-12"><button class="btn btn-primary w-100 py-3" id="apptSubmit" type="submit">BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i></button><small class="d-block text-light mt-3">Live slot availability. Bookings are saved in Google Sheets.</small><div id="apptFeedback" class="mt-2" aria-live="polite"></div></div>
+								<div class="col-12">
+									<button class="btn btn-primary w-100 py-3" id="apptSubmit" type="submit">BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i></button>
+									<small class="d-block text-light mt-3">Live slot availability. Bookings are saved in Google Sheets.</small>
+									<div id="apptFeedback" class="mt-2" aria-live="polite"></div>
+								</div>
 							</div>
 						</form>
+
+						<!-- Success message -->
+						<div id="bookingSuccess" class="booking-success">
+							<span class="success-title"><i class="fa fa-check-circle"></i>Booking Confirmed!</span>
+							<span class="success-detail" id="bookingDetails"></span>
+							<a href="#" id="whatsappShareBtn" class="whatsapp-share" target="_blank" rel="noopener">
+								<i class="fab fa-whatsapp me-2"></i>Share on WhatsApp
+							</a>
+						</div>
+
+						<!-- WhatsApp Share Section -->
+						<div id="whatsappShareBox" class="whatsapp-share-box">
+							<span class="wa-title"><i class="fab fa-whatsapp me-2"></i>Send Your Booking ID on WhatsApp</span>
+							<a href="#" id="whatsappShareLink" class="btn-wa" target="_blank" rel="noopener">
+								<i class="fab fa-whatsapp me-2"></i>Open WhatsApp
+							</a>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -317,6 +496,8 @@
 (function () {
   // Paste the deployed Apps Script Web App URL ending in /exec here.
 	const API_URL = 'https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
+  const SALON_WHATSAPP = '919789861660'; // salon's WhatsApp number (country code + number)
+
   const form = document.getElementById('modernAppointmentForm');
   if (!form) return;
   const $ = id => document.getElementById(id);
@@ -324,10 +505,50 @@
   const dateInput = $('apptDate'), timeSelect = $('apptTime');
   const feedback = $('apptFeedback'), submitButton = $('apptSubmit');
   const servicePriceLabel = $('apptServicePrice');
-  function show(message, error) {
-    feedback.textContent = message;
-    feedback.className = (error ? 'text-danger' : 'text-primary') + ' mt-2';
+  const successBox = $('bookingSuccess');
+  const successDetails = $('bookingDetails');
+  const whatsappShareBtn = $('whatsappShareBtn');
+  const whatsappShareBox = $('whatsappShareBox');
+  const whatsappShareLink = $('whatsappShareLink');
+
+  // ---- helper: inline feedback (with spinner for "loading") ----
+  function show(message, type) {
+    feedback.innerHTML = '';
+    feedback.className = 'mt-2';
+    if (type === 'loading') {
+      feedback.className = 'loading mt-2';
+      const spinner = document.createElement('span');
+      spinner.className = 'slot-loader';
+      feedback.appendChild(spinner);
+      feedback.appendChild(document.createTextNode(message));
+    } else if (type === 'error') {
+      feedback.className = 'error mt-2';
+      feedback.textContent = message;
+    } else if (type === 'success') {
+      feedback.className = 'success mt-2 text-success';
+      feedback.textContent = message;
+    } else {
+      feedback.textContent = message;
+    }
   }
+
+  // ---- helper: button spinner ----
+  function setBtnLoading(text) {
+    submitButton.disabled = true;
+    submitButton.innerHTML = '<span class="btn-loader"></span>' + text;
+  }
+  function resetBtn() {
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i>';
+  }
+
+  // ---- helper: hide success + share boxes ----
+  function hideSuccess() {
+    successBox.classList.remove('show');
+    whatsappShareBox.classList.remove('show');
+    successDetails.textContent = '';
+  }
+
   async function api(action, data) {
     if (API_URL.indexOf('PASTE_') === 0) throw new Error('Google Apps Script /exec URL இன்னும் configure செய்யவில்லை.');
     const response = await fetch(API_URL, {
@@ -339,16 +560,21 @@
     if (!result.ok) throw new Error(result.error || 'Request failed.');
     return result.data;
   }
+
   function option(select, value, label) {
     const el = document.createElement('option'); el.value = value; el.textContent = label; select.appendChild(el);
   }
+
   function setMinDate() {
     const now = new Date(), local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
     dateInput.min = local.toISOString().slice(0,10);
   }
+
   async function loadInit() {
     serviceSelect.disabled = true;
     barberSelect.disabled = true;
+    serviceSelect.innerHTML = '<option value="">Loading all salon services...</option>';
+    show('Loading salon services...', 'loading');
     try {
       const data = await api('publicInit');
       const services = (data.services || []).filter(s => String(s.active).toLowerCase() !== 'false' && String(s.active) !== '0');
@@ -370,9 +596,9 @@
       });
       if (!services.length) {
         serviceSelect.innerHTML = '<option value="">No active services available</option>';
-        show('No active services found in Google Sheets. Add or activate services in the admin dashboard.', true);
+        show('No active services found in Google Sheets. Add or activate services in the admin dashboard.', 'error');
       } else {
-        show(services.length + ' services loaded from Google Sheets.', false);
+        show('', '');
       }
       barberSelect.innerHTML = '';
       option(barberSelect, 'ANY', 'Any Available Stylist');
@@ -384,15 +610,17 @@
       barberSelect.disabled = false;
     } catch (e) {
       serviceSelect.innerHTML = '<option value="">Unable to load services</option>';
-      show(e.message || 'Unable to connect to the booking service.', true);
+      show(e.message || 'Unable to connect to the booking service.', 'error');
     }
   }
 
   async function loadSlots() {
+    // Show a spinner in the time select while loading
     timeSelect.disabled = true;
-    timeSelect.innerHTML = '<option value="">Loading available slots...</option>';
+    timeSelect.innerHTML = '<option value="">⏳ Loading available slots...</option>';
     if (!dateInput.value || !serviceSelect.value) {
-      timeSelect.innerHTML = '<option value="">Choose service and date first</option>'; return;
+      timeSelect.innerHTML = '<option value="">Choose service and date first</option>';
+      return;
     }
     try {
       const data = await api('availability', {date:dateInput.value, serviceId:serviceSelect.value, barberId:barberSelect.value || 'ANY'});
@@ -400,25 +628,74 @@
       (data.slots || []).filter(s => s.available).forEach(s => option(timeSelect, s.time, s.label));
       if (timeSelect.options.length === 1) {
         timeSelect.innerHTML = '<option value="">No slots available – choose another date</option>';
-        show('No available slots for this selection.', true);
-      } else { timeSelect.disabled = false; show('Available slots loaded.', false); }
-    } catch (e) { timeSelect.innerHTML = '<option value="">Unable to load slots</option>'; show(e.message, true); }
+        show('No available slots for this selection.', 'error');
+      } else {
+        timeSelect.disabled = false;
+        show('', '');
+      }
+    } catch (e) {
+      timeSelect.innerHTML = '<option value="">Unable to load slots</option>';
+      show(e.message, 'error');
+    }
   }
+
   serviceSelect.addEventListener('change', function () {
     const selected = serviceSelect.options[serviceSelect.selectedIndex];
     servicePriceLabel.textContent = selected && selected.value ? selected.textContent : '';
+    hideSuccess();
     loadSlots();
   });
-  barberSelect.addEventListener('change', loadSlots);
-  dateInput.addEventListener('change', loadSlots);
+  barberSelect.addEventListener('change', function () { hideSuccess(); loadSlots(); });
+  dateInput.addEventListener('change', function () { hideSuccess(); loadSlots(); });
+
+  // ---- WhatsApp share helper ----
+  function buildWhatsAppShareText(booking) {
+    const serviceName = booking.serviceName || serviceSelect.options[serviceSelect.selectedIndex]?.textContent || 'Salon Service';
+    const stylist = booking.barberName || 'Any Available Stylist';
+    const date = dateInput.value;
+    const time = timeSelect.value;
+    return 'Hello Modern Salon,\n\n'
+      + '✅ My booking is confirmed.\n'
+      + 'Booking ID: ' + booking.bookingId + '\n'
+      + 'Name: ' + $('apptName').value.trim() + '\n'
+      + 'Phone: ' + $('apptPhone').value.replace(/\D/g,'') + '\n'
+      + 'Service: ' + serviceName + '\n'
+      + 'Stylist: ' + stylist + '\n'
+      + 'Date: ' + date + '\n'
+      + 'Time: ' + time + '\n'
+      + '\nPlease confirm my appointment. Thank you!';
+  }
+
+  function showSuccess(booking) {
+    hideSuccess();
+    // big green box
+    successDetails.innerHTML =
+      'Booking ID: <strong>' + booking.bookingId + '</strong><br>'
+      + 'Stylist: <strong>' + (booking.barberName || 'Any Available Stylist') + '</strong><br>'
+      + 'Date: <strong>' + dateInput.value + '</strong> &nbsp; Time: <strong>' + timeSelect.value + '</strong>';
+    successBox.classList.add('show');
+
+    // WhatsApp share link
+    const waText = encodeURIComponent(buildWhatsAppShareText(booking));
+    const waUrl = 'https://wa.me/' + SALON_WHATSAPP + '?text=' + waText;
+    whatsappShareBtn.href = waUrl;
+    whatsappShareLink.href = waUrl;
+    whatsappShareBox.classList.add('show');
+
+    // feedback also
+    show('Booking saved successfully. Booking ID: ' + booking.bookingId, 'success');
+  }
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
     if (!serviceSelect.value || !dateInput.value || !timeSelect.value) {
-      show('Please choose a service, date and available time slot.', true);
+      show('Please choose a service, date and available time slot.', 'error');
       return;
     }
-    submitButton.disabled = true; submitButton.textContent = 'SAVING BOOKING...';
+    hideSuccess();
+    setBtnLoading('SAVING BOOKING...');
+    show('Saving your booking, please wait...', 'loading');
     try {
       const result = await api('createBooking', {
         name:$('apptName').value.trim(),
@@ -429,13 +706,30 @@
         time:timeSelect.value,
         notes:$('apptNotes').value.trim()
       });
-      show('Booking confirmed! ID: ' + result.bookingId + ' | Stylist: ' + result.barberName, false);
-      form.reset(); servicePriceLabel.textContent = ''; setMinDate(); await loadSlots();
-    } catch (e) { show(e.message, true); await loadSlots(); }
-    finally { submitButton.disabled = false; submitButton.innerHTML = 'BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i>'; }
+      // build a booking object we can reuse
+      const selected = serviceSelect.options[serviceSelect.selectedIndex];
+      const booking = {
+        bookingId: result.bookingId,
+        barberName: result.barberName,
+        serviceName: selected ? selected.textContent : ''
+      };
+      showSuccess(booking);
+      form.reset();
+      servicePriceLabel.textContent = '';
+      setMinDate();
+      await loadSlots();
+    } catch (err) {
+      show(err.message || 'Unable to save booking. Please try again.', 'error');
+      await loadSlots();
+    } finally {
+      resetBtn();
+    }
   });
-  setMinDate(); loadInit();
-})();</script>
+
+  setMinDate();
+  loadInit();
+})();
+	</script>
 </body>
 
 </html>
