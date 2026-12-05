@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<title>Book Appointment | Modern Salon</title>
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<meta content="Modern Salon appointment, book haircut, hair colour booking, facial appointment, Kallikuppam, Ambattur, Chennai" name="keywords">
+	<meta content="Book an appointment at Modern Salon in Kallikuppam, Ambattur, Chennai. Choose your service, preferred stylist (Vijay or Siva) and available time slot. Call +91 97898 61660." name="description">
+
+	<!-- Favicon -->
+	<link href="img/favicon.ico" rel="icon">
+
+	<!-- Google Web Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Oswald:wght@600&display=swap" rel="stylesheet">
+
+	<!-- Icon Font Stylesheet -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+	<!-- Libraries Stylesheet -->
+	<link href="lib/animate/animate.min.css" rel="stylesheet">
+	<link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+	<!-- Customized Bootstrap Stylesheet -->
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+
+	<!-- Template Stylesheet -->
+	<link href="css/style.css" rel="stylesheet">
+
+	<style>
+		:root {
+			--ms-gold: #d1b27a;
+			--ms-ink: #080808
+		}
+
+		body {
+			background: #080808;
+			color: #f5f5f5
+		}
+
+		.bg-secondary {
+			background: #151515 !important
+		}
+
+		.bg-dark {
+			background: #050505 !important
+		}
+
+		.text-primary {
+			color: var(--ms-gold) !important
+		}
+
+		.btn-primary {
+			background: var(--ms-gold) !important;
+			border-color: var(--ms-gold) !important;
+			color: #090909 !important
+		}
+
+		.navbar {
+			background: #080808 !important;
+			border-bottom: 1px solid #393127
+		}
+
+			.navbar .nav-link {
+				color: #eee !important
+			}
+
+				.navbar .nav-link:hover, .navbar .nav-link.active {
+					color: var(--ms-gold) !important
+				}
+
+		h1, h2, h3, h4, h5, h6 {
+			text-wrap: balance
+		}
+
+		.footer {
+			background: #101010 !important;
+			border-top: 1px solid #413522
+		}
+
+		.page-header {
+			background: linear-gradient(90deg,#000d, #0009), url('img/carousel-1.jpg') center/cover no-repeat;
+		}
+
+		#appointment .form-control, #appointment .form-select {
+			border: 1px solid #444 !important;
+			border-radius: 0
+		}
+
+			#appointment .form-control:focus, #appointment .form-select:focus {
+				border-color: #d1b27a !important;
+				box-shadow: 0 0 0 .15rem #d1b27333
+			}
+
+		#appointment label {
+			color: #eee;
+			font-size: 13px;
+			margin-bottom: 7px
+		}
+
+		#appointment .btn-square {
+			width: 48px;
+			height: 48px;
+			display: grid;
+			place-items: center
+		}
+
+		.info-card {
+			border: 1px solid #332d23;
+			transition: .25s;
+			height: 100%
+		}
+
+			.info-card:hover {
+				border-color: var(--ms-gold);
+				transform: translateY(-4px)
+			}
+
+			.info-card .icon-box {
+				width: 60px;
+				height: 60px;
+				display: grid;
+				place-items: center;
+				background: #050505;
+				margin-bottom: 18px;
+			}
+
+				.info-card .icon-box i {
+					font-size: 22px;
+					color: var(--ms-gold)
+				}
+	</style>
+</head>
+
+<body id="home">
+	<!-- Spinner Start -->
+	<div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+		<div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+			<span class="sr-only">Loading...</span>
+		</div>
+	</div>
+	<!-- Spinner End -->
+	<!-- Navbar Start -->
+	<nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+		<a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+			<h1 class="mb-0 text-primary text-uppercase"><i class="fa fa-cut me-3"></i>Modern Salon</h1>
+		</a>
+		<button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarCollapse">
+			<div class="navbar-nav ms-auto p-4 p-lg-0">
+				<a href="index.html" class="nav-item nav-link">Home</a>
+				<a href="about.html" class="nav-item nav-link">About</a>
+				<a href="service.html" class="nav-item nav-link">Services</a>
+				<a href="team.html" class="nav-item nav-link">Our Stylists</a>
+				<a href="price.html" class="nav-item nav-link">Price List</a>
+				<a href="testimonial.html" class="nav-item nav-link">Reviews</a>
+				<a href="contact.html" class="nav-item nav-link">Contact</a>
+			</div>
+			<a href="appointment.html" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
+		</div>
+	</nav>
+	<!-- Navbar End -->
+	<!-- Page Header Start -->
+	<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container text-center py-5">
+			<h1 class="display-3 text-white text-uppercase mb-3 animated slideInDown">Book Appointment</h1>
+			<nav aria-label="breadcrumb animated slideInDown">
+				<ol class="breadcrumb justify-content-center text-uppercase mb-0">
+					<li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+					<li class="breadcrumb-item text-primary active" aria-current="page">Appointment</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<!-- Page Header End -->
+	<!-- Info Cards Start -->
+	<div class="container-xxl pb-4 wow fadeInUp" data-wow-delay="0.1s">
+		<div class="container">
+			<div class="row g-4">
+				<div class="col-lg-4 col-md-6">
+					<div class="info-card bg-secondary p-4 p-md-5">
+						<div class="icon-box"><i class="fa fa-user"></i></div>
+						<h5 class="text-uppercase mb-2">Senior Hair Stylists</h5>
+						<p class="text-light mb-0">Vijay &amp; Siva</p>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6">
+					<div class="info-card bg-secondary p-4 p-md-5">
+						<div class="icon-box"><i class="fa fa-phone"></i></div>
+						<h5 class="text-uppercase mb-2">Call / WhatsApp</h5>
+						<a href="tel:+919789861660" class="text-primary mb-0 d-block">+91 97898 61660</a>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6">
+					<div class="info-card bg-secondary p-4 p-md-5">
+						<div class="icon-box"><i class="fa fa-map-marker-alt"></i></div>
+						<h5 class="text-uppercase mb-2">Find Us</h5>
+						<p class="text-light mb-0">232, Ambattur Red Hills Rd, Gangai Nagar, Kallikuppam, Ambattur, Chennai 600053</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Info Cards End -->
+	<!-- Appointment Booking Start -->
+	<div id="appointment" class="container-xxl py-5">
+		<div class="container">
+			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 650px;">
+				<p class="d-inline-block bg-secondary text-primary py-1 px-4">BOOK YOUR VISIT</p>
+				<h1 class="text-uppercase">Make An Appointment</h1>
+				<p class="text-light mb-0">Choose your service, preferred stylist and an available time slot. Your booking is saved in the salon's Google Sheets system.</p>
+			</div>
+			<div class="row g-5 align-items-center justify-content-center">
+				<div class="col-lg-8">
+					<div class="bg-secondary p-4 p-md-5 wow fadeInUp" data-wow-delay="0.3s">
+						<form id="modernAppointmentForm">
+							<div class="row g-3">
+								<div class="col-md-6"><label class="form-label" for="apptName">Your Name *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptName" type="text" placeholder="Enter your name" required></div>
+								<div class="col-md-6"><label class="form-label" for="apptPhone">Mobile Number *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptPhone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digit mobile number" required></div>
+								<div class="col-md-6"><label class="form-label" for="apptService">Select Service *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptService" required><option value="">Loading all salon services...</option></select><small id="apptServicePrice" class="text-primary d-block mt-2"></small></div>
+								<div class="col-md-6"><label class="form-label" for="apptStylist">Preferred Stylist *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptStylist" required><option value="ANY">Any Available Stylist</option></select></div>
+								<div class="col-md-6"><label class="form-label" for="apptDate">Appointment Date *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptDate" type="date" required></div>
+								<div class="col-md-6"><label class="form-label" for="apptTime">Available Time Slot *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptTime" required disabled><option value="">Choose date and service first</option></select></div>
+								<div class="col-12"><label class="form-label" for="apptNotes">Additional Notes</label><textarea class="form-control bg-dark border-0 text-light py-3" id="apptNotes" rows="3" placeholder="Any special request (optional)"></textarea></div>
+								<div class="col-12"><button class="btn btn-primary w-100 py-3" id="apptSubmit" type="submit">BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i></button><small class="d-block text-light mt-3">Live slot availability. Bookings are saved in Google Sheets.</small><div id="apptFeedback" class="mt-2" aria-live="polite"></div></div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Appointment Booking End -->
+	<!-- CTA Start -->
+	<div class="container-xxl py-5">
+		<div class="container">
+			<div class="bg-secondary text-center p-5 wow fadeInUp" data-wow-delay="0.1s">
+				<h1 class="text-uppercase mb-3">Prefer To Book By Phone?</h1>
+				<p class="text-light mb-4">Call us directly and we'll find a time that works for you.</p>
+				<a href="tel:+919789861660" class="btn btn-primary py-3 px-4 me-2"><i class="fa fa-phone-alt me-2"></i>Call Now</a>
+				<a href="https://wa.me/919789861660" class="btn btn-outline-light py-3 px-4" target="_blank" rel="noopener"><i class="fab fa-whatsapp me-2"></i>WhatsApp</a>
+			</div>
+		</div>
+	</div>
+	<!-- CTA End -->
+	<!-- Footer Start -->
+	<div class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container py-5">
+			<div class="row g-5">
+				<div class="col-lg-6 col-md-6">
+					<h4 class="text-uppercase mb-4">Get In Touch</h4>
+					<div class="d-flex align-items-center mb-2">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-map-marker-alt text-primary"></span>
+						</div>
+						<span>232, Ambattur Red Hills Rd, Gangai Nagar, Kallikuppam, Ambattur, Chennai, Tamil Nadu 600053</span>
+					</div>
+					<div class="d-flex align-items-center mb-2">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-phone-alt text-primary"></span>
+						</div>
+						<a href="tel:+919789861660">+91 97898 61660</a>
+					</div>
+					<div class="d-flex align-items-center">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-envelope-open text-primary"></span>
+						</div>
+						<span>Modern Salon</span>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6">
+					<h4 class="text-uppercase mb-4">Quick Links</h4>
+					<a class="btn btn-link" href="about.html">About Us</a>
+					<a class="btn btn-link" href="service.html">Our Services</a>
+					<a class="btn btn-link" href="team.html">Our Stylists</a>
+					<a class="btn btn-link" href="price.html">Price List</a>
+					<a class="btn btn-link" href="testimonial.html">Reviews</a>
+					<a class="btn btn-link" href="contact.html">Contact Us</a>
+					<a class="btn btn-link" href="tel:+919789861660">Call the Salon</a>
+				</div>
+			</div>
+		</div>
+		<div class="container">
+			<div class="copyright">
+				<div class="row">
+					<div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+						&copy; <a class="border-bottom" href="index.html">Modern Salon</a>, All Right Reserved.
+					</div>
+					<div class="col-md-6 text-center text-md-end">
+						Look Good • Feel Great
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+	<!-- Back to Top -->
+	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+	<!-- JavaScript Libraries -->
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="lib/wow/wow.min.js"></script>
+	<script src="lib/easing/easing.min.js"></script>
+	<script src="lib/waypoints/waypoints.min.js"></script>
+	<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+	<!-- Template Javascript -->
+	<script src="js/main.js"></script>
+
+	<script>
+(function () {
+  // Paste the deployed Apps Script Web App URL ending in /exec here.
+	const API_URL = 'https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
+  const form = document.getElementById('modernAppointmentForm');
+  if (!form) return;
+  const $ = id => document.getElementById(id);
+  const serviceSelect = $('apptService'), barberSelect = $('apptStylist');
+  const dateInput = $('apptDate'), timeSelect = $('apptTime');
+  const feedback = $('apptFeedback'), submitButton = $('apptSubmit');
+  const servicePriceLabel = $('apptServicePrice');
+  function show(message, error) {
+    feedback.textContent = message;
+    feedback.className = (error ? 'text-danger' : 'text-primary') + ' mt-2';
+  }
+  async function api(action, data) {
+    if (API_URL.indexOf('PASTE_') === 0) throw new Error('Google Apps Script /exec URL இன்னும் configure செய்யவில்லை.');
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({action:action}, data || {}))
+    });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || 'Request failed.');
+    return result.data;
+  }
+  function option(select, value, label) {
+    const el = document.createElement('option'); el.value = value; el.textContent = label; select.appendChild(el);
+  }
+  function setMinDate() {
+    const now = new Date(), local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
+    dateInput.min = local.toISOString().slice(0,10);
+  }
+  async function loadInit() {
+    serviceSelect.disabled = true;
+    barberSelect.disabled = true;
+    try {
+      const data = await api('publicInit');
+      const services = (data.services || []).filter(s => String(s.active).toLowerCase() !== 'false' && String(s.active) !== '0');
+      serviceSelect.innerHTML = '<option value="">Choose a service</option>';
+      const groups = new Map();
+      services.forEach(service => {
+        const category = String(service.category || 'Other').trim() || 'Other';
+        if (!groups.has(category)) groups.set(category, []);
+        groups.get(category).push(service);
+      });
+      [...groups.keys()].sort((a,b) => a.localeCompare(b)).forEach(category => {
+        const group = document.createElement('optgroup');
+        group.label = category;
+        groups.get(category).sort((a,b) => String(a.name).localeCompare(String(b.name))).forEach(service => {
+          const price = Number(service.price || 0);
+          option(group, service.id, service.name + ' – ₹' + price.toLocaleString('en-IN'));
+        });
+        serviceSelect.appendChild(group);
+      });
+      if (!services.length) {
+        serviceSelect.innerHTML = '<option value="">No active services available</option>';
+        show('No active services found in Google Sheets. Add or activate services in the admin dashboard.', true);
+      } else {
+        show(services.length + ' services loaded from Google Sheets.', false);
+      }
+      barberSelect.innerHTML = '';
+      option(barberSelect, 'ANY', 'Any Available Stylist');
+      (data.barbers || [])
+        .filter(b => String(b.active).toLowerCase() !== 'false' && String(b.active) !== '0')
+        .sort((a,b) => String(a.name).localeCompare(String(b.name)))
+        .forEach(b => option(barberSelect, b.id, b.name));
+      serviceSelect.disabled = false;
+      barberSelect.disabled = false;
+    } catch (e) {
+      serviceSelect.innerHTML = '<option value="">Unable to load services</option>';
+      show(e.message || 'Unable to connect to the booking service.', true);
+    }
+  }
+
+  async function loadSlots() {
+    timeSelect.disabled = true;
+    timeSelect.innerHTML = '<option value="">Loading available slots...</option>';
+    if (!dateInput.value || !serviceSelect.value) {
+      timeSelect.innerHTML = '<option value="">Choose service and date first</option>'; return;
+    }
+    try {
+      const data = await api('availability', {date:dateInput.value, serviceId:serviceSelect.value, barberId:barberSelect.value || 'ANY'});
+      timeSelect.innerHTML = '<option value="">Choose available time</option>';
+      (data.slots || []).filter(s => s.available).forEach(s => option(timeSelect, s.time, s.label));
+      if (timeSelect.options.length === 1) {
+        timeSelect.innerHTML = '<option value="">No slots available – choose another date</option>';
+        show('No available slots for this selection.', true);
+      } else { timeSelect.disabled = false; show('Available slots loaded.', false); }
+    } catch (e) { timeSelect.innerHTML = '<option value="">Unable to load slots</option>'; show(e.message, true); }
+  }
+  serviceSelect.addEventListener('change', function () {
+    const selected = serviceSelect.options[serviceSelect.selectedIndex];
+    servicePriceLabel.textContent = selected && selected.value ? selected.textContent : '';
+    loadSlots();
+  });
+  barberSelect.addEventListener('change', loadSlots);
+  dateInput.addEventListener('change', loadSlots);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (!serviceSelect.value || !dateInput.value || !timeSelect.value) {
+      show('Please choose a service, date and available time slot.', true);
+      return;
+    }
+    submitButton.disabled = true; submitButton.textContent = 'SAVING BOOKING...';
+    try {
+      const result = await api('createBooking', {
+        name:$('apptName').value.trim(),
+        phone:$('apptPhone').value.replace(/\D/g,''),
+        serviceId:serviceSelect.value,
+        barberId:barberSelect.value || 'ANY',
+        date:dateInput.value,
+        time:timeSelect.value,
+        notes:$('apptNotes').value.trim()
+      });
+      show('Booking confirmed! ID: ' + result.bookingId + ' | Stylist: ' + result.barberName, false);
+      form.reset(); servicePriceLabel.textContent = ''; setMinDate(); await loadSlots();
+    } catch (e) { show(e.message, true); await loadSlots(); }
+    finally { submitButton.disabled = false; submitButton.innerHTML = 'BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i>'; }
+  });
+  setMinDate(); loadInit();
+})();</script>
+</body>
+
+</html>

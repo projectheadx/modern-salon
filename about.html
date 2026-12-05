@@ -2,284 +2,426 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <title>HairCut - Hair Salon HTML Template</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+	<meta charset="utf-8">
+	<title>About | Modern Salon</title>
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<meta content="Modern Salon, hair cut, hair styling, hair colour, facial, hair spa, head massage, Kallikuppam, Ambattur, Chennai" name="keywords">
+	<meta content="About Modern Salon in Kallikuppam, Ambattur, Chennai. Started by Vijay 20 years ago in a small room, now a full salon serving many loyal customers. Call +91 97898 61660." name="description">
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+	<!-- Favicon -->
+	<link href="img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Oswald:wght@600&display=swap" rel="stylesheet">
+	<!-- Google Web Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Oswald:wght@600&display=swap" rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+	<!-- Icon Font Stylesheet -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+	<!-- Libraries Stylesheet -->
+	<link href="lib/animate/animate.min.css" rel="stylesheet">
+	<link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+	<!-- Customized Bootstrap Stylesheet -->
+	<link href="css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+	<!-- Template Stylesheet -->
+	<link href="css/style.css" rel="stylesheet">
+
+	<style>
+		:root {
+			--ms-gold: #d1b27a;
+			--ms-ink: #080808
+		}
+
+		body {
+			background: #080808;
+			color: #f5f5f5
+		}
+
+		.bg-secondary {
+			background: #151515 !important
+		}
+
+		.bg-dark {
+			background: #050505 !important
+		}
+
+		.text-primary {
+			color: var(--ms-gold) !important
+		}
+
+		.btn-primary {
+			background: var(--ms-gold) !important;
+			border-color: var(--ms-gold) !important;
+			color: #090909 !important
+		}
+
+		.navbar {
+			background: #080808 !important;
+			border-bottom: 1px solid #393127
+		}
+
+			.navbar .nav-link {
+				color: #eee !important
+			}
+
+				.navbar .nav-link:hover, .navbar .nav-link.active {
+					color: var(--ms-gold) !important
+				}
+
+		h1, h2, h3, h4, h5, h6 {
+			text-wrap: balance
+		}
+
+		.service-item {
+			border: 1px solid #332d23;
+			transition: .25s
+		}
+
+			.service-item:hover {
+				transform: translateY(-4px);
+				border-color: var(--ms-gold)
+			}
+
+		.team-item .bg-secondary {
+			border-top: 1px solid #5b4a30
+		}
+
+		.footer {
+			background: #101010 !important;
+			border-top: 1px solid #413522
+		}
+
+		.page-header {
+			background: linear-gradient(90deg,#000d, #0009), url('img/carousel-1.jpg') center/cover no-repeat;
+		}
+
+		/* Story timeline */
+		.story-step {
+			position: relative;
+			padding-left: 42px;
+			padding-bottom: 26px;
+			border-left: 2px solid #3a3020;
+		}
+
+			.story-step:last-child {
+				border-left: 2px solid transparent;
+				padding-bottom: 0;
+			}
+
+			.story-step::before {
+				content: "";
+				position: absolute;
+				left: -9px;
+				top: 2px;
+				width: 16px;
+				height: 16px;
+				border-radius: 50%;
+				background: var(--ms-gold);
+				box-shadow: 0 0 0 4px #151515, 0 0 0 5px #3a3020;
+			}
+
+			.story-step .year {
+				color: var(--ms-gold);
+				font-weight: 700;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+				font-size: 13px;
+			}
+
+			.story-step h4 {
+				text-transform: uppercase;
+				margin: 4px 0 8px;
+			}
+
+			.story-step p {
+				margin: 0;
+			}
+
+		.stat-box {
+			border: 1px solid #332d23;
+			padding: 24px 18px;
+			text-align: center;
+			transition: .25s;
+		}
+
+			.stat-box:hover {
+				border-color: var(--ms-gold);
+				transform: translateY(-4px);
+			}
+
+			.stat-box .num {
+				font-family: Oswald, sans-serif;
+				font-size: 2rem;
+				color: var(--ms-gold);
+				line-height: 1;
+				margin-bottom: 8px;
+				display: block;
+			}
+
+			.stat-box span.label {
+				font-size: 13px;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+				color: #bbb;
+			}
+	</style>
 </head>
 
-<body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
+<body id="home">
+	<!-- Spinner Start -->
+	<div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+		<div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+			<span class="sr-only">Loading...</span>
+		</div>
+	</div>
+	<!-- Spinner End -->
+	<!-- Navbar Start -->
+	<nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+		<a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+			<h1 class="mb-0 text-primary text-uppercase"><i class="fa fa-cut me-3"></i>Modern Salon</h1>
+		</a>
+		<button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarCollapse">
+			<div class="navbar-nav ms-auto p-4 p-lg-0">
+				<a href="index.html" class="nav-item nav-link">Home</a>
+				<a href="about.html" class="nav-item nav-link active">About</a>
+				<a href="service.html" class="nav-item nav-link">Services</a>
+				<a href="team.html" class="nav-item nav-link">Our Stylists</a>
+				<a href="price.html" class="nav-item nav-link">Price List</a>
+				<a href="testimonial.html" class="nav-item nav-link">Reviews</a>
+				<a href="contact.html" class="nav-item nav-link">Contact</a>
+			</div>
+			<a href="appointment.html" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
+		</div>
+	</nav>
+	<!-- Navbar End -->
+	<!-- Page Header Start -->
+	<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container text-center py-5">
+			<h1 class="display-3 text-white text-uppercase mb-3 animated slideInDown">About Us</h1>
+			<nav aria-label="breadcrumb animated slideInDown">
+				<ol class="breadcrumb justify-content-center text-uppercase mb-0">
+					<li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+					<li class="breadcrumb-item text-primary active" aria-current="page">About</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<!-- Page Header End -->
+	<!-- About Start -->
+	<div class="container-xxl py-5">
+		<div class="container">
+			<div class="row g-5">
+				<div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+					<div class="d-flex flex-column">
+						<img class="img-fluid w-75 align-self-end" src="img/vijay.png" alt="Mr. Vijay - Founder and Senior Hair Stylist, Modern Salon">
+						<div class="w-50 bg-secondary p-5" style="margin-top: -25%;">
+							<h1 class="text-uppercase text-primary mb-3">20+ Years</h1>
+							<h2 class="text-uppercase mb-0">Of Trust</h2>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+					<p class="d-inline-block bg-secondary text-primary py-1 px-4">Our Story</p>
+					<h1 class="text-uppercase mb-4">From A Small Room To A Salon Full Of Happy Customers</h1>
+					<p>Modern Salon was started by <strong class="text-primary">Mr. Vijay</strong> around 20 years ago — not in a big shop, but in a <strong>small room</strong> with just the basics and a big dream. With honest work, patience and a passion for haircutting, he slowly earned the trust of the people in and around Kallikuppam, Ambattur.</p>
+					<p>Word of mouth did the rest. Families who came to him as young boys now bring their own children to the same chair. What began as a one-man effort has today grown into a <strong>well-equipped salon</strong> with a steady stream of regular customers and a skilled team including <strong class="text-primary">Siva</strong>, who works alongside Vijay.</p>
+					<p class="mb-4">Even after all these years, the promise is the same — quality service, fair prices and a friendly chair for everyone who walks in. That is why customers keep coming back to Modern Salon.</p>
+					<div class="row g-4">
+						<div class="col-md-6">
+							<h3 class="text-uppercase mb-3">Our Promise</h3>
+							<p class="mb-0">Haircuts, clean shave, beard trim and beard styling, with service options for men and kids.</p>
+						</div>
+						<div class="col-md-6">
+							<h3 class="text-uppercase mb-3">Our Team</h3>
+							<p class="mb-0">Vijay and Siva are the hair stylists listed for appointments at Modern Salon.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- About End -->
+	<!-- Stats Start -->
+	<div class="container-xxl pb-5">
+		<div class="container">
+			<div class="row g-4 wow fadeInUp" data-wow-delay="0.1s">
+				<div class="col-lg-3 col-6">
+					<div class="stat-box h-100">
+						<span class="num">20+</span>
+						<span class="label">Years Of Experience</span>
+					</div>
+				</div>
+				<div class="col-lg-3 col-6">
+					<div class="stat-box h-100">
+						<span class="num">1000s</span>
+						<span class="label">Happy Customers</span>
+					</div>
+				</div>
+				<div class="col-lg-3 col-6">
+					<div class="stat-box h-100">
+						<span class="num">2</span>
+						<span class="label">Skilled Stylists</span>
+					</div>
+				</div>
+				<div class="col-lg-3 col-6">
+					<div class="stat-box h-100">
+						<span class="num">1</span>
+						<span class="label">Friendly Salon</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Stats End -->
+	<!-- Journey Start -->
+	<div class="container-xxl py-5">
+		<div class="container">
+			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 650px;">
+				<p class="d-inline-block bg-secondary text-primary py-1 px-4">Our Journey</p>
+				<h1 class="text-uppercase">How Modern Salon Grew</h1>
+			</div>
+			<div class="row justify-content-center">
+				<div class="col-lg-8 wow fadeInUp" data-wow-delay="0.3s">
+					<div class="story-step">
+						<span class="year">The Beginning</span>
+						<h4>A Small Room, One Chair</h4>
+						<p>Mr. Vijay starts out in a small room with minimal tools — driven purely by skill and the trust of the first few customers.</p>
+					</div>
+					<div class="story-step">
+						<span class="year">Building Trust</span>
+						<h4>Word Of Mouth Spreads</h4>
+						<p>Happy customers tell their friends and family. The little room becomes a familiar spot in the neighbourhood.</p>
+					</div>
+					<div class="story-step">
+						<span class="year">Growing Team</span>
+						<h4>Siva Joins The Salon</h4>
+						<p>As demand grows, Siva joins the team, allowing the salon to serve more customers without compromising on care.</p>
+					</div>
+					<div class="story-step">
+						<span class="year">Today</span>
+						<h4>A Full-Fledged Salon</h4>
+						<p>Modern Salon now stands as a well-equipped shop on Ambattur Red Hills Road, with a loyal customer base and a wide range of hair and beauty services.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Journey End -->
+	<!-- Team Start -->
+	<div class="container-xxl py-5">
+		<div class="container">
+			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+				<p class="d-inline-block bg-secondary text-primary py-1 px-4">Our Barber</p>
+				<h1 class="text-uppercase">Meet Our Hair Stylists</h1>
+			</div>
+			<div class="row g-4 justify-content-center">
+				<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+					<div class="team-item">
+						<div class="team-img position-relative overflow-hidden">
+							<img class="img-fluid" src="img/vijay.png" alt="Vijay - Founder & Senior Hair Stylist">
+							<div class="team-social">
+								<a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
+								<a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
+								<a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
+							</div>
+						</div>
+						<div class="bg-secondary text-center p-4">
+							<h5 class="text-uppercase">Vijay</h5>
+							<span class="text-primary">Founder & Senior Hair Stylist</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+					<div class="team-item">
+						<div class="team-img position-relative overflow-hidden">
+							<img class="img-fluid" src="img/siva.png" alt="Siva - Hair Stylist">
+							<div class="team-social">
+								<a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
+								<a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
+								<a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
+							</div>
+						</div>
+						<div class="bg-secondary text-center p-4">
+							<h5 class="text-uppercase">Siva</h5>
+							<span class="text-primary">Hair Stylist</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Team End -->
+	<!-- Footer Start -->
+	<div id="contact" class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container py-5">
+			<div class="row g-5">
+				<div class="col-lg-6 col-md-6">
+					<h4 class="text-uppercase mb-4">Get In Touch</h4>
+					<div class="d-flex align-items-center mb-2">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-map-marker-alt text-primary"></span>
+						</div>
+						<span>232, Ambattur Red Hills Rd, Gangai Nagar, Kallikuppam, Ambattur, Chennai, Tamil Nadu 600053</span>
+					</div>
+					<div class="d-flex align-items-center mb-2">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-phone-alt text-primary"></span>
+						</div>
+						<a href="tel:+919789861660">+91 97898 61660</a>
+					</div>
+					<div class="d-flex align-items-center">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-envelope-open text-primary"></span>
+						</div>
+						<span>Modern Salon</span>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6">
+					<h4 class="text-uppercase mb-4">Quick Links</h4>
+					<a class="btn btn-link" href="about.html">About Us</a>
+					<a class="btn btn-link" href="service.html">Our Services</a>
+					<a class="btn btn-link" href="team.html">Our Stylists</a>
+					<a class="btn btn-link" href="price.html">Price List</a>
+					<a class="btn btn-link" href="testimonial.html">Reviews</a>
+					<a class="btn btn-link" href="contact.html">Contact Us</a>
+					<a class="btn btn-link" href="tel:+919789861660">Call the Salon</a>
+				</div>
+			</div>
+		</div>
+		<div class="container">
+			<div class="copyright">
+				<div class="row">
+					<div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+						&copy; <a class="border-bottom" href="index.html">Modern Salon</a>, All Right Reserved.
+					</div>
+					<div class="col-md-6 text-center text-md-end">
+						Look Good • Feel Great
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+	<!-- Back to Top -->
+	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
 
+	<!-- JavaScript Libraries -->
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="lib/wow/wow.min.js"></script>
+	<script src="lib/easing/easing.min.js"></script>
+	<script src="lib/waypoints/waypoints.min.js"></script>
+	<script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
-        <a href="index.html" class="navbar-brand ms-4 ms-lg-0">
-            <h1 class="mb-0 text-primary text-uppercase"><i class="fa fa-cut me-3"></i>HairCut</h1>
-        </a>
-        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="about.html" class="nav-item nav-link active">About</a>
-                <a href="service.html" class="nav-item nav-link">Service</a>
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                    <div class="dropdown-menu m-0">
-                        <a href="price.html" class="dropdown-item">Pricing Plan</a>
-                        <a href="team.html" class="dropdown-item">Our Barber</a>
-                        <a href="open.html" class="dropdown-item">Working Hours</a>
-                        <a href="testimonial.html" class="dropdown-item">Testimonial</a>
-                        <a href="404.html" class="dropdown-item">404 Page</a>
-                    </div>
-                </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
-            </div>
-            <a href="" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
-        </div>
-    </nav>
-    <!-- Navbar End -->
-
-
-    <!-- Page Header Start -->
-    <div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container text-center py-5">
-            <h1 class="display-3 text-white text-uppercase mb-3 animated slideInDown">About</h1>
-            <nav aria-label="breadcrumb animated slideInDown">
-                <ol class="breadcrumb justify-content-center text-uppercase mb-0">
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
-                    <li class="breadcrumb-item text-primary active" aria-current="page">About</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
-    <!-- Page Header End -->
-
-
-    <!-- About Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
-                    <div class="d-flex flex-column">
-                        <img class="img-fluid w-75 align-self-end" src="img/about.jpg" alt="">
-                        <div class="w-50 bg-secondary p-5" style="margin-top: -25%;">
-                            <h1 class="text-uppercase text-primary mb-3">25 Years</h1>
-                            <h2 class="text-uppercase mb-0">Experience</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
-                    <p class="d-inline-block bg-secondary text-primary py-1 px-4">About Us</p>
-                    <h1 class="text-uppercase mb-4">More Than Just A Haircut. Learn More About Us!</h1>
-                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet</p>
-                    <p class="mb-4">Stet no et lorem dolor et diam, amet duo ut dolore vero eos. No stet est diam rebum amet diam ipsum. Clita clita labore, dolor duo nonumy clita sit at, sed sit sanctus dolor eos.</p>
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <h3 class="text-uppercase mb-3">Since 1990</h3>
-                            <p class="mb-0">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos.</p>
-                        </div>
-                        <div class="col-md-6">
-                            <h3 class="text-uppercase mb-3">1000+ clients</h3>
-                            <p class="mb-0">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- About End -->
-
-
-    <!-- Team Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                <p class="d-inline-block bg-secondary text-primary py-1 px-4">Our Barber</p>
-                <h1 class="text-uppercase">Meet Our Barber</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="team-item">
-                        <div class="team-img position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-1.jpg" alt="">
-                            <div class="team-social">
-                                <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-secondary text-center p-4">
-                            <h5 class="text-uppercase">Barber Name</h5>
-                            <span class="text-primary">Designation</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="team-item">
-                        <div class="team-img position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-2.jpg" alt="">
-                            <div class="team-social">
-                                <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-secondary text-center p-4">
-                            <h5 class="text-uppercase">Barber Name</h5>
-                            <span class="text-primary">Designation</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="team-item">
-                        <div class="team-img position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-3.jpg" alt="">
-                            <div class="team-social">
-                                <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-secondary text-center p-4">
-                            <h5 class="text-uppercase">Barber Name</h5>
-                            <span class="text-primary">Designation</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="team-item">
-                        <div class="team-img position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-4.jpg" alt="">
-                            <div class="team-social">
-                                <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-secondary text-center p-4">
-                            <h5 class="text-uppercase">Barber Name</h5>
-                            <span class="text-primary">Designation</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Team End -->
-
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Get In Touch</h4>
-                    <div class="d-flex align-items-center mb-2">
-                        <div class="btn-square bg-dark flex-shrink-0 me-3">
-                            <span class="fa fa-map-marker-alt text-primary"></span>
-                        </div>
-                        <span>123 Street, New York, USA</span>
-                    </div>
-                    <div class="d-flex align-items-center mb-2">
-                        <div class="btn-square bg-dark flex-shrink-0 me-3">
-                            <span class="fa fa-phone-alt text-primary"></span>
-                        </div>
-                        <span>+012 345 67890</span>
-                    </div>
-                    <div class="d-flex align-items-center">
-                        <div class="btn-square bg-dark flex-shrink-0 me-3">
-                            <span class="fa fa-envelope-open text-primary"></span>
-                        </div>
-                        <span>info@example.com</span>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Quick Links</h4>
-                    <a class="btn btn-link" href="">About Us</a>
-                    <a class="btn btn-link" href="">Contact Us</a>
-                    <a class="btn btn-link" href="">Our Services</a>
-                    <a class="btn btn-link" href="">Terms & Condition</a>
-                    <a class="btn btn-link" href="">Support</a>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Newsletter</h4>
-                    <div class="position-relative mb-4">
-                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
-                    <div class="d-flex pt-1 m-n1">
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved.
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Footer End -->
-
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+	<!-- Template Javascript -->
+	<script src="js/main.js"></script>
 </body>
 
 </html>

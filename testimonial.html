@@ -2,200 +2,298 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <title>HairCut - Hair Salon HTML Template</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+	<meta charset="utf-8">
+	<title>Customer Reviews | Modern Salon</title>
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<meta content="Modern Salon reviews, customer feedback, Kallikuppam, Ambattur, Chennai" name="keywords">
+	<meta content="Read customer reviews for Modern Salon in Kallikuppam, Ambattur, Chennai. Real feedback from Google reviews. Call +91 97898 61660." name="description">
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+	<!-- Favicon -->
+	<link href="img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Oswald:wght@600&display=swap" rel="stylesheet">
+	<!-- Google Web Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Oswald:wght@600&display=swap" rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+	<!-- Icon Font Stylesheet -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+	<!-- Libraries Stylesheet -->
+	<link href="lib/animate/animate.min.css" rel="stylesheet">
+	<link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+	<!-- Customized Bootstrap Stylesheet -->
+	<link href="css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+	<!-- Template Stylesheet -->
+	<link href="css/style.css" rel="stylesheet">
+
+	<style>
+		:root {
+			--ms-gold: #d1b27a;
+			--ms-ink: #080808
+		}
+
+		body {
+			background: #080808;
+			color: #f5f5f5
+		}
+
+		.bg-secondary {
+			background: #151515 !important
+		}
+
+		.bg-dark {
+			background: #050505 !important
+		}
+
+		.text-primary {
+			color: var(--ms-gold) !important
+		}
+
+		.btn-primary {
+			background: var(--ms-gold) !important;
+			border-color: var(--ms-gold) !important;
+			color: #090909 !important
+		}
+
+		.navbar {
+			background: #080808 !important;
+			border-bottom: 1px solid #393127
+		}
+
+			.navbar .nav-link {
+				color: #eee !important
+			}
+
+				.navbar .nav-link:hover, .navbar .nav-link.active {
+					color: var(--ms-gold) !important
+				}
+
+		h1, h2, h3, h4, h5, h6 {
+			text-wrap: balance
+		}
+
+		.footer {
+			background: #101010 !important;
+			border-top: 1px solid #413522
+		}
+
+		.page-header {
+			background: linear-gradient(90deg,#000d, #0009), url('img/carousel-2.jpg') center/cover no-repeat;
+		}
+
+		.review-card {
+			border: 1px solid #332d23;
+			transition: .25s;
+			height: 100%
+		}
+
+			.review-card:hover {
+				border-color: var(--ms-gold);
+				transform: translateY(-4px)
+			}
+
+			.review-card .quote-mark {
+				font-family: Georgia, serif;
+				font-size: 48px;
+				line-height: 1;
+				color: var(--ms-gold);
+				opacity: .5
+			}
+
+			.review-card .stars {
+				color: var(--ms-gold);
+				letter-spacing: 2px;
+				font-size: 15px
+			}
+
+		.rating-summary .num {
+			font-family: Oswald, sans-serif;
+			font-size: 3rem;
+			color: var(--ms-gold);
+			line-height: 1
+		}
+
+		.rating-summary .stars {
+			color: var(--ms-gold);
+			font-size: 20px;
+			letter-spacing: 3px
+		}
+	</style>
 </head>
 
-<body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
+<body id="home">
+	<!-- Spinner Start -->
+	<div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+		<div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+			<span class="sr-only">Loading...</span>
+		</div>
+	</div>
+	<!-- Spinner End -->
+	<!-- Navbar Start -->
+	<nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+		<a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+			<h1 class="mb-0 text-primary text-uppercase"><i class="fa fa-cut me-3"></i>Modern Salon</h1>
+		</a>
+		<button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarCollapse">
+			<div class="navbar-nav ms-auto p-4 p-lg-0">
+				<a href="index.html" class="nav-item nav-link">Home</a>
+				<a href="about.html" class="nav-item nav-link">About</a>
+				<a href="service.html" class="nav-item nav-link">Services</a>
+				<a href="team.html" class="nav-item nav-link">Our Stylists</a>
+				<a href="service.html#price" class="nav-item nav-link">Price List</a>
+				<a href="testimonial.html" class="nav-item nav-link active">Reviews</a>
+				<a href="index.html#contact" class="nav-item nav-link">Contact</a>
+			</div>
+			<a href="index.html#appointment" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
+		</div>
+	</nav>
+	<!-- Navbar End -->
+	<!-- Page Header Start -->
+	<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container text-center py-5">
+			<h1 class="display-3 text-white text-uppercase mb-3 animated slideInDown">Customer Reviews</h1>
+			<nav aria-label="breadcrumb animated slideInDown">
+				<ol class="breadcrumb justify-content-center text-uppercase mb-0">
+					<li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+					<li class="breadcrumb-item text-primary active" aria-current="page">Reviews</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<!-- Page Header End -->
+	<!-- Rating Summary Start -->
+	<div class="container-xxl pb-4 wow fadeInUp" data-wow-delay="0.1s">
+		<div class="container">
+			<div class="bg-secondary p-4 p-md-5 text-center rating-summary">
+				<span class="num d-block">5.0</span>
+				<div class="stars mb-2">★★★★★</div>
+				<p class="text-light mb-0">Based on public Google reviews for Modern Salon</p>
+			</div>
+		</div>
+	</div>
+	<!-- Rating Summary End -->
+	<!-- Testimonial Start -->
+	<div class="container-xxl py-5">
+		<div class="container">
+			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+				<p class="d-inline-block bg-secondary text-primary py-1 px-4">Testimonials</p>
+				<h1 class="text-uppercase">What Our Customers Say</h1>
+				<p class="text-light">Customer feedback from the salon's public Google review listing.</p>
+			</div>
+			<div class="row g-4 justify-content-center">
+				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+					<div class="review-card bg-secondary p-4 p-md-5">
+						<div class="quote-mark mb-2">“</div>
+						<p class="fs-5 mb-4">Good😎</p>
+						<div class="stars mb-3">★★★★★</div>
+						<small class="text-light d-block">Google customer review</small>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+					<div class="review-card bg-secondary p-4 p-md-5">
+						<div class="quote-mark mb-2">“</div>
+						<p class="fs-5 mb-4">Good</p>
+						<div class="stars mb-3">★★★★★</div>
+						<small class="text-light d-block">Google customer review</small>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+					<div class="review-card bg-secondary p-4 p-md-5">
+						<div class="quote-mark mb-2">“</div>
+						<p class="fs-5 mb-4">இங்கு உள்ள சேவை எனக்கு மிகவும் திருப்தி அளிக்கிறது. நல்ல திறமையானவர்கள், நல்ல சேவை.</p>
+						<div class="stars mb-3">★★★★★</div>
+						<small class="text-light d-block">Google customer review</small>
+					</div>
+				</div>
+			</div>
+			<div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.1s">
+				<a class="btn btn-primary px-4 py-3" href="https://www.google.com/maps/search/?api=1&amp;query=Modern+Salon+232+Ambattur+Red+Hills+Road+Kallikuppam+Chennai" target="_blank" rel="noopener"><i class="fab fa-google me-2"></i>READ ORIGINAL GOOGLE REVIEWS</a>
+				<p class="text-light mt-3"><small>Reviewer names are not included because verified names were not available in the supplied source.</small></p>
+			</div>
+		</div>
+	</div>
+	<!-- Testimonial End -->
+	<!-- CTA Start -->
+	<div class="container-xxl py-5">
+		<div class="container">
+			<div class="bg-secondary text-center p-5 wow fadeInUp" data-wow-delay="0.1s">
+				<h1 class="text-uppercase mb-3">Experience It Yourself</h1>
+				<p class="text-light mb-4">Join our happy customers — book your appointment today.</p>
+				<a href="index.html#appointment" class="btn btn-primary py-3 px-4 me-2">Book Appointment <i class="fa fa-calendar-check ms-2"></i></a>
+				<a href="tel:+919789861660" class="btn btn-outline-light py-3 px-4"><i class="fa fa-phone-alt me-2"></i>Call Now</a>
+			</div>
+		</div>
+	</div>
+	<!-- CTA End -->
+	<!-- Footer Start -->
+	<div id="contact" class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container py-5">
+			<div class="row g-5">
+				<div class="col-lg-6 col-md-6">
+					<h4 class="text-uppercase mb-4">Get In Touch</h4>
+					<div class="d-flex align-items-center mb-2">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-map-marker-alt text-primary"></span>
+						</div>
+						<span>232, Ambattur Red Hills Rd, Gangai Nagar, Kallikuppam, Ambattur, Chennai, Tamil Nadu 600053</span>
+					</div>
+					<div class="d-flex align-items-center mb-2">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-phone-alt text-primary"></span>
+						</div>
+						<a href="tel:+919789861660">+91 97898 61660</a>
+					</div>
+					<div class="d-flex align-items-center">
+						<div class="btn-square bg-dark flex-shrink-0 me-3">
+							<span class="fa fa-envelope-open text-primary"></span>
+						</div>
+						<span>Modern Salon</span>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6">
+					<h4 class="text-uppercase mb-4">Quick Links</h4>
+					<a class="btn btn-link" href="about.html">About Us</a>
+					<a class="btn btn-link" href="index.html#contact">Contact Us</a>
+					<a class="btn btn-link" href="service.html">Our Services</a>
+					<a class="btn btn-link" href="index.html#appointment">Book Appointment</a>
+					<a class="btn btn-link" href="tel:+919789861660">Call the Salon</a>
+				</div>
+			</div>
+		</div>
+		<div class="container">
+			<div class="copyright">
+				<div class="row">
+					<div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+						&copy; <a class="border-bottom" href="index.html">Modern Salon</a>, All Right Reserved.
+					</div>
+					<div class="col-md-6 text-center text-md-end">
+						Look Good • Feel Great
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+	<!-- Back to Top -->
+	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
 
+	<!-- JavaScript Libraries -->
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="lib/wow/wow.min.js"></script>
+	<script src="lib/easing/easing.min.js"></script>
+	<script src="lib/waypoints/waypoints.min.js"></script>
+	<script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
-        <a href="index.html" class="navbar-brand ms-4 ms-lg-0">
-            <h1 class="mb-0 text-primary text-uppercase"><i class="fa fa-cut me-3"></i>HairCut</h1>
-        </a>
-        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="about.html" class="nav-item nav-link">About</a>
-                <a href="service.html" class="nav-item nav-link">Service</a>
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
-                    <div class="dropdown-menu m-0">
-                        <a href="price.html" class="dropdown-item">Pricing Plan</a>
-                        <a href="team.html" class="dropdown-item">Our Barber</a>
-                        <a href="open.html" class="dropdown-item">Working Hours</a>
-                        <a href="testimonial.html" class="dropdown-item active">Testimonial</a>
-                        <a href="404.html" class="dropdown-item">404 Page</a>
-                    </div>
-                </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
-            </div>
-            <a href="" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
-        </div>
-    </nav>
-    <!-- Navbar End -->
-
-
-    <!-- Page Header Start -->
-    <div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container text-center py-5">
-            <h1 class="display-3 text-white text-uppercase mb-3 animated slideInDown">Testimonial</h1>
-            <nav aria-label="breadcrumb animated slideInDown">
-                <ol class="breadcrumb justify-content-center text-uppercase mb-0">
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
-                    <li class="breadcrumb-item text-primary active" aria-current="page">Testimonial</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
-    <!-- Page Header End -->
-
-
-    <!-- Testimonial Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                <p class="d-inline-block bg-secondary text-primary py-1 px-4">Testimonial</p>
-                <h1 class="text-uppercase">What Our Clients Say!</h1>
-            </div>
-            <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
-                <div class="testimonial-item text-center" data-dot="<img class='img-fluid' src='img/testimonial-1.jpg' alt=''>">
-                    <h4 class="text-uppercase">Client Name</h4>
-                    <p class="text-primary">Profession</p>
-                    <span class="fs-5">Clita clita tempor justo dolor ipsum amet kasd amet duo justo duo duo labore sed sed. Magna ut diam sit et amet stet eos sed clita erat magna elitr erat sit sit erat at rebum justo sea clita.</span>
-                </div>
-                <div class="testimonial-item text-center" data-dot="<img class='img-fluid' src='img/testimonial-2.jpg' alt=''>">
-                    <h4 class="text-uppercase">Client Name</h4>
-                    <p class="text-primary">Profession</p>
-                    <span class="fs-5">Clita clita tempor justo dolor ipsum amet kasd amet duo justo duo duo labore sed sed. Magna ut diam sit et amet stet eos sed clita erat magna elitr erat sit sit erat at rebum justo sea clita.</span>
-                </div>
-                <div class="testimonial-item text-center" data-dot="<img class='img-fluid' src='img/testimonial-3.jpg' alt=''>">
-                    <h4 class="text-uppercase">Client Name</h4>
-                    <p class="text-primary">Profession</p>
-                    <span class="fs-5">Clita clita tempor justo dolor ipsum amet kasd amet duo justo duo duo labore sed sed. Magna ut diam sit et amet stet eos sed clita erat magna elitr erat sit sit erat at rebum justo sea clita.</span>
-                </div>
-            </div>      
-        </div>
-    </div>
-    <!-- Testimonial End -->
-
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Get In Touch</h4>
-                    <div class="d-flex align-items-center mb-2">
-                        <div class="btn-square bg-dark flex-shrink-0 me-3">
-                            <span class="fa fa-map-marker-alt text-primary"></span>
-                        </div>
-                        <span>123 Street, New York, USA</span>
-                    </div>
-                    <div class="d-flex align-items-center mb-2">
-                        <div class="btn-square bg-dark flex-shrink-0 me-3">
-                            <span class="fa fa-phone-alt text-primary"></span>
-                        </div>
-                        <span>+012 345 67890</span>
-                    </div>
-                    <div class="d-flex align-items-center">
-                        <div class="btn-square bg-dark flex-shrink-0 me-3">
-                            <span class="fa fa-envelope-open text-primary"></span>
-                        </div>
-                        <span>info@example.com</span>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Quick Links</h4>
-                    <a class="btn btn-link" href="">About Us</a>
-                    <a class="btn btn-link" href="">Contact Us</a>
-                    <a class="btn btn-link" href="">Our Services</a>
-                    <a class="btn btn-link" href="">Terms & Condition</a>
-                    <a class="btn btn-link" href="">Support</a>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Newsletter</h4>
-                    <div class="position-relative mb-4">
-                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
-                    <div class="d-flex pt-1 m-n1">
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-lg-square btn-dark text-primary m-1" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved.
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Footer End -->
-
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+	<!-- Template Javascript -->
+	<script src="js/main.js"></script>
 </body>
 
 </html>
