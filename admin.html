@@ -375,6 +375,25 @@
 			}
 		}
 
+		/* Credit Note specific styles */
+		.credit-note-info {
+			background: #1a1a1a;
+			border: 1px dashed var(--gold);
+			padding: 15px;
+			border-radius: 6px;
+			margin-bottom: 15px;
+		}
+
+			.credit-note-info p {
+				margin: 5px 0;
+				display: flex;
+				justify-content: space-between;
+			}
+
+			.credit-note-info strong {
+				color: var(--gold);
+			}
+
 		@media(max-width:900px) {
 			.grid {
 				grid-template-columns: repeat(2,minmax(0,1fr))
@@ -845,7 +864,6 @@ $('logoutBtn').addEventListener('click', async () => {
   hideLoader();
 });
 
-// FIXED REFRESH BUTTON
 $('refreshBtn').addEventListener('click', () => {
   refreshAll();
 });
@@ -901,13 +919,14 @@ async function loadAppointments() {
   $('appointmentsBody').innerHTML = appointmentsCache.length ? appointmentsCache.map(a => {
     const st = String(a.status || '').toUpperCase();
     const isOpen = st !== 'CANCELLED' && st !== 'COMPLETED';
+    const due = Number(a.balanceAmount) || 0;
     return `<tr>
       <td><b>${esc(a.id)}</b><br><small>${esc(a.createdAt || '')}</small></td>
       <td>${esc(a.customerName)}<br><small>${esc(a.phone)}</small></td>
       <td>${esc(a.serviceName)}</td>
       <td><b>${esc(a.barberName)}</b></td>
       <td>${esc(String(a.date || '').slice(0, 10))}<br><b>${esc(a.time)}</b></td>
-      <td>${money(a.price)}<br><small>Paid ${money(a.paidAmount)} / Due ${money(a.balanceAmount)}</small></td>
+      <td>${money(a.price)}<br><small>Paid ${money(a.paidAmount)} / <span style="color:${due > 0 ? '#ff8585' : '#4ade80'}">Due ${money(due)}</span></small></td>
       <td><span class="badge">${esc(a.status)}</span></td>
       <td>
         <div class="actions">
@@ -916,7 +935,7 @@ async function loadAppointments() {
           ${isOpen ? `<button class="btn alt" data-action="reschedule" data-id="${esc(a.id)}">Reschedule</button>` : ''}
           ${isOpen ? `<button class="btn alt" data-action="reassign" data-id="${esc(a.id)}">Reassign</button>` : ''}
           ${isOpen ? `<button class="btn alt" data-action="edit" data-id="${esc(a.id)}">Edit</button>` : ''}
-          ${Number(a.balanceAmount) > 0 && st !== 'CANCELLED' ? `<button class="btn alt" data-action="pay" data-id="${esc(a.id)}" data-balance="${Number(a.balanceAmount)}">Pay</button>` : ''}
+          ${due > 0 && st !== 'CANCELLED' ? `<button class="btn alt" data-action="pay" data-id="${esc(a.id)}" data-balance="${due}">Pay Due</button>` : ''}
           ${st !== 'CANCELLED' ? `<button class="btn danger" data-action="cancel" data-id="${esc(a.id)}">Cancel</button>` : ''}
           <button class="btn danger" data-action="delete" data-id="${esc(a.id)}">Delete</button>
           <button class="btn wa" data-action="whatsapp" data-id="${esc(a.id)}"><i class="fab fa-whatsapp"></i> WhatsApp</button>
@@ -1290,11 +1309,42 @@ $('appointmentsBody').addEventListener('click', async e => {
       message('Appointment deleted.', false);
       await refreshAll();
     } else if (act === 'pay') {
-      const amount = prompt('Enter payment amount. Outstanding: ' + money(b.dataset.balance), b.dataset.balance);
-      if (amount === null) return;
+      // Advanced Credit Note / Partial Payment logic
+      const balance = Number(b.dataset.balance) || 0;
+      if (balance <= 0) {
+        message('No outstanding balance for this appointment.', true);
+        return;
+      }
+
+      // Prompt for amount (Defaults to full balance)
+      const amount = prompt(`Enter payment amount. Total Due: ${money(balance)}\n(Leave empty or 0 to cancel)`, balance);
+      if (amount === null) return; // User clicked Cancel
+      const numAmount = Number(amount);
+
+      if (numAmount <= 0) {
+        message('Invalid amount. Payment cancelled.', true);
+        return;
+      }
+      if (numAmount > balance) {
+        message('Amount exceeds outstanding balance.', true);
+        return;
+      }
+
       const method = (prompt('Payment method: CASH, UPI or ONLINE', 'UPI') || '').toUpperCase();
-      await api('recordPayment', {bookingId: id, amount: Number(amount), method});
-      message('Payment recorded.', false);
+      if (!['CASH', 'UPI', 'ONLINE'].includes(method)) {
+        message('Invalid payment method.', true);
+        return;
+      }
+
+      await api('recordPayment', {bookingId: id, amount: numAmount, method});
+
+      const remaining = balance - numAmount;
+      if (remaining > 0) {
+        message(`Payment recorded! Remaining Due: ${money(remaining)}`, false);
+      } else {
+        message(`Full payment received! ${money(numAmount)} collected.`, false);
+      }
+
       await refreshAll();
     }
   } catch (err) {
