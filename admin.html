@@ -328,9 +328,7 @@
 			gap: 10px
 		}
 
-		/* ========================================= */
-		/* GLOBAL LOADER OVERLAY                     */
-		/* ========================================= */
+		/* GLOBAL LOADER OVERLAY */
 		.global-loader {
 			position: fixed;
 			inset: 0;
@@ -427,6 +425,35 @@
 				font-weight: 700;
 			}
 
+		/* Customer Ledger Modal specific */
+		.ledger-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 10px;
+			min-width: 400px;
+			font-size: 13px;
+		}
+
+			.ledger-table th, .ledger-table td {
+				padding: 8px;
+				border-bottom: 1px solid #333;
+				text-align: left;
+			}
+
+			.ledger-table th {
+				color: var(--gold);
+				background: transparent;
+			}
+
+			.ledger-table .amount-due {
+				color: #ff8585;
+				font-weight: bold;
+			}
+
+			.ledger-table .amount-paid {
+				color: #4ade80;
+			}
+
 		@media(max-width:900px) {
 			.grid {
 				grid-template-columns: repeat(2,minmax(0,1fr))
@@ -446,11 +473,7 @@
 				grid-template-columns: 1fr
 			}
 
-			.wrap {
-				padding: 14px
-			}
-
-			.top {
+			.wrap, .top {
 				padding: 14px
 			}
 		}
@@ -569,7 +592,7 @@
 				</div>
 				<div class="table-wrap">
 					<table>
-						<thead><tr><th>Name</th><th>Mobile</th><th>Bookings</th><th>Visits</th><th>Last Visit</th><th>Total Spent</th></tr></thead>
+						<thead><tr><th>Name</th><th>Mobile</th><th>Total Bookings</th><th>Pending Dues</th><th>Actions</th></tr></thead>
 						<tbody id="customersBody"></tbody>
 					</table>
 				</div>
@@ -681,7 +704,6 @@
 				<div class="form-grid">
 					<div class="form-row">
 						<label>Date</label>
-						<!-- Added onclick="this.showPicker()" to open calendar anywhere on click -->
 						<input type="date" id="apptDate" required onclick="this.showPicker()">
 					</div>
 					<div class="form-row"><label>Time (e.g. 02:30 PM or 14:30)</label><input id="apptTime" required placeholder="02:30 PM"></div>
@@ -692,6 +714,50 @@
 					<button class="btn" type="submit" id="apptSaveBtn">Save</button>
 				</div>
 			</form>
+		</div>
+	</div>
+
+	<!-- CUSTOMER LEDGER MODAL -->
+	<div id="ledgerModal" class="modal-backdrop hidden">
+		<div class="modal-box" style="max-width: 800px;">
+			<div class="modal-head">
+				<h3><i class="fas fa-history"></i> Customer Ledger</h3>
+				<button class="btn alt" type="button" data-close="ledgerModal">&times;</button>
+			</div>
+			<input type="hidden" id="ledgerCustId">
+			<input type="hidden" id="ledgerCustPhone">
+			<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; background: #1a1a1a; padding: 12px; border-radius: 6px; flex-wrap:wrap; gap:10px;">
+				<div>
+					<h4 id="ledgerCustName" style="margin:0;color:var(--gold);">Customer Name</h4>
+					<small id="ledgerCustPhoneDisplay" class="muted">Phone</small>
+				</div>
+				<div style="text-align:right;">
+					<div class="muted" style="font-size:12px;">Total Outstanding</div>
+					<strong id="ledgerTotalDue" style="font-size:20px;color:#ff8585;">₹0</strong>
+				</div>
+			</div>
+
+			<div class="table-wrap">
+				<table class="ledger-table">
+					<thead>
+						<tr>
+							<th>Date / Booking</th>
+							<th>Service</th>
+							<th>Total</th>
+							<th>Paid</th>
+							<th>Due</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="ledgerBody">
+						<tr><td colspan="6">Loading...</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<div style="display:flex; gap:8px; justify-content:flex-end; margin-top:15px; flex-wrap:wrap;">
+				<button class="btn wa" id="sendReminderBtn"><i class="fab fa-whatsapp"></i> Send Reminder</button>
+				<button class="btn alt" data-close="ledgerModal">Close</button>
+			</div>
 		</div>
 	</div>
 
@@ -977,7 +1043,7 @@ async function loadAppointments(page = 1) {
 
   appointmentsCache = d.appointments || [];
 
-  // Latest First (Sort by createdAt descending)
+  // Latest First
   appointmentsCache.sort((a, b) => {
     const dateA = a.createdAt || '';
     const dateB = b.createdAt || '';
@@ -1030,7 +1096,6 @@ async function loadCustomers(page = 1) {
 
   let custData = d.customers || [];
 
-  // Latest First (Sort by createdAt descending)
   custData.sort((a, b) => {
     const dateA = a.createdAt || '';
     const dateB = b.createdAt || '';
@@ -1043,17 +1108,128 @@ async function loadCustomers(page = 1) {
   const endIdx = startIdx + custPerPage;
   const paginatedData = custData.slice(startIdx, endIdx);
 
-  $('customersBody').innerHTML = paginatedData.length ? paginatedData.map(c => `<tr>
-    <td>${esc(c.name)}</td>
-    <td>${esc(c.phone)}</td>
-    <td>${c.bookingCount || 0}</td>
-    <td>${c.visitCount || 0}</td>
-    <td>${esc(String(c.lastVisit || '').slice(0, 10))}</td>
-    <td>${money(c.totalSpent)}</td>
-  </tr>`).join('') : '<tr><td colspan="6">No customers found.</td></tr>';
+  $('customersBody').innerHTML = paginatedData.length ? paginatedData.map(c => {
+    // We need to calculate pending dues from the appointmentsCache if available.
+    // For now, we will display a "View Ledger" button to see details.
+    return `<tr>
+      <td><b>${esc(c.name)}</b></td>
+      <td>${esc(c.phone)}</td>
+      <td>${c.bookingCount || 0}</td>
+      <td>
+        <button class="btn alt" onclick="openLedger('${esc(c.id)}', '${esc(c.name)}', '${esc(c.phone)}')">
+          <i class="fas fa-eye"></i> View Ledger
+        </button>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="4">No customers found.</td></tr>';
 
   renderPagination('cust', custTotal, custPage, custPerPage);
 }
+
+// ==========================================
+// CUSTOMER LEDGER MODAL LOGIC
+// ==========================================
+window.openLedger = async function(custId, custName, custPhone) {
+  openModal('ledgerModal');
+  $('ledgerCustId').value = custId;
+  $('ledgerCustPhone').value = custPhone;
+  $('ledgerCustName').textContent = custName;
+  $('ledgerCustPhoneDisplay').textContent = custPhone;
+  $('ledgerBody').innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading ledger...</td></tr>';
+  $('ledgerTotalDue').textContent = '₹0';
+
+  try {
+    // We use listAppointments with search set to phone to get all their bookings
+    const d = await api('listAppointments', {
+      dateFrom: '0000-00-00',
+      dateTo: '9999-99-99',
+      barberId: 'ALL',
+      search: custPhone
+    });
+
+    const appts = (d.appointments || []).filter(a => String(a.phone) === String(custPhone) || String(a.customerName).toLowerCase() === String(custName).toLowerCase());
+
+    // Sort latest first
+    appts.sort((a,b) => (b.date + b.time24).localeCompare(a.date + a.time24));
+
+    let totalDue = 0;
+    let html = '';
+
+    if (appts.length === 0) {
+      html = '<tr><td colspan="6" style="text-align:center;">No appointments found.</td></tr>';
+    } else {
+      appts.forEach(a => {
+        const due = Number(a.balanceAmount) || 0;
+        totalDue += due;
+
+        let actions = '';
+        if (due > 0 && String(a.status).toUpperCase() !== 'CANCELLED') {
+          actions += `<button class="btn alt" style="padding:4px 8px;font-size:11px;" onclick="openPayFromLedger('${esc(a.id)}', ${due})">Pay</button> `;
+        }
+        if (due > 0) {
+           actions += `<button class="btn wa" style="padding:4px 8px;font-size:11px;" onclick="sendReminder('${esc(a.id)}', '${esc(custName)}', '${esc(custPhone)}', '${esc(a.date)}', '${esc(a.time)}', '${due}')">Remind</button>`;
+        } else if (String(a.status).toUpperCase() === 'COMPLETED') {
+           actions += `<button class="btn" style="padding:4px 8px;font-size:11px;background:#1b4d2e;color:#d9ffea;" onclick="sendPaidMsg('${esc(a.id)}', '${esc(custName)}', '${esc(custPhone)}', '${esc(a.date)}', '${esc(a.time)}', '${a.price}')">Paid Msg</button>`;
+        }
+
+        html += `<tr>
+          <td>${esc(a.date)}<br><small>${esc(a.time)}</small></td>
+          <td>${esc(a.serviceName)}</td>
+          <td>${money(a.price)}</td>
+          <td class="amount-paid">${money(a.paidAmount)}</td>
+          <td class="${due > 0 ? 'amount-due' : 'amount-paid'}">${money(due)}</td>
+          <td>${actions}</td>
+        </tr>`;
+      });
+    }
+
+    $('ledgerBody').innerHTML = html;
+    $('ledgerTotalDue').textContent = money(totalDue);
+
+  } catch (err) {
+    $('ledgerBody').innerHTML = `<tr><td colspan="6" style="color:#ff8585;">Error: ${esc(err.message)}</td></tr>`;
+  }
+};
+
+window.openPayFromLedger = function(bookingId, balance) {
+  const amount = prompt(`Enter payment amount. Total Due: ${money(balance)}\n(Leave empty or 0 to cancel)`, balance);
+  if (amount === null) return;
+  const numAmount = Number(amount);
+  if (numAmount <= 0 || numAmount > balance) {
+    alert('Invalid amount.');
+    return;
+  }
+  const method = (prompt('Payment method: CASH, UPI or ONLINE', 'UPI') || '').toUpperCase();
+  if (!['CASH', 'UPI', 'ONLINE'].includes(method)) {
+    alert('Invalid payment method.');
+    return;
+  }
+
+  showLoader();
+  api('recordPayment', {bookingId, amount: numAmount, method}).then(() => {
+    message(`Payment of ${money(numAmount)} recorded.`, false);
+    // Refresh the ledger
+    openLedger($('ledgerCustId').value, $('ledgerCustName').textContent, $('ledgerCustPhone').value);
+    // Refresh main dashboard behind it
+    refreshAll();
+  }).catch(err => {
+    message(err.message, true);
+  }).finally(() => {
+    hideLoader();
+  });
+};
+
+window.sendReminder = function(bookingId, name, phone, date, time, due) {
+  const msg = `Hello ${name},\n\nThis is a gentle reminder from Modern Salon.\nYou have a pending balance of *${money(due)}* for your appointment on ${date} at ${time}.\n\nPlease settle the amount at your earliest convenience. Thank you!`;
+  const url = buildWaUrl(phone, msg);
+  window.open(url, '_blank');
+};
+
+window.sendPaidMsg = function(bookingId, name, phone, date, time, amount) {
+  const msg = `Hello ${name},\n\nThank you for visiting Modern Salon!\nYour payment of *${money(amount)}* for the appointment on ${date} at ${time} has been received in full.\n\nWe look forward to seeing you again!`;
+  const url = buildWaUrl(phone, msg);
+  window.open(url, '_blank');
+};
 
 // ==========================================
 // GENERIC PAGINATION RENDERER
