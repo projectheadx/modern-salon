@@ -375,23 +375,56 @@
 			}
 		}
 
-		/* Credit Note specific styles */
-		.credit-note-info {
-			background: #1a1a1a;
-			border: 1px dashed var(--gold);
-			padding: 15px;
-			border-radius: 6px;
-			margin-bottom: 15px;
+		/* Pagination Styles */
+		.pagination-container {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 10px;
+			margin-top: 15px;
+			padding-top: 15px;
+			border-top: 1px solid var(--line);
 		}
 
-			.credit-note-info p {
-				margin: 5px 0;
-				display: flex;
-				justify-content: space-between;
+		.pagination-info {
+			margin-right: auto;
+			font-size: 12px;
+			color: var(--muted);
+		}
+
+		.page-btn {
+			background: #1a1a1a;
+			border: 1px solid var(--line);
+			color: var(--gold);
+			padding: 6px 12px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-weight: 600;
+		}
+
+			.page-btn:hover:not(:disabled) {
+				background: var(--line);
 			}
 
-			.credit-note-info strong {
-				color: var(--gold);
+			.page-btn:disabled {
+				opacity: 0.5;
+				cursor: not-allowed;
+				color: var(--muted);
+			}
+
+		.page-num {
+			display: inline-block;
+			padding: 6px 12px;
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			margin: 0 2px;
+			cursor: pointer;
+		}
+
+			.page-num.active {
+				background: var(--gold);
+				color: #000;
+				font-weight: 700;
 			}
 
 		@media(max-width:900px) {
@@ -515,6 +548,13 @@
 						<tbody id="appointmentsBody"><tr><td colspan="8">Loading...</td></tr></tbody>
 					</table>
 				</div>
+				<!-- Pagination for Appointments -->
+				<div class="pagination-container">
+					<div class="pagination-info" id="apptPaginationInfo">Showing 0 of 0</div>
+					<button class="page-btn" id="apptPrevBtn" disabled><i class="fas fa-chevron-left"></i> Prev</button>
+					<div id="apptPageNumbers" style="display:flex; gap:5px;"></div>
+					<button class="page-btn" id="apptNextBtn" disabled>Next <i class="fas fa-chevron-right"></i></button>
+				</div>
 			</section>
 
 			<!-- CUSTOMERS TAB -->
@@ -532,6 +572,13 @@
 						<thead><tr><th>Name</th><th>Mobile</th><th>Bookings</th><th>Visits</th><th>Last Visit</th><th>Total Spent</th></tr></thead>
 						<tbody id="customersBody"></tbody>
 					</table>
+				</div>
+				<!-- Pagination for Customers -->
+				<div class="pagination-container">
+					<div class="pagination-info" id="custPaginationInfo">Showing 0 of 0</div>
+					<button class="page-btn" id="custPrevBtn" disabled><i class="fas fa-chevron-left"></i> Prev</button>
+					<div id="custPageNumbers" style="display:flex; gap:5px;"></div>
+					<button class="page-btn" id="custNextBtn" disabled>Next <i class="fas fa-chevron-right"></i></button>
 				</div>
 			</section>
 
@@ -781,6 +828,10 @@ let servicesCache = [];
 let appointmentsCache = [];
 let parsedImportRows = [];
 
+// Pagination State
+let apptPage = 1, apptPerPage = 10, apptTotal = 0;
+let custPage = 1, custPerPage = 10, custTotal = 0;
+
 // ---- Global Loader Logic ----
 const loader = $('globalLoader');
 function showLoader() { loader.classList.add('show'); }
@@ -908,15 +959,34 @@ async function loadDashboard() {
   $('todayRevenue').textContent = money(d.todayRevenue);
 }
 
-async function loadAppointments() {
+// ==========================================
+// APPOINTMENTS LOAD WITH PAGINATION & DESC ORDER
+// ==========================================
+async function loadAppointments(page = 1) {
+  apptPage = page;
   const d = await api('listAppointments', {
     dateFrom: $('apptFrom').value || '0000-00-00',
     dateTo: $('apptTo').value || '9999-99-99',
     barberId: $('apptBarberFilter').value || 'ALL',
     search: $('apptSearch').value || ''
   });
+
   appointmentsCache = d.appointments || [];
-  $('appointmentsBody').innerHTML = appointmentsCache.length ? appointmentsCache.map(a => {
+
+  // Latest First (Sort by createdAt descending)
+  appointmentsCache.sort((a, b) => {
+    const dateA = a.createdAt || '';
+    const dateB = b.createdAt || '';
+    if (dateA !== dateB) return dateB.localeCompare(dateA);
+    return String(b.id || '').localeCompare(String(a.id || ''));
+  });
+
+  apptTotal = appointmentsCache.length;
+  const startIdx = (apptPage - 1) * apptPerPage;
+  const endIdx = startIdx + apptPerPage;
+  const paginatedData = appointmentsCache.slice(startIdx, endIdx);
+
+  $('appointmentsBody').innerHTML = paginatedData.length ? paginatedData.map(a => {
     const st = String(a.status || '').toUpperCase();
     const isOpen = st !== 'CANCELLED' && st !== 'COMPLETED';
     const due = Number(a.balanceAmount) || 0;
@@ -943,12 +1013,33 @@ async function loadAppointments() {
       </td>
     </tr>`;
   }).join('') : '<tr><td colspan="8">No appointments found for this filter.</td></tr>';
+
+  renderPagination('appt', apptTotal, apptPage, apptPerPage);
 }
 
-async function loadCustomers() {
+// ==========================================
+// CUSTOMERS LOAD WITH PAGINATION & DESC ORDER
+// ==========================================
+async function loadCustomers(page = 1) {
+  custPage = page;
   const d = await api('listCustomers', {search: $('customerSearch').value});
-  const rows = d.customers || [];
-  $('customersBody').innerHTML = rows.length ? rows.map(c => `<tr>
+
+  let custData = d.customers || [];
+
+  // Latest First (Sort by createdAt descending)
+  custData.sort((a, b) => {
+    const dateA = a.createdAt || '';
+    const dateB = b.createdAt || '';
+    if (dateA !== dateB) return dateB.localeCompare(dateA);
+    return 0;
+  });
+
+  custTotal = custData.length;
+  const startIdx = (custPage - 1) * custPerPage;
+  const endIdx = startIdx + custPerPage;
+  const paginatedData = custData.slice(startIdx, endIdx);
+
+  $('customersBody').innerHTML = paginatedData.length ? paginatedData.map(c => `<tr>
     <td>${esc(c.name)}</td>
     <td>${esc(c.phone)}</td>
     <td>${c.bookingCount || 0}</td>
@@ -956,8 +1047,61 @@ async function loadCustomers() {
     <td>${esc(String(c.lastVisit || '').slice(0, 10))}</td>
     <td>${money(c.totalSpent)}</td>
   </tr>`).join('') : '<tr><td colspan="6">No customers found.</td></tr>';
+
+  renderPagination('cust', custTotal, custPage, custPerPage);
 }
 
+// ==========================================
+// GENERIC PAGINATION RENDERER
+// ==========================================
+function renderPagination(prefix, total, current, perPage) {
+  const infoId = prefix === 'appt' ? 'apptPaginationInfo' : 'custPaginationInfo';
+  const numId = prefix === 'appt' ? 'apptPageNumbers' : 'custPageNumbers';
+  const prevId = prefix === 'appt' ? 'apptPrevBtn' : 'custPrevBtn';
+  const nextId = prefix === 'appt' ? 'apptNextBtn' : 'custNextBtn';
+
+  const totalPages = Math.ceil(total / perPage) || 1;
+  const start = total === 0 ? 0 : (current - 1) * perPage + 1;
+  const end = Math.min(current * perPage, total);
+
+  $(infoId).textContent = `Showing ${start} to ${end} of ${total} entries`;
+
+  $(prevId).disabled = current === 1;
+  $(nextId).disabled = current === totalPages;
+
+  let html = '';
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || (i >= current - 2 && i <= current + 2)) {
+      html += `<span class="page-num ${i === current ? 'active' : ''}" data-page="${i}">${i}</span>`;
+    } else if (i === current - 3 || i === current + 3) {
+      html += `<span style="padding:6px;">...</span>`;
+    }
+  }
+  $(numId).innerHTML = html;
+}
+
+// Attach pagination click events dynamically
+document.addEventListener('click', e => {
+  const target = e.target.closest('[data-page]');
+  if (!target) return;
+  const page = Number(target.dataset.page);
+
+  if (target.closest('#apptPageNumbers')) {
+    loadAppointments(page);
+  } else if (target.closest('#custPageNumbers')) {
+    loadCustomers(page);
+  }
+});
+
+$('apptPrevBtn').addEventListener('click', () => { if (apptPage > 1) loadAppointments(apptPage - 1); });
+$('apptNextBtn').addEventListener('click', () => { if (apptPage * apptPerPage < apptTotal) loadAppointments(apptPage + 1); });
+$('custPrevBtn').addEventListener('click', () => { if (custPage > 1) loadCustomers(custPage - 1); });
+$('custNextBtn').addEventListener('click', () => { if (custPage * custPerPage < custTotal) loadCustomers(custPage + 1); });
+
+
+// ==========================================
+// OTHER LOADERS
+// ==========================================
 async function loadBarbers() {
   const d = await api('listBarbers');
   const list = d.barbers || [];
@@ -1044,8 +1188,8 @@ async function loadTab(tab) {
   hideMessage();
   showLoader();
   try {
-    if (tab === 'appointments') await loadAppointments();
-    if (tab === 'customers') await loadCustomers();
+    if (tab === 'appointments') await loadAppointments(1);
+    if (tab === 'customers') await loadCustomers(1);
     if (tab === 'barbers') await loadBarbers();
     if (tab === 'services') await loadServices();
     if (tab === 'payments') await loadPayments();
@@ -1062,7 +1206,7 @@ async function refreshAll() {
   try {
     await syncMetaDropdowns();
     await loadDashboard();
-    await loadAppointments();
+    await loadAppointments(1);
   } catch (e) {
     message(e.message, true);
     if (/session expired/i.test(e.message)) {
@@ -1309,16 +1453,14 @@ $('appointmentsBody').addEventListener('click', async e => {
       message('Appointment deleted.', false);
       await refreshAll();
     } else if (act === 'pay') {
-      // Advanced Credit Note / Partial Payment logic
       const balance = Number(b.dataset.balance) || 0;
       if (balance <= 0) {
         message('No outstanding balance for this appointment.', true);
         return;
       }
 
-      // Prompt for amount (Defaults to full balance)
       const amount = prompt(`Enter payment amount. Total Due: ${money(balance)}\n(Leave empty or 0 to cancel)`, balance);
-      if (amount === null) return; // User clicked Cancel
+      if (amount === null) return;
       const numAmount = Number(amount);
 
       if (numAmount <= 0) {
