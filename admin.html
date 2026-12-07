@@ -755,7 +755,7 @@
 				</table>
 			</div>
 			<div style="display:flex; gap:8px; justify-content:flex-end; margin-top:15px; flex-wrap:wrap;">
-				<button class="btn wa" id="sendReminderBtn"><i class="fab fa-whatsapp"></i> Send Reminder</button>
+				<button class="btn wa" id="sendReminderBtn" disabled><i class="fab fa-whatsapp"></i> Send Reminder</button>
 				<button class="btn alt" data-close="ledgerModal">Close</button>
 			</div>
 		</div>
@@ -1109,8 +1109,6 @@ async function loadCustomers(page = 1) {
   const paginatedData = custData.slice(startIdx, endIdx);
 
   $('customersBody').innerHTML = paginatedData.length ? paginatedData.map(c => {
-    // We need to calculate pending dues from the appointmentsCache if available.
-    // For now, we will display a "View Ledger" button to see details.
     return `<tr>
       <td><b>${esc(c.name)}</b></td>
       <td>${esc(c.phone)}</td>
@@ -1127,7 +1125,7 @@ async function loadCustomers(page = 1) {
 }
 
 // ==========================================
-// CUSTOMER LEDGER MODAL LOGIC
+// CUSTOMER LEDGER MODAL LOGIC (FIXED)
 // ==========================================
 window.openLedger = async function(custId, custName, custPhone) {
   openModal('ledgerModal');
@@ -1138,8 +1136,12 @@ window.openLedger = async function(custId, custName, custPhone) {
   $('ledgerBody').innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading ledger...</td></tr>';
   $('ledgerTotalDue').textContent = '₹0';
 
+  // Set up the overall reminder button
+  const overallReminderBtn = $('sendReminderBtn');
+  overallReminderBtn.onclick = null; // Remove old listener
+  overallReminderBtn.disabled = true;
+
   try {
-    // We use listAppointments with search set to phone to get all their bookings
     const d = await api('listAppointments', {
       dateFrom: '0000-00-00',
       dateTo: '9999-99-99',
@@ -1186,9 +1188,26 @@ window.openLedger = async function(custId, custName, custPhone) {
     $('ledgerBody').innerHTML = html;
     $('ledgerTotalDue').textContent = money(totalDue);
 
+    // Set up overall reminder button logic
+    if (totalDue > 0) {
+      overallReminderBtn.disabled = false;
+      overallReminderBtn.onclick = function() {
+        sendOverallReminder(custName, custPhone, totalDue);
+      };
+    } else {
+      overallReminderBtn.disabled = true;
+    }
+
   } catch (err) {
     $('ledgerBody').innerHTML = `<tr><td colspan="6" style="color:#ff8585;">Error: ${esc(err.message)}</td></tr>`;
   }
+};
+
+// New Function for Overall Reminder
+window.sendOverallReminder = function(name, phone, totalDue) {
+  const msg = `Hello ${name},\n\nThis is a gentle reminder from Modern Salon.\nYou have a total pending balance of *${money(totalDue)}* for your previous appointments.\n\nPlease settle the amount at your earliest convenience. Thank you!`;
+  const url = buildWaUrl(phone, msg);
+  window.open(url, '_blank');
 };
 
 window.openPayFromLedger = function(bookingId, balance) {
