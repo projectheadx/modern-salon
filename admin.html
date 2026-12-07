@@ -525,8 +525,8 @@
 					</div>
 				</div>
 				<div class="toolbar">
-					<div class="field"><label>From</label><input type="date" id="apptFrom"></div>
-					<div class="field"><label>To</label><input type="date" id="apptTo"></div>
+					<div class="field"><label>From</label><input type="date" id="apptFrom" onclick="this.showPicker()"></div>
+					<div class="field"><label>To</label><input type="date" id="apptTo" onclick="this.showPicker()"></div>
 					<div class="field"><label>Barber</label><select id="apptBarberFilter"><option value="ALL">All Barbers</option></select></div>
 					<div class="field"><label>Search</label><input id="apptSearch" placeholder="Booking ID, name, phone"></div>
 					<button class="btn" id="loadAppointments">Load</button>
@@ -622,8 +622,8 @@
 					<h2>Payment Report (Barber-wise &amp; Day-wise)</h2>
 				</div>
 				<div class="toolbar">
-					<div class="field"><label>From Date</label><input type="date" id="payFrom"></div>
-					<div class="field"><label>To Date</label><input type="date" id="payTo"></div>
+					<div class="field"><label>From Date</label><input type="date" id="payFrom" onclick="this.showPicker()"></div>
+					<div class="field"><label>To Date</label><input type="date" id="payTo" onclick="this.showPicker()"></div>
 					<div class="field"><label>Barber Filter</label><select id="payBarberFilter"><option value="ALL">All Barbers</option></select></div>
 					<button class="btn" id="loadPayments">Load Report</button>
 				</div>
@@ -679,7 +679,11 @@
 					<div class="form-row"><label>Barber</label><select id="apptBarberId"></select></div>
 				</div>
 				<div class="form-grid">
-					<div class="form-row"><label>Date</label><input type="date" id="apptDate" required></div>
+					<div class="form-row">
+						<label>Date</label>
+						<!-- Added onclick="this.showPicker()" to open calendar anywhere on click -->
+						<input type="date" id="apptDate" required onclick="this.showPicker()">
+					</div>
 					<div class="form-row"><label>Time (e.g. 02:30 PM or 14:30)</label><input id="apptTime" required placeholder="02:30 PM"></div>
 				</div>
 				<div class="form-row" id="apptNotesRow"><label>Notes</label><input id="apptNotes" placeholder="Optional notes"></div>
