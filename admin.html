@@ -328,6 +328,53 @@
 			gap: 10px
 		}
 
+		/* ========================================= */
+		/* GLOBAL LOADER OVERLAY                     */
+		/* ========================================= */
+		.global-loader {
+			position: fixed;
+			inset: 0;
+			background: rgba(8, 8, 8, 0.7);
+			backdrop-filter: blur(3px);
+			z-index: 9999;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.2s ease;
+		}
+
+			.global-loader.show {
+				opacity: 1;
+				pointer-events: all;
+			}
+
+			.global-loader .spinner {
+				width: 50px;
+				height: 50px;
+				border: 4px solid var(--line);
+				border-top-color: var(--gold);
+				border-radius: 50%;
+				animation: spin 0.8s linear infinite;
+				margin-bottom: 16px;
+			}
+
+			.global-loader .load-text {
+				color: var(--gold);
+				font-weight: 600;
+				letter-spacing: 1px;
+				font-size: 14px;
+				text-transform: uppercase;
+			}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+
 		@media(max-width:900px) {
 			.grid {
 				grid-template-columns: repeat(2,minmax(0,1fr))
@@ -358,6 +405,12 @@
 	</style>
 </head>
 <body>
+	<!-- Global Loader -->
+	<div id="globalLoader" class="global-loader">
+		<div class="spinner"></div>
+		<div class="load-text">Loading...</div>
+	</div>
+
 	<header class="top">
 		<div class="brand"><i class="fas fa-cut"></i> MODERN SALON <span class="muted">/ ADMIN</span></div>
 		<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -709,6 +762,11 @@ let servicesCache = [];
 let appointmentsCache = [];
 let parsedImportRows = [];
 
+// ---- Global Loader Logic ----
+const loader = $('globalLoader');
+function showLoader() { loader.classList.add('show'); }
+function hideLoader() { loader.classList.remove('show'); }
+
 const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const openModal = id => $(id).classList.remove('hidden');
@@ -761,6 +819,7 @@ $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('loginBtn').disabled = true;
   $('loginMsg').textContent = 'Signing in...';
+  showLoader();
   try {
     const d = await api('adminLogin', {pin: $('pin').value});
     token = d.token;
@@ -773,17 +832,23 @@ $('loginForm').addEventListener('submit', async e => {
     $('loginMsg').textContent = err.message;
   } finally {
     $('loginBtn').disabled = false;
+    hideLoader();
   }
 });
 
 $('logoutBtn').addEventListener('click', async () => {
+  showLoader();
   try { await api('adminLogout'); } catch (e) {}
   token = '';
   sessionStorage.removeItem('modernSalonAdminToken');
   showLogin();
+  hideLoader();
 });
 
-$('refreshBtn').addEventListener('click', refreshAll);
+// FIXED REFRESH BUTTON
+$('refreshBtn').addEventListener('click', () => {
+  refreshAll();
+});
 
 document.querySelectorAll('[data-tab]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -814,7 +879,7 @@ async function syncMetaDropdowns() {
     $('apptBarberId').innerHTML = `<option value="ANY">Auto Assign (Any Available)</option>` + opts;
     $('reassignBarberSelect').innerHTML = opts;
     $('apptServiceId').innerHTML = servicesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${money(s.price)})</option>`).join('');
-  } catch (e) {}
+  } catch (e) { throw e; }
 }
 
 async function loadDashboard() {
@@ -958,6 +1023,7 @@ async function loadPayments() {
 
 async function loadTab(tab) {
   hideMessage();
+  showLoader();
   try {
     if (tab === 'appointments') await loadAppointments();
     if (tab === 'customers') await loadCustomers();
@@ -966,11 +1032,14 @@ async function loadTab(tab) {
     if (tab === 'payments') await loadPayments();
   } catch (e) {
     message(e.message, true);
+  } finally {
+    hideLoader();
   }
 }
 
 async function refreshAll() {
   hideMessage();
+  showLoader();
   try {
     await syncMetaDropdowns();
     await loadDashboard();
@@ -982,6 +1051,8 @@ async function refreshAll() {
       sessionStorage.removeItem('modernSalonAdminToken');
       showLogin();
     }
+  } finally {
+    hideLoader();
   }
 }
 
@@ -1014,12 +1085,13 @@ async function openWhatsappForBooking(bookingId, preferredType) {
 $('waTypeSelect').addEventListener('change', async () => {
   const id = $('waBookingId').value;
   const type = $('waTypeSelect').value;
+  showLoader();
   try {
     const res = await api('getWhatsappMessage', {bookingId: id, type});
     const wa = res.whatsapp || {};
     $('waMessageText').value = wa.message || '';
     $('waSendLink').href = wa.url || buildWaUrl($('waPhone').value, wa.message);
-  } catch (e) {}
+  } catch (e) {} finally { hideLoader(); }
 });
 
 $('waMessageText').addEventListener('input', () => {
@@ -1093,6 +1165,7 @@ $('apptForm').addEventListener('submit', async e => {
   e.preventDefault();
   const mode = $('apptMode').value;
   $('apptSaveBtn').disabled = true;
+  showLoader();
   try {
     if (mode === 'add') {
       const res = await api('adminCreateBooking', {
@@ -1139,6 +1212,7 @@ $('apptForm').addEventListener('submit', async e => {
     message(err.message, true);
   } finally {
     $('apptSaveBtn').disabled = false;
+    hideLoader();
   }
 });
 
@@ -1147,6 +1221,7 @@ $('reassignForm').addEventListener('submit', async e => {
   e.preventDefault();
   const bookingId = $('reassignBookingId').value;
   const newBarberId = $('reassignBarberSelect').value;
+  showLoader();
   try {
     const res = await api('assignBarber', {bookingId, barberId: newBarberId});
     closeModal('reassignModal');
@@ -1155,6 +1230,8 @@ $('reassignForm').addEventListener('submit', async e => {
     openWhatsappForBooking(bookingId, 'BARBER_CHANGE');
   } catch (err) {
     message(err.message, true);
+  } finally {
+    hideLoader();
   }
 });
 
@@ -1188,6 +1265,7 @@ $('appointmentsBody').addEventListener('click', async e => {
     return;
   }
 
+  showLoader();
   try {
     b.disabled = true;
     if (act === 'confirm') {
@@ -1223,6 +1301,7 @@ $('appointmentsBody').addEventListener('click', async e => {
     message(err.message, true);
   } finally {
     b.disabled = false;
+    hideLoader();
   }
 });
 
@@ -1246,6 +1325,7 @@ $('barberForm').addEventListener('submit', async e => {
     startTime: $('barberStartInput').value.trim(),
     endTime: $('barberEndInput').value.trim()
   };
+  showLoader();
   try {
     if (id) {
       await api('updateBarber', {id, ...payload});
@@ -1259,6 +1339,8 @@ $('barberForm').addEventListener('submit', async e => {
     await loadBarbers();
   } catch (err) {
     message(err.message, true);
+  } finally {
+    hideLoader();
   }
 });
 
@@ -1266,6 +1348,7 @@ $('barbersBody').addEventListener('click', async e => {
   const b = e.target.closest('button[data-baction]');
   if (!b) return;
   const id = b.dataset.id, act = b.dataset.baction;
+  showLoader();
   try {
     if (act === 'edit') {
       const res = await api('listBarbers');
@@ -1298,6 +1381,8 @@ $('barbersBody').addEventListener('click', async e => {
     }
   } catch (err) {
     message(err.message, true);
+  } finally {
+    hideLoader();
   }
 });
 
@@ -1321,6 +1406,7 @@ $('serviceForm').addEventListener('submit', async e => {
     price: Number($('servicePriceInput').value),
     duration: Number($('serviceDurationInput').value)
   };
+  showLoader();
   try {
     if (id) {
       await api('updateService', {id, ...payload});
@@ -1334,6 +1420,8 @@ $('serviceForm').addEventListener('submit', async e => {
     await loadServices();
   } catch (err) {
     message(err.message, true);
+  } finally {
+    hideLoader();
   }
 });
 
@@ -1341,6 +1429,7 @@ $('servicesBody').addEventListener('click', async e => {
   const b = e.target.closest('button[data-saction]');
   if (!b) return;
   const id = b.dataset.id, act = b.dataset.saction;
+  showLoader();
   try {
     if (act === 'edit') {
       const res = await api('listServices');
@@ -1373,6 +1462,8 @@ $('servicesBody').addEventListener('click', async e => {
     }
   } catch (err) {
     message(err.message, true);
+  } finally {
+    hideLoader();
   }
 });
 
@@ -1408,6 +1499,7 @@ $('importForm').addEventListener('submit', async e => {
     return;
   }
   $('importSubmitBtn').disabled = true;
+  showLoader();
   try {
     const entity = $('importEntitySelect').value;
     const res = await api('importExcel', {entity, rows: parsedImportRows});
@@ -1421,6 +1513,7 @@ $('importForm').addEventListener('submit', async e => {
     message(err.message, true);
   } finally {
     $('importSubmitBtn').disabled = false;
+    hideLoader();
   }
 });
 
