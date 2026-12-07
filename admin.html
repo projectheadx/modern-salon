@@ -1399,13 +1399,41 @@ async function loadTab(tab) {
   }
 }
 
+// ==========================================
+// UPDATED refreshAll with Promise.all for speed
+// ==========================================
 async function refreshAll() {
   hideMessage();
   showLoader();
   try {
-    await syncMetaDropdowns();
-    await loadDashboard();
+    // 1. Ella API calls ahm parallel ah (same time) anuppuvom
+    const [bRes, sRes, dashboardData] = await Promise.all([
+      api('listBarbers'),
+      api('listServices'),
+      api('dashboard')
+    ]);
+
+    // 2. Barbers and Services ah cache la vaithukalam
+    barbersCache = (bRes.barbers || []).filter(b => String(b.active) === 'true' || b.active === true);
+    servicesCache = (sRes.services || []).filter(s => String(s.active) === 'true' || s.active === true);
+
+    // 3. Dropdowns ah update pannuvom
+    const opts = barbersCache.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+    $('apptBarberFilter').innerHTML = `<option value="ALL">All Barbers</option>` + opts;
+    $('payBarberFilter').innerHTML = `<option value="ALL">All Barbers</option>` + opts;
+    $('apptBarberId').innerHTML = `<option value="ANY">Auto Assign (Any Available)</option>` + opts;
+    $('reassignBarberSelect').innerHTML = opts;
+    $('apptServiceId').innerHTML = servicesCache.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${money(s.price)})</option>`).join('');
+
+    // 4. Dashboard numbers update pannuvom
+    $('todayCount').textContent = dashboardData.todayOrders ?? dashboardData.todayCount ?? 0;
+    $('totalOrders').textContent = dashboardData.totalOrders ?? 0;
+    $('completedCount').textContent = dashboardData.completedCount ?? 0;
+    $('todayRevenue').textContent = money(dashboardData.todayRevenue);
+
+    // 5. Appointments ah load pannuvom (Ithu 4th call, aana ithuvum parallel ah dhaan poga mudiyum, but dropdown data thevai paduthu, so wait pannuvom)
     await loadAppointments(1);
+
   } catch (e) {
     message(e.message, true);
     if (/session expired/i.test(e.message)) {
