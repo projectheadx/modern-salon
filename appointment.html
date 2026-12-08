@@ -450,7 +450,7 @@
 			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 650px;">
 				<p class="d-inline-block bg-secondary text-primary py-1 px-4">BOOK YOUR VISIT</p>
 				<h1 class="text-uppercase">Make An Appointment</h1>
-				<p class="text-light mb-0">Choose your service, preferred stylist and an available time slot. Your booking is saved in the salon's Google Sheets system.</p>
+				<p class="text-light mb-0">Choose your service, preferred stylist and an available time slot. Your booking is saved in the salon's server.</p>
 			</div>
 			<div class="row g-5 align-items-center justify-content-center">
 				<div class="col-lg-8">
@@ -470,7 +470,7 @@
 								<div class="col-12"><label class="form-label" for="apptNotes">Additional Notes</label><textarea class="form-control bg-dark border-0 text-light py-3" id="apptNotes" rows="3" placeholder="Any special request (optional)"></textarea></div>
 								<div class="col-12">
 									<button class="btn btn-primary w-100 py-3" id="apptSubmit" type="submit">BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i></button>
-									<small class="d-block text-light mt-3">Live slot availability. Bookings are saved in Google Sheets.</small>
+									<small class="d-block text-light mt-3">Live slot availability. Bookings are saved in server.</small>
 									<div id="apptFeedback" class="mt-2" aria-live="polite"></div>
 								</div>
 							</div>
@@ -687,7 +687,7 @@
 			  });
 			  if (!services.length) {
 				serviceSelect.innerHTML = '<option value="">No active services available</option>';
-				show('No active services found in Google Sheets. Add or activate services in the admin dashboard.', 'error');
+				show('No active services found in server. Add or activate services in the admin dashboard.', 'error');
 			  } else {
 				show('', '');
 			  }
