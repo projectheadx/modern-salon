@@ -72,6 +72,29 @@
 					color: var(--ms-gold) !important
 				}
 
+			/* Modern Salon GentZ navbar logo */
+			.navbar .navbar-brand {
+				display: flex;
+				align-items: center;
+				padding-top: 0;
+				padding-bottom: 0;
+			}
+
+			.navbar .navbar-logo {
+				display: block;
+				height: 100px;
+				width: auto;
+				max-width: 280px;
+				object-fit: contain;
+			}
+
+		@media (max-width: 991.98px) {
+			.navbar .navbar-logo {
+				height: 72px;
+				max-width: min(58vw, 230px);
+			}
+		}
+
 		h1, h2, h3, h4, h5, h6 {
 			text-wrap: balance
 		}
@@ -377,8 +400,8 @@
 	<!-- Spinner End -->
 	<!-- Navbar Start -->
 	<nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
-		<a href="index.html" class="navbar-brand ms-4 ms-lg-0">
-			<h1 class="mb-0 text-primary text-uppercase">Modern Salon</h1>
+		<a href="index.html" class="navbar-brand ms-4 ms-lg-0" aria-label="Modern Salon GentZ Home">
+			<img src="img/ms-logo.png" alt="Modern Salon GentZ - Hair, Beauty, Lifestyle" class="navbar-logo">
 		</a>
 		<button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
 			<span class="navbar-toggler-icon"></span>

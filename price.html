@@ -72,6 +72,29 @@
 					color: var(--ms-gold) !important
 				}
 
+			/* Modern Salon GentZ navbar logo */
+			.navbar .navbar-brand {
+				display: flex;
+				align-items: center;
+				padding-top: 0;
+				padding-bottom: 0;
+			}
+
+			.navbar .navbar-logo {
+				display: block;
+				height: 100px;
+				width: auto;
+				max-width: 280px;
+				object-fit: contain;
+			}
+
+		@media (max-width: 991.98px) {
+			.navbar .navbar-logo {
+				height: 72px;
+				max-width: min(58vw, 230px);
+			}
+		}
+
 		h1, h2, h3, h4, h5, h6 {
 			text-wrap: balance
 		}
@@ -187,6 +210,80 @@
 					height: 420px !important
 				}
 		}
+
+		/* ========================================= */
+		/* FLOATING APPOINTMENT BUTTON STYLES        */
+		/* ========================================= */
+		.floating-appointment-btn {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			background-color: var(--ms-gold, #d1b27a);
+			color: #090909;
+			padding: 12px 24px;
+			border-radius: 50px;
+			font-weight: 700;
+			font-size: 16px;
+			text-transform: uppercase;
+			box-shadow: 0 4px 15px rgba(209, 178, 122, 0.4);
+			z-index: 9999;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			text-decoration: none;
+			animation: float-bounce 2s infinite ease-in-out;
+			transition: all 0.3s ease;
+		}
+
+			.floating-appointment-btn:hover {
+				background-color: #e5c68d;
+				color: #090909;
+				transform: translateY(-5px);
+				box-shadow: 0 6px 20px rgba(209, 178, 122, 0.6);
+				animation-play-state: paused;
+			}
+
+			.floating-appointment-btn i {
+				font-size: 20px;
+			}
+
+		/* Animation */
+		@keyframes float-bounce {
+			0%, 100% {
+				transform: translateY(0);
+			}
+
+			50% {
+				transform: translateY(-10px);
+			}
+		}
+
+		/* Mobile View - Make it smaller and circular */
+		@media (max-width: 768px) {
+			.floating-appointment-btn {
+				bottom: 20px;
+				right: 20px;
+				padding: 15px;
+				border-radius: 50%;
+				width: 60px;
+				height: 60px;
+				justify-content: center;
+			}
+
+				.floating-appointment-btn .btn-text {
+					display: none; /* Hide text on mobile */
+				}
+
+				.floating-appointment-btn i {
+					font-size: 24px;
+					margin: 0;
+				}
+			/* Make sure it doesn't hide the Back to Top button */
+			.back-to-top {
+				bottom: 90px !important;
+				right: 25px !important;
+			}
+		}
 	</style>
 </head>
 
@@ -200,8 +297,8 @@
 	<!-- Spinner End -->
 	<!-- Navbar Start -->
 	<nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
-		<a href="index.html" class="navbar-brand ms-4 ms-lg-0">
-			<h1 class="mb-0 text-primary text-uppercase"><!--<i class="fa fa-cut me-3"></i>-->Modern Salon</h1>
+		<a href="index.html" class="navbar-brand ms-4 ms-lg-0" aria-label="Modern Salon GentZ Home">
+			<img src="img/ms-logo.png" alt="Modern Salon GentZ - Hair, Beauty, Lifestyle" class="navbar-logo">
 		</a>
 		<button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
 			<span class="navbar-toggler-icon"></span>
@@ -215,7 +312,12 @@
 				<a href="price.html" class="nav-item nav-link active">Price List</a>
 				<a href="testimonial.html" class="nav-item nav-link">Reviews</a>
 				<a href="contact.html" class="nav-item nav-link">Contact</a>
+
+				<!-- ADDED: Appointment link specifically for mobile view inside the menu -->
+				<a href="appointment.html" class="nav-item nav-link d-block d-lg-none text-primary fw-bold mt-2">Book Appointment <i class="fa fa-arrow-right ms-2"></i></a>
 			</div>
+
+			<!-- This button stays hidden on mobile but shows on desktop -->
 			<a href="appointment.html" class="btn btn-primary rounded-0 py-2 px-lg-4 d-none d-lg-block">Appointment<i class="fa fa-arrow-right ms-3"></i></a>
 		</div>
 	</nav>
@@ -306,7 +408,7 @@
 
 			<!-- CTA -->
 			<div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.1s">
-				<a href="index.html#appointment" class="btn btn-primary py-3 px-4 me-2">Book Appointment <i class="fa fa-calendar-check ms-2"></i></a>
+				<a href="appointment.html" class="btn btn-primary py-3 px-4 me-2">Book Appointment <i class="fa fa-calendar-check ms-2"></i></a>
 				<a href="tel:+919789861660" class="btn btn-outline-light py-3 px-4"><i class="fa fa-phone-alt me-2"></i>Call Now</a>
 			</div>
 		</div>
@@ -342,7 +444,7 @@
 					<a class="btn btn-link" href="about.html">About Us</a>
 					<a class="btn btn-link" href="index.html#contact">Contact Us</a>
 					<a class="btn btn-link" href="service.html">Our Services</a>
-					<a class="btn btn-link" href="index.html#appointment">Book Appointment</a>
+					<a class="btn btn-link" href="appointment.html">Book Appointment</a>
 					<a class="btn btn-link" href="tel:+919789861660">Call the Salon</a>
 				</div>
 			</div>
@@ -363,6 +465,14 @@
 	<!-- Footer End -->
 	<!-- Back to Top -->
 	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+	<!-- ========================================= -->
+	<!-- FLOATING APPOINTMENT BUTTON HTML          -->
+	<!-- ========================================= -->
+	<a href="appointment.html" class="floating-appointment-btn" title="Book Appointment">
+		<i class="fa fa-calendar-alt"></i>
+		<span class="btn-text">Book Now</span>
+	</a>
 
 	<!-- JavaScript Libraries -->
 	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
