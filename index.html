@@ -72,7 +72,6 @@
 					color: var(--ms-gold) !important
 				}
 
-
 			/* Modern Salon GentZ navbar logo */
 			.navbar .navbar-brand {
 				display: flex;
@@ -816,11 +815,16 @@
 							<div class="row g-3">
 								<div class="col-md-6"><label class="form-label" for="apptName">Your Name *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptName" type="text" placeholder="Enter your name" required></div>
 								<div class="col-md-6"><label class="form-label" for="apptPhone">Mobile Number *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptPhone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digit mobile number" required></div>
-								<div class="col-md-6"><label class="form-label" for="apptService">Select Service *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptService" required><option value="">Loading all salon services...</option></select><small id="apptServicePrice" class="text-primary d-block mt-2"></small></div>
+								<div class="col-md-6">
+									<label class="form-label" for="apptService">Select Service *</label>
+									<select class="form-select bg-dark border-0 text-light py-3" id="apptService" required>
+										<option value="">Loading all salon services...</option>
+									</select>
+									<small id="apptServicePrice" class="text-primary d-block mt-2"></small>
+								</div>
 								<div class="col-md-6"><label class="form-label" for="apptStylist">Preferred Stylist *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptStylist" required><option value="ANY">Any Available Stylist</option></select></div>
 								<div class="col-md-6">
 									<label class="form-label" for="apptDate">Appointment Date *</label>
-									<!-- Added onclick="this.showPicker()" to open the calendar anywhere on click -->
 									<input class="form-control bg-dark border-0 text-light py-3" id="apptDate" type="date" required onclick="this.showPicker()">
 								</div>
 								<div class="col-md-6"><label class="form-label" for="apptTime">Available Time Slot *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptTime" required disabled><option value="">Choose date and service first</option></select></div>
@@ -1053,7 +1057,8 @@
 	<!-- Template Javascript -->
 	<script src="js/main.js"></script>
 
-	<script>(function () {
+	<script>
+(function () {
 		  // Paste the deployed Apps Script Web App URL ending in /exec here.
 			const API_URL = 'https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
 		  const SALON_WHATSAPP = '919789861660'; // salon's WhatsApp number
@@ -1276,7 +1281,8 @@
 
 		  setMinDate();
 		  loadInit();
-})();</script>
+})();
+	</script>
 </body>
 
 </html>

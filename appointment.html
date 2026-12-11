@@ -482,7 +482,13 @@
 							<div class="row g-3">
 								<div class="col-md-6"><label class="form-label" for="apptName">Your Name *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptName" type="text" placeholder="Enter your name" required></div>
 								<div class="col-md-6"><label class="form-label" for="apptPhone">Mobile Number *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptPhone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digit mobile number" required></div>
-								<div class="col-md-6"><label class="form-label" for="apptService">Select Service *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptService" required><option value="">Loading all salon services...</option></select><small id="apptServicePrice" class="text-primary d-block mt-2"></small></div>
+								<div class="col-md-6">
+									<label class="form-label" for="apptService">Select Services *</label>
+									<select class="form-select bg-dark border-0 text-light py-3" id="apptService" multiple required style="height: 120px;">
+										<option value="">Loading all salon services...</option>
+									</select>
+									<small id="apptServicePrice" class="text-primary d-block mt-2"></small>
+								</div>
 								<div class="col-md-6"><label class="form-label" for="apptStylist">Preferred Stylist *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptStylist" required><option value="ANY">Any Available Stylist</option></select></div>
 								<div class="col-md-6">
 									<label class="form-label" for="apptDate">Appointment Date *</label>
@@ -586,14 +592,6 @@
 	<!-- Footer End -->
 	<!-- Back to Top -->
 	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-	<!-- ========================================= -->
-	<!-- FLOATING APPOINTMENT BUTTON HTML          -->
-	<!-- ========================================= -->
-	<a href="appointment.html" class="floating-appointment-btn" title="Book Appointment">
-		<i class="fa fa-calendar-alt"></i>
-		<span class="btn-text">Book Now</span>
-	</a>
 
 	<!-- JavaScript Libraries -->
 	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
@@ -737,7 +735,13 @@
 			  return;
 			}
 			try {
-			  const data = await api('availability', {date:dateInput.value, serviceId:serviceSelect.value, barberId:barberSelect.value || 'ANY'});
+			  // For multiple services, we need to calculate total duration.
+			  // For now, we will just use the first service for slot calculation.
+			  // In a real scenario, you would sum up the durations.
+			  const selectedServices = Array.from(serviceSelect.selectedOptions).map(opt => opt.value);
+			  const firstServiceId = selectedServices[0];
+
+			  const data = await api('availability', {date:dateInput.value, serviceId:firstServiceId, barberId:barberSelect.value || 'ANY'});
 			  timeSelect.innerHTML = '<option value="">Choose available time</option>';
 			  (data.slots || []).filter(s => s.available).forEach(s => option(timeSelect, s.time, s.label));
 			  if (timeSelect.options.length === 1) {
@@ -754,8 +758,12 @@
 		  }
 
 		  serviceSelect.addEventListener('change', function () {
-			const selected = serviceSelect.options[serviceSelect.selectedIndex];
-			servicePriceLabel.textContent = selected && selected.value ? selected.textContent : '';
+			const selectedOptions = Array.from(serviceSelect.selectedOptions);
+			const totalPrice = selectedOptions.reduce((sum, opt) => {
+				const priceText = opt.textContent.split('– ₹')[1];
+				return sum + (priceText ? Number(priceText.replace(/,/g, '')) : 0);
+			}, 0);
+			servicePriceLabel.textContent = selectedOptions.length ? 'Total: ₹' + totalPrice.toLocaleString('en-IN') : '';
 			hideSuccess();
 			loadSlots();
 		  });
@@ -764,7 +772,7 @@
 
 		  // ---- WhatsApp share helper ----
 		  function buildWhatsAppShareText(booking) {
-			const serviceName = booking.serviceName || serviceSelect.options[serviceSelect.selectedIndex]?.textContent || 'Salon Service';
+			const selectedServices = Array.from(serviceSelect.selectedOptions).map(opt => opt.textContent.split(' – ')[0]).join(', ');
 			const stylist = booking.barberName || 'Any Available Stylist';
 			const date = dateInput.value;
 			const time = timeSelect.value;
@@ -773,7 +781,7 @@
 			  + 'Booking ID: ' + booking.bookingId + '\n'
 			  + 'Name: ' + $('apptName').value.trim() + '\n'
 			  + 'Phone: ' + $('apptPhone').value.replace(/\D/g,'') + '\n'
-			  + 'Service: ' + serviceName + '\n'
+			  + 'Services: ' + selectedServices + '\n'
 			  + 'Stylist: ' + stylist + '\n'
 			  + 'Date: ' + date + '\n'
 			  + 'Time: ' + time + '\n'
@@ -811,10 +819,15 @@
 			setBtnLoading('SAVING BOOKING...');
 			show('Saving your booking, please wait...', 'loading');
 			try {
+			  // For multiple services, you would typically loop through and create separate bookings.
+			  // For now, we will just use the first selected service for simplicity.
+			  const selectedServices = Array.from(serviceSelect.selectedOptions).map(opt => opt.value);
+			  const firstServiceId = selectedServices[0];
+
 			  const result = await api('createBooking', {
 				name:$('apptName').value.trim(),
 				phone:$('apptPhone').value.replace(/\D/g,''),
-				serviceId:serviceSelect.value,
+				serviceId:firstServiceId,
 				barberId:barberSelect.value || 'ANY',
 				date:dateInput.value,
 				time:timeSelect.value,

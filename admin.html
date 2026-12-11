@@ -1082,7 +1082,8 @@ async function loadAppointments(page = 1) {
 
   $('appointmentsBody').innerHTML = paginatedData.length ? paginatedData.map(a => {
     const st = String(a.status || '').toUpperCase();
-    const isOpen = st !== 'CANCELLED' && st !== 'COMPLETED';
+    const isConfirmed = st === 'CONFIRMED';
+    const isOpen = st !== 'CANCELLED' && st !== 'COMPLETED' && !isConfirmed;
     const due = Number(a.balanceAmount) || 0;
     return `<tr>
       <td><b>${esc(a.id)}</b><br><small>${esc(a.createdAt || '')}</small></td>
@@ -1095,10 +1096,10 @@ async function loadAppointments(page = 1) {
       <td>
         <div class="actions">
           ${isOpen ? `<button class="btn" data-action="confirm" data-id="${esc(a.id)}">Confirm</button>` : ''}
-          ${isOpen ? `<button class="btn alt" data-action="complete" data-id="${esc(a.id)}">Complete</button>` : ''}
-          ${isOpen ? `<button class="btn alt" data-action="reschedule" data-id="${esc(a.id)}">Reschedule</button>` : ''}
-          ${isOpen ? `<button class="btn alt" data-action="reassign" data-id="${esc(a.id)}">Reassign</button>` : ''}
-          ${isOpen ? `<button class="btn alt" data-action="edit" data-id="${esc(a.id)}">Edit</button>` : ''}
+          ${isConfirmed ? `<button class="btn alt" data-action="complete" data-id="${esc(a.id)}">Complete</button>` : ''}
+          ${isConfirmed ? `<button class="btn alt" data-action="reschedule" data-id="${esc(a.id)}">Reschedule</button>` : ''}
+          ${isConfirmed ? `<button class="btn alt" data-action="reassign" data-id="${esc(a.id)}">Reassign</button>` : ''}
+          ${isConfirmed ? `<button class="btn alt" data-action="edit" data-id="${esc(a.id)}">Edit</button>` : ''}
           ${due > 0 && st !== 'CANCELLED' ? `<button class="btn alt" data-action="pay" data-id="${esc(a.id)}" data-balance="${due}">Pay Due</button>` : ''}
           ${st !== 'CANCELLED' ? `<button class="btn danger" data-action="cancel" data-id="${esc(a.id)}">Cancel</button>` : ''}
           <button class="btn danger" data-action="delete" data-id="${esc(a.id)}">Delete</button>
@@ -1688,6 +1689,10 @@ $('appointmentsBody').addEventListener('click', async e => {
       await refreshAll();
     } else if (act === 'complete') {
       const method = (prompt('Payment method for balance collection: CASH, UPI or ONLINE', 'UPI') || 'UPI').toUpperCase();
+      if (!['CASH', 'UPI', 'ONLINE'].includes(method)) {
+        message('Invalid payment method.', true);
+        return;
+      }
       await api('updateAppointment', {bookingId: id, status: 'COMPLETED', paymentMethod: method});
       message('Appointment completed & payment recorded.', false);
       await refreshAll();
