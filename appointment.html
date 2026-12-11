@@ -3,10 +3,10 @@
 
 <head>
 	<meta charset="utf-8">
-	<title>Modern Salon | Look Good • Feel Great</title>
+	<title>Book Appointment | Modern Salon</title>
 	<meta content="width=device-width, initial-scale=1.0" name="viewport">
-	<meta content="Modern Salon, hair cut, hair styling, hair colour, facial, hair spa, head massage, Kallikuppam, Ambattur, Chennai" name="keywords">
-	<meta content="Modern Salon in Kallikuppam, Ambattur, Chennai. Haircuts, beard styling, hair colour, hair wash, hair spa, facial and head massage. Call +91 97898 61660." name="description">
+	<meta content="Modern Salon appointment, book haircut, hair colour booking, facial appointment, Kallikuppam, Ambattur, Chennai" name="keywords">
+	<meta content="Book an appointment at Modern Salon in Kallikuppam, Ambattur, Chennai. Choose your service, preferred stylist (Vijay or Siva) and available time slot. Call +91 97898 61660." name="description">
 
 	<!-- Favicon -->
 	<link href="img/mustache.png" rel="icon">
@@ -99,168 +99,15 @@
 			text-wrap: balance
 		}
 
-		.modern-price-menu h6 {
-			font-size: .95rem;
-			margin: 0;
-			text-transform: none;
-			color: #eee
-		}
-
-		.modern-price-menu span {
-			color: var(--ms-gold);
-			font-weight: 700;
-			white-space: nowrap
-		}
-
-		.modern-price-menu .border-bottom {
-			border-color: #45413a !important
-		}
-
-		.service-item {
-			border: 1px solid #332d23;
-			transition: .25s
-		}
-
-			.service-item:hover {
-				transform: translateY(-4px);
-				border-color: var(--ms-gold)
-			}
-
-		.team-item .bg-secondary {
-			border-top: 1px solid #5b4a30
-		}
-
 		.footer {
 			background: #101010 !important;
 			border-top: 1px solid #413522
 		}
 
-		#header-carousel .carousel-item {
-			min-height: 520px;
-			background: #090909
+		.page-header {
+			background: linear-gradient(90deg,#000d, #0009), url('img/carousel-1.jpg') center/cover no-repeat;
 		}
 
-			#header-carousel .carousel-item img {
-				height: 520px;
-				object-fit: cover;
-				opacity: .48
-			}
-
-		#header-carousel .carousel-caption {
-			background: linear-gradient(90deg,#000b,transparent);
-			inset: 0
-		}
-
-		#header-carousel h1 {
-			font-family: Georgia,serif;
-			letter-spacing: 1px
-		}
-
-		@media(max-width:767px) {
-			#header-carousel .carousel-item, #header-carousel .carousel-item img {
-				height: 430px;
-				min-height: 430px
-			}
-
-			.modern-price-menu h6 {
-				font-size: .82rem
-			}
-		}
-	</style>
-
-
-	<style>
-		.modern-price-row {
-			display: flex;
-			justify-content: space-between;
-			align-items: flex-start;
-			gap: 16px;
-			padding: 10px 0;
-			border-bottom: 1px solid #3b3b3b;
-			color: #f3f3f3
-		}
-
-			.modern-price-row strong {
-				color: #d1b27a;
-				white-space: nowrap;
-				font-weight: 700
-			}
-
-		.modern-price-image {
-			position: relative;
-			min-height: 100%;
-			overflow: hidden;
-			background: #080808
-		}
-
-			.modern-price-image > img {
-				display: block;
-				min-height: 100%;
-				height: 100%;
-				object-fit: cover;
-				object-position: center
-			}
-
-			.modern-price-image:after {
-				content: "";
-				position: absolute;
-				inset: 0;
-				background: linear-gradient(180deg,transparent 35%,rgba(0,0,0,.82))
-			}
-
-		.modern-price-image-caption {
-			position: absolute;
-			z-index: 2;
-			left: 9%;
-			right: 9%;
-			bottom: 9%;
-			text-align: center;
-			color: #fff
-		}
-
-			.modern-price-image-caption span {
-				letter-spacing: 5px;
-				color: #d1b27a;
-				font-size: 12px;
-				font-weight: 700
-			}
-
-			.modern-price-image-caption h2 {
-				font-family: Georgia,serif;
-				font-size: clamp(30px,4vw,48px);
-				line-height: 1.1;
-				margin: 15px 0
-			}
-
-			.modern-price-image-caption p {
-				letter-spacing: 4px;
-				font-size: 11px
-			}
-
-		@media(min-width:992px) {
-			.modern-price-image {
-				min-height: 100%
-			}
-
-				.modern-price-image > img {
-					position: absolute;
-					inset: 0
-				}
-		}
-
-		@media(max-width:991px) {
-			.modern-price-image {
-				height: 420px
-			}
-
-				.modern-price-image > img {
-					height: 420px !important
-				}
-		}
-	</style>
-
-
-	<style>
 		#appointment .form-control, #appointment .form-select {
 			border: 1px solid #444 !important;
 			border-radius: 0
@@ -284,27 +131,30 @@
 			place-items: center
 		}
 
-		/* ---- Service image (replaces icon) ---- */
-		.service-item .service-img-box {
-			width: 100px;
-			height: 100px;
-			flex-shrink: 0;
-			overflow: hidden;
-			border-radius: 0;
-			background: #050505
+		.info-card {
+			border: 1px solid #332d23;
+			transition: .25s;
+			height: 100%
 		}
 
-			.service-item .service-img-box img {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				display: block;
-				transition: .35s
+			.info-card:hover {
+				border-color: var(--ms-gold);
+				transform: translateY(-4px)
 			}
 
-		.service-item:hover .service-img-box img {
-			transform: scale(1.08)
-		}
+			.info-card .icon-box {
+				width: 60px;
+				height: 60px;
+				display: grid;
+				place-items: center;
+				background: #050505;
+				margin-bottom: 18px;
+			}
+
+				.info-card .icon-box i {
+					font-size: 22px;
+					color: var(--ms-gold)
+				}
 
 		/* ---- Success message (green, big) ---- */
 		.booking-success {
@@ -373,7 +223,7 @@
 			}
 		}
 
-		/* ---- Inline spinner ---- */
+		/* ---- Inline spinners ---- */
 		.slot-loader {
 			display: inline-block;
 			width: 14px;
@@ -412,7 +262,7 @@
 			color: #ffb3b8
 		}
 
-		/* ---- WhatsApp share box ---- */
+		/* ---- WhatsApp share block ---- */
 		.whatsapp-share-box {
 			display: none;
 			background: #151515;
@@ -451,7 +301,7 @@
 					color: #fff
 				}
 
-		/* Button spinner */
+		/* Button spinner (inside BOOK APPOINTMENT button) */
 		.btn .btn-loader {
 			display: inline-block;
 			width: 16px;
@@ -538,7 +388,6 @@
 			}
 		}
 	</style>
-
 </head>
 
 <body id="home">
@@ -559,7 +408,7 @@
 		</button>
 		<div class="collapse navbar-collapse" id="navbarCollapse">
 			<div class="navbar-nav ms-auto p-4 p-lg-0">
-				<a href="index.html" class="nav-item nav-link active">Home</a>
+				<a href="index.html" class="nav-item nav-link">Home</a>
 				<a href="about.html" class="nav-item nav-link">About</a>
 				<a href="service.html" class="nav-item nav-link">Services</a>
 				<a href="team.html" class="nav-item nav-link">Our Stylists</a>
@@ -576,241 +425,59 @@
 		</div>
 	</nav>
 	<!-- Navbar End -->
-	<!-- Carousel Start -->
-	<div class="container-fluid p-0 mb-5 wow fadeIn" data-wow-delay="0.1s">
-		<div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
-			<div class="carousel-inner">
-				<div class="carousel-item active">
-					<img class="w-100" src="img/carousel-1.jpg" alt="Image">
-					<div class="carousel-caption d-flex align-items-center justify-content-center text-start">
-						<div class="mx-sm-5 px-5" style="max-width: 900px;">
-							<h1 class="display-2 text-white text-uppercase mb-4 animated slideInDown">LOOK GOOD • FEEL GREAT</h1>
-							<h4 class="text-white text-uppercase mb-4 animated slideInDown"><i class="fa fa-map-marker-alt text-primary me-3"></i>MODERN SALON</h4>
-							<h4 class="text-white text-uppercase mb-4 animated slideInDown"><i class="fa fa-phone-alt text-primary me-3"></i>Senior Hair Stylists: Vijay & Siva</h4>
-						</div>
-					</div>
-				</div>
-				<div class="carousel-item">
-					<img class="w-100" src="img/carousel-2.jpg" alt="Image">
-					<div class="carousel-caption d-flex align-items-center justify-content-center text-start">
-						<div class="mx-sm-5 px-5" style="max-width: 900px;">
-							<h1 class="display-2 text-white text-uppercase mb-4 animated slideInDown">Beauty & Care Under One Roof</h1>
-							<h4 class="text-white text-uppercase mb-4 animated slideInDown"><i class="fa fa-map-marker-alt text-primary me-3"></i>MODERN SALON</h4>
-							<h4 class="text-white text-uppercase mb-4 animated slideInDown"><i class="fa fa-phone-alt text-primary me-3"></i>Senior Hair Stylists: Vijay & Siva</h4>
-						</div>
-					</div>
-				</div>
-			</div>
-			<button class="carousel-control-prev" type="button" data-bs-target="#header-carousel"
-					data-bs-slide="prev">
-				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-				<span class="visually-hidden">Previous</span>
-			</button>
-			<button class="carousel-control-next" type="button" data-bs-target="#header-carousel"
-					data-bs-slide="next">
-				<span class="carousel-control-next-icon" aria-hidden="true"></span>
-				<span class="visually-hidden">Next</span>
-			</button>
+	<!-- Page Header Start -->
+	<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+		<div class="container text-center py-5">
+			<h1 class="display-3 text-white text-uppercase mb-3 animated slideInDown">Book Appointment</h1>
+			<nav aria-label="breadcrumb animated slideInDown">
+				<ol class="breadcrumb justify-content-center text-uppercase mb-0">
+					<li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+					<li class="breadcrumb-item text-primary active" aria-current="page">Appointment</li>
+				</ol>
+			</nav>
 		</div>
 	</div>
-	<!-- Carousel End -->
-	<!-- About Start -->
-	<div id="about" class="container-xxl py-5">
+	<!-- Page Header End -->
+	<!-- Info Cards Start -->
+	<div class="container-xxl pb-4 wow fadeInUp" data-wow-delay="0.1s">
 		<div class="container">
-			<div class="row g-5">
-				<div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
-					<div class="d-flex flex-column">
-						<img class="img-fluid w-75 align-self-end" src="img/vijay.png" alt="">
-						<div class="w-50 bg-secondary p-5" style="margin-top: -25%;">
-							<h1 class="text-uppercase text-primary mb-3">MODERN</h1>
-							<h2 class="text-uppercase mb-0">SALON</h2>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
-					<p class="d-inline-block bg-secondary text-primary py-1 px-4">About Us</p>
-					<h1 class="text-uppercase mb-4">Professional Hair & Beauty Care Under One Roof</h1>
-					<p>Modern Salon offers hair cutting and styling, clean shave, beard trimming, hair colouring, hair wash and hair spa services. The salon also provides facial care and head massage options.</p>
-					<p class="mb-4">Choose from the listed services and prices, then book an appointment with Vijay or Siva. For current availability or service details, call +91 97898 61660.</p>
-					<div class="row g-4">
-						<div class="col-md-6">
-							<h3 class="text-uppercase mb-3">Our Promise</h3>
-							<p class="mb-0">Haircuts, clean shave, beard trim and beard styling, with service options for men and kids.</p>
-						</div>
-						<div class="col-md-6">
-							<h3 class="text-uppercase mb-3">Our Team</h3>
-							<p class="mb-0">Vijay and Siva are the hair stylists listed for appointments at Modern Salon.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- About End -->
-	<!-- Service Start -->
-	<div id="service" class="container-xxl py-5">
-		<div class="container">
-			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-				<p class="d-inline-block bg-secondary text-primary py-1 px-4">Services</p>
-				<h1 class="text-uppercase">Professional Salon Services</h1>
-			</div>
 			<div class="row g-4">
-				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-					<div class="service-item position-relative overflow-hidden bg-secondary d-flex h-100 p-5 ps-0">
-						<div class="service-img-box">
-							<img src="img/service-1.jpg" alt="Hair Cut & Styling">
-						</div>
-						<div class="ps-4">
-							<h3 class="text-uppercase mb-3">Hair Cut & Styling</h3>
-							<p>Men’s and kids’ haircuts, clean shave, beard trim and beard styling.</p>
-							<a href="price.html" class="text-uppercase text-primary">View Price List</a>
-						</div>
-						<a class="btn btn-square" href="appointment.html"><i class="fa fa-plus text-primary"></i></a>
+				<div class="col-lg-4 col-md-6">
+					<div class="info-card bg-secondary p-4 p-md-5">
+						<div class="icon-box"><i class="fa fa-user"></i></div>
+						<h5 class="text-uppercase mb-2">Senior Hair Stylists</h5>
+						<p class="text-light mb-0">Vijay &amp; Siva</p>
 					</div>
 				</div>
-				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-					<div class="service-item position-relative overflow-hidden bg-secondary d-flex h-100 p-5 ps-0">
-						<div class="service-img-box">
-							<img src="img/service-2.jpg" alt="Hair Colour">
-						</div>
-						<div class="ps-4">
-							<h3 class="text-uppercase mb-3">Hair Colour</h3>
-							<p>L’Oréal, Garnier, Nyomi, Black Henna and Streax hair colour options.</p>
-							<a href="price.html" class="text-uppercase text-primary">View Price List</a>
-						</div>
-						<a class="btn btn-square" href="appointment.html"><i class="fa fa-plus text-primary"></i></a>
+				<div class="col-lg-4 col-md-6">
+					<div class="info-card bg-secondary p-4 p-md-5">
+						<div class="icon-box"><i class="fa fa-phone"></i></div>
+						<h5 class="text-uppercase mb-2">Call / WhatsApp</h5>
+						<a href="tel:+919789861660" class="text-primary mb-0 d-block">+91 97898 61660</a>
 					</div>
 				</div>
-				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-					<div class="service-item position-relative overflow-hidden bg-secondary d-flex h-100 p-5 ps-0">
-						<div class="service-img-box">
-							<img src="img/service-3.jpg" alt="Facial">
-						</div>
-						<div class="ps-4">
-							<h3 class="text-uppercase mb-3">Facial</h3>
-							<p>Gold and fruit facial, diamond bleach, D-TAN, face scrub and face massage.</p>
-							<a href="price.html" class="text-uppercase text-primary">View Price List</a>
-						</div>
-						<a class="btn btn-square" href="appointment.html"><i class="fa fa-plus text-primary"></i></a>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-					<div class="service-item position-relative overflow-hidden bg-secondary d-flex h-100 p-5 ps-0">
-						<div class="service-img-box">
-							<img src="img/service-4.jpg" alt="Hair Wash">
-						</div>
-						<div class="ps-4">
-							<h3 class="text-uppercase mb-3">Hair Wash</h3>
-							<p>Hair wash service listed at ₹50.</p>
-							<a href="price.html" class="text-uppercase text-primary">View Price List</a>
-						</div>
-						<a class="btn btn-square" href="appointment.html"><i class="fa fa-plus text-primary"></i></a>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-					<div class="service-item position-relative overflow-hidden bg-secondary d-flex h-100 p-5 ps-0">
-						<div class="service-img-box">
-							<img src="img/service-5.jpg" alt="Hair Spa">
-						</div>
-						<div class="ps-4">
-							<h3 class="text-uppercase mb-3">Hair Spa</h3>
-							<p>L’Oréal hair spa service.</p>
-							<a href="price.html" class="text-uppercase text-primary">View Price List</a>
-						</div>
-						<a class="btn btn-square" href="appointment.html"><i class="fa fa-plus text-primary"></i></a>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-					<div class="service-item position-relative overflow-hidden bg-secondary d-flex h-100 p-5 ps-0">
-						<div class="service-img-box">
-							<img src="img/service-6.jpg" alt="Head Massage">
-						</div>
-						<div class="ps-4">
-							<h3 class="text-uppercase mb-3">Head Massage</h3>
-							<p>Head massage options with Olive Oil, Gingelly Oil and Navaratna Oil.</p>
-							<a href="price.html" class="text-uppercase text-primary">View Price List</a>
-						</div>
-						<a class="btn btn-square" href="appointment.html"><i class="fa fa-plus text-primary"></i></a>
+				<div class="col-lg-4 col-md-6">
+					<div class="info-card bg-secondary p-4 p-md-5">
+						<div class="icon-box"><i class="fa fa-map-marker-alt"></i></div>
+						<h5 class="text-uppercase mb-2">Find Us</h5>
+						<p class="text-light mb-0">232, Ambattur Red Hills Rd, Gangai Nagar, Kallikuppam, Ambattur, Chennai 600053</p>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-	<!-- Service End -->
-	<!-- Price Start -->
-	<div id="price" class="container-xxl py-5">
-		<div class="container">
-			<div class="text-center mx-auto mb-5" style="max-width:650px">
-				<p class="d-inline-block bg-secondary text-primary py-1 px-4">PRICE LIST</p>
-				<h1 class="text-uppercase">Modern Salon Services & Prices</h1>
-				<p class="text-light">Look Good • Feel Great</p>
-			</div>
-			<div class="row g-0 align-items-stretch">
-				<div class="col-lg-6">
-					<div class="bg-secondary h-100 d-flex flex-column p-4 p-md-5">
-						<h4 class="text-primary text-uppercase mb-3">Hair Cut & Styling</h4>
-						<div class="modern-price-row"><span>Hair Cut Men</span><strong>₹150</strong></div>
-						<div class="modern-price-row"><span>Hair Cut Kids</span><strong>₹130</strong></div>
-						<div class="modern-price-row"><span>Clean Shave</span><strong>₹80</strong></div>
-						<div class="modern-price-row"><span>Beard Trim</span><strong>₹100</strong></div>
-						<div class="modern-price-row"><span>Beard Styles</span><strong>₹120</strong></div>
-						<div class="modern-price-row"><span>Hair Cut and Clean Shave</span><strong>₹200</strong></div>
-						<div class="modern-price-row"><span>Hair Cut and Beard Styles</span><strong>₹230</strong></div>
-
-						<h4 class="text-primary text-uppercase mt-4 mb-3">Hair Colour</h4>
-						<div class="modern-price-row"><span>L’Oréal Black</span><strong>₹400</strong></div>
-						<div class="modern-price-row"><span>Dark Brown</span><strong>₹500</strong></div>
-						<div class="modern-price-row"><span>Garnier Black</span><strong>₹250</strong></div>
-						<div class="modern-price-row"><span>Garnier Burgundy</span><strong>₹350</strong></div>
-						<div class="modern-price-row"><span>Nyomi Fruit Gel Black</span><strong>₹200</strong></div>
-						<div class="modern-price-row"><span>Black Henna</span><strong>₹150</strong></div>
-						<div class="modern-price-row"><span>Streax Hair Colours</span><strong>₹350</strong></div>
-						<div class="modern-price-row"><span>Hair Wash</span><strong>₹50</strong></div>
-						<div class="modern-price-row"><span>Hair Spa (L’Oréal)</span><strong>₹500</strong></div>
-
-						<h4 class="text-primary text-uppercase mt-4 mb-3">Facial</h4>
-						<div class="modern-price-row"><span>Gold Facial (Lotus)</span><strong>₹1,500</strong></div>
-						<div class="modern-price-row"><span>Fruit Facial</span><strong>₹600</strong></div>
-						<div class="modern-price-row"><span>Diamond Bleach (VLCC)</span><strong>₹400</strong></div>
-						<div class="modern-price-row"><span>D-TAN (Raaga)</span><strong>₹300</strong></div>
-						<div class="modern-price-row"><span>Face Scrub</span><strong>₹100</strong></div>
-						<div class="modern-price-row"><span>Face Massage</span><strong>₹250</strong></div>
-
-						<h4 class="text-primary text-uppercase mt-4 mb-3">Head Massage</h4>
-						<div class="modern-price-row"><span>Olive Oil</span><strong>₹400</strong></div>
-						<div class="modern-price-row"><span>Gingelly Oil</span><strong>₹300</strong></div>
-						<div class="modern-price-row"><span>Navaratna Oil</span><strong>₹250</strong></div>
-						<small class="text-light mt-3">All prices are in Indian Rupees (INR).</small>
-						<a href="price.html" class="btn btn-primary mt-4 align-self-start">View Full Price List <i class="fa fa-arrow-right ms-2"></i></a>
-					</div>
-				</div>
-				<div class="col-lg-6">
-					<div class="modern-price-image h-100">
-						<img src="img/price.jpg" alt="Modern Salon professional hair styling service" class="img-fluid w-100 h-100">
-						<div class="modern-price-image-caption">
-							<span>MODERN SALON</span>
-							<h2>Beauty & Care<br>Under One Roof</h2>
-							<p>LOOK GOOD • FEEL GREAT</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- Price End -->
+	<!-- Info Cards End -->
 	<!-- Appointment Booking Start -->
 	<div id="appointment" class="container-xxl py-5">
 		<div class="container">
-			<div class="row g-5 align-items-center">
-				<div class="col-lg-5">
-					<p class="d-inline-block bg-secondary text-primary py-1 px-4">BOOK YOUR VISIT</p>
-					<h1 class="text-uppercase mb-4">Make An Appointment</h1>
-					<p class="text-light mb-4">Choose your service, preferred stylist and an available time slot. Your booking is saved in the salon's cloud.</p>
-					<div class="d-flex align-items-center mb-3"><div class="btn-square bg-secondary flex-shrink-0 me-3"><i class="fa fa-user text-primary"></i></div><div><strong>Senior Hair Stylists</strong><br><span class="text-light">Vijay &amp; Siva</span></div></div>
-					<div class="d-flex align-items-center mb-3"><div class="btn-square bg-secondary flex-shrink-0 me-3"><i class="fa fa-phone text-primary"></i></div><div><strong>Call / WhatsApp</strong><br><a href="tel:+919789861660">+91 97898 61660</a></div></div>
-				</div>
-				<div class="col-lg-7">
-					<div class="bg-secondary p-4 p-md-5">
+			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 650px;">
+				<p class="d-inline-block bg-secondary text-primary py-1 px-4">BOOK YOUR VISIT</p>
+				<h1 class="text-uppercase">Make An Appointment</h1>
+				<p class="text-light mb-0">Choose your service, preferred stylist and an available time slot. Your booking is saved in the salon's server.</p>
+			</div>
+			<div class="row g-5 align-items-center justify-content-center">
+				<div class="col-lg-8">
+					<div class="bg-secondary p-4 p-md-5 wow fadeInUp" data-wow-delay="0.3s">
 						<form id="modernAppointmentForm">
 							<div class="row g-3">
 								<div class="col-md-6"><label class="form-label" for="apptName">Your Name *</label><input class="form-control bg-dark border-0 text-light py-3" id="apptName" type="text" placeholder="Enter your name" required></div>
@@ -831,7 +498,7 @@
 								<div class="col-12"><label class="form-label" for="apptNotes">Additional Notes</label><textarea class="form-control bg-dark border-0 text-light py-3" id="apptNotes" rows="3" placeholder="Any special request (optional)"></textarea></div>
 								<div class="col-12">
 									<button class="btn btn-primary w-100 py-3" id="apptSubmit" type="submit">BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i></button>
-									<small class="d-block text-light mt-3">Live slot availability. Bookings are saved in cloud.</small>
+									<small class="d-block text-light mt-3">Live slot availability. Bookings are saved in server.</small>
 									<div id="apptFeedback" class="mt-2" aria-live="polite"></div>
 								</div>
 							</div>
@@ -846,7 +513,7 @@
 							</a>
 						</div>
 
-						<!-- WhatsApp share box -->
+						<!-- WhatsApp Share Section -->
 						<div id="whatsappShareBox" class="whatsapp-share-box">
 							<span class="wa-title"><i class="fab fa-whatsapp me-2"></i>Send Your Booking ID on WhatsApp</span>
 							<a href="#" id="whatsappShareLink" class="btn-wa" target="_blank" rel="noopener">
@@ -859,133 +526,20 @@
 		</div>
 	</div>
 	<!-- Appointment Booking End -->
-	<!-- Team Start -->
-	<div id="team" class="container-xxl py-5">
+	<!-- CTA Start -->
+	<div class="container-xxl py-5">
 		<div class="container">
-			<div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-				<p class="d-inline-block bg-secondary text-primary py-1 px-4">Our Barber</p>
-				<h1 class="text-uppercase">Meet Our Hair Stylists</h1>
-			</div>
-			<div class="row g-4">
-				<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-					<div class="team-item">
-						<div class="team-img position-relative overflow-hidden">
-							<img class="img-fluid" src="img/vijay.png" alt="">
-							<div class="team-social">
-								<a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-							</div>
-						</div>
-						<div class="bg-secondary text-center p-4">
-							<h5 class="text-uppercase">Vijay</h5>
-							<span class="text-primary">Senior Hair Stylist</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-					<div class="team-item">
-						<div class="team-img position-relative overflow-hidden">
-							<img class="img-fluid" src="img/siva.png" alt="">
-							<div class="team-social">
-								<a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-							</div>
-						</div>
-						<div class="bg-secondary text-center p-4">
-							<h5 class="text-uppercase">Siva</h5>
-							<span class="text-primary">Hair Stylist</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6 wow fadeInUp d-none" data-wow-delay="0.5s">
-					<div class="team-item">
-						<div class="team-img position-relative overflow-hidden">
-							<img class="img-fluid" src="img/team-3.jpg" alt="">
-							<div class="team-social">
-								<a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-							</div>
-						</div>
-						<div class="bg-secondary text-center p-4">
-							<h5 class="text-uppercase">Vijay</h5>
-							<span class="text-primary">Senior Hair Stylist</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6 wow fadeInUp d-none" data-wow-delay="0.7s">
-					<div class="team-item">
-						<div class="team-img position-relative overflow-hidden">
-							<img class="img-fluid" src="img/team-4.jpg" alt="">
-							<div class="team-social">
-								<a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-twitter"></i></a>
-								<a class="btn btn-square" href=""><i class="fab fa-instagram"></i></a>
-							</div>
-						</div>
-						<div class="bg-secondary text-center p-4">
-							<h5 class="text-uppercase">Vijay</h5>
-							<span class="text-primary">Senior Hair Stylist</span>
-						</div>
-					</div>
-				</div>
+			<div class="bg-secondary text-center p-5 wow fadeInUp" data-wow-delay="0.1s">
+				<h1 class="text-uppercase mb-3">Prefer To Book By Phone?</h1>
+				<p class="text-light mb-4">Call us directly and we'll find a time that works for you.</p>
+				<a href="tel:+919789861660" class="btn btn-primary py-3 px-4 me-2"><i class="fa fa-phone-alt me-2"></i>Call Now</a>
+				<a href="https://wa.me/919789861660" class="btn btn-outline-light py-3 px-4" target="_blank" rel="noopener"><i class="fab fa-whatsapp me-2"></i>WhatsApp</a>
 			</div>
 		</div>
 	</div>
-	<!-- Team End -->
-	<!-- Working Hours Start -->
-	<div id="hours" class="container-xxl py-5">
-		<div class="container">
-			<div class="row g-0 align-items-stretch">
-				<div class="col-lg-6"><img class="img-fluid h-100 w-100" src="img/open.jpg" alt="Modern Salon"></div>
-				<div class="col-lg-6">
-					<div class="bg-secondary h-100 d-flex flex-column justify-content-center p-5">
-						<p class="d-inline-flex bg-dark text-primary py-1 px-4 me-auto">VISIT OR CALL</p>
-						<h1 class="text-uppercase mb-4">Plan Your Salon Visit</h1>
-						<p>For current opening hours and appointment availability, please contact Modern Salon before visiting.</p>
-						<a class="btn btn-primary align-self-start py-3 px-4" href="tel:+919789861660"><i class="fa fa-phone-alt me-2"></i>Call +91 97898 61660</a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- Working Hours End -->
-	<!-- Testimonial Start -->
-	<div id="testimonial" class="container-xxl py-5">
-		<div class="container">
-			<div class="text-center mx-auto mb-5" style="max-width:600px;">
-				<p class="d-inline-block bg-secondary text-primary py-1 px-4">Customer Reviews</p>
-				<h1 class="text-uppercase">What Our Customers Say</h1>
-				<p class="text-light">Customer feedback from the salon's public Google review listing.</p>
-			</div>
-			<div class="row g-4 justify-content-center">
-				<div class="col-md-4">
-					<div class="testimonial-item text-center h-100 p-4 bg-secondary">
-						<p class="fs-5">“Good😎”</p><small class="text-light">Google customer review</small>
-					</div>
-				</div>
-				<div class="col-md-4">
-					<div class="testimonial-item text-center h-100 p-4 bg-secondary">
-						<p class="fs-5">“Good”</p><small class="text-light">Google customer review</small>
-					</div>
-				</div>
-				<div class="col-md-4">
-					<div class="testimonial-item text-center h-100 p-4 bg-secondary">
-						<p class="fs-5">“இங்கு உள்ள சேவை எனக்கு மிகவும் திருப்தி அளிக்கிறது...”</p><small class="text-light">Google customer review</small>
-					</div>
-				</div>
-			</div>
-			<div class="text-center mt-4">
-				<a class="btn btn-primary px-4 py-2" href="https://www.google.com/maps/search/?api=1&amp;query=Modern+Salon+232+Ambattur+Red+Hills+Road+Kallikuppam+Chennai" target="_blank" rel="noopener">READ ORIGINAL GOOGLE REVIEWS</a>
-				<p class="text-light mt-2"><small>Reviewer names are not included because verified names were not available in the supplied source.</small></p>
-			</div>
-		</div>
-	</div>
-	<!-- Testimonial End -->
+	<!-- CTA End -->
 	<!-- Footer Start -->
-	<div id="contact" class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+	<div class="container-fluid bg-secondary text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
 		<div class="container py-5">
 			<div class="row g-5">
 				<div class="col-lg-6 col-md-6">
@@ -1076,7 +630,7 @@
 		  const whatsappShareBox = $('whatsappShareBox');
 		  const whatsappShareLink = $('whatsappShareLink');
 
-		  // ---- inline feedback ----
+		  // ---- helper: inline feedback (with spinner for "loading") ----
 		  function show(message, type) {
 			feedback.innerHTML = '';
 			feedback.className = 'mt-2';
@@ -1097,6 +651,7 @@
 			}
 		  }
 
+		  // ---- helper: button spinner ----
 		  function setBtnLoading(text) {
 			submitButton.disabled = true;
 			submitButton.innerHTML = '<span class="btn-loader"></span>' + text;
@@ -1105,6 +660,8 @@
 			submitButton.disabled = false;
 			submitButton.innerHTML = 'BOOK APPOINTMENT <i class="fa fa-calendar-check ms-2"></i>';
 		  }
+
+		  // ---- helper: hide success + share boxes ----
 		  function hideSuccess() {
 			successBox.classList.remove('show');
 			whatsappShareBox.classList.remove('show');
@@ -1158,7 +715,7 @@
 			  });
 			  if (!services.length) {
 				serviceSelect.innerHTML = '<option value="">No active services available</option>';
-				show('No active services found in cloud. Add or activate services in the admin dashboard.', 'error');
+				show('No active services found in server. Add or activate services in the admin dashboard.', 'error');
 			  } else {
 				show('', '');
 			  }
@@ -1177,10 +734,12 @@
 		  }
 
 		  async function loadSlots() {
+			// Show a spinner in the time select while loading
 			timeSelect.disabled = true;
 			timeSelect.innerHTML = '<option value="">⏳ Loading available slots...</option>';
 			if (!dateInput.value || !serviceSelect.value) {
-			  timeSelect.innerHTML = '<option value="">Choose service and date first</option>'; return;
+			  timeSelect.innerHTML = '<option value="">Choose service and date first</option>';
+			  return;
 			}
 			try {
 			  // For multiple services, we need to calculate total duration.
@@ -1218,6 +777,7 @@
 		  barberSelect.addEventListener('change', function () { hideSuccess(); loadSlots(); });
 		  dateInput.addEventListener('change', function () { hideSuccess(); loadSlots(); });
 
+		  // ---- WhatsApp share helper ----
 		  function buildWhatsAppShareText(booking) {
 			const selectedServices = Array.from(serviceSelect.selectedOptions).map(opt => opt.textContent.split(' – ')[0]).join(', ');
 			const stylist = booking.barberName || 'Any Available Stylist';
@@ -1237,18 +797,21 @@
 
 		  function showSuccess(booking) {
 			hideSuccess();
+			// big green box
 			successDetails.innerHTML =
 			  'Booking ID: <strong>' + booking.bookingId + '</strong><br>'
 			  + 'Stylist: <strong>' + (booking.barberName || 'Any Available Stylist') + '</strong><br>'
 			  + 'Date: <strong>' + dateInput.value + '</strong> &nbsp; Time: <strong>' + timeSelect.value + '</strong>';
 			successBox.classList.add('show');
 
+			// WhatsApp share link
 			const waText = encodeURIComponent(buildWhatsAppShareText(booking));
 			const waUrl = 'https://wa.me/' + SALON_WHATSAPP + '?text=' + waText;
 			whatsappShareBtn.href = waUrl;
 			whatsappShareLink.href = waUrl;
 			whatsappShareBox.classList.add('show');
 
+			// feedback also
 			show('Booking saved successfully. Booking ID: ' + booking.bookingId, 'success');
 		  }
 
@@ -1263,6 +826,8 @@
 			setBtnLoading('SAVING BOOKING...');
 			show('Saving your booking, please wait...', 'loading');
 			try {
+			  // For multiple services, you would typically loop through and create separate bookings.
+			  // For now, we will just use the first selected service for simplicity.
 			  const selectedServices = Array.from(serviceSelect.selectedOptions).map(opt => opt.value);
 			  const firstServiceId = selectedServices[0];
 
@@ -1275,6 +840,7 @@
 				time:timeSelect.value,
 				notes:$('apptNotes').value.trim()
 			  });
+			  // build a booking object we can reuse
 			  const selected = serviceSelect.options[serviceSelect.selectedIndex];
 			  const booking = {
 				bookingId: result.bookingId,
