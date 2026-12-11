@@ -492,7 +492,6 @@
 								<div class="col-md-6"><label class="form-label" for="apptStylist">Preferred Stylist *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptStylist" required><option value="ANY">Any Available Stylist</option></select></div>
 								<div class="col-md-6">
 									<label class="form-label" for="apptDate">Appointment Date *</label>
-									<!-- Added onclick="this.showPicker()" to open the calendar anywhere on click -->
 									<input class="form-control bg-dark border-0 text-light py-3" id="apptDate" type="date" required onclick="this.showPicker()">
 								</div>
 								<div class="col-md-6"><label class="form-label" for="apptTime">Available Time Slot *</label><select class="form-select bg-dark border-0 text-light py-3" id="apptTime" required disabled><option value="">Choose date and service first</option></select></div>
@@ -593,6 +592,14 @@
 	<!-- Back to Top -->
 	<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
 
+	<!-- ========================================= -->
+	<!-- FLOATING APPOINTMENT BUTTON HTML          -->
+	<!-- ========================================= -->
+	<a href="appointment.html" class="floating-appointment-btn" title="Book Appointment">
+		<i class="fa fa-calendar-alt"></i>
+		<span class="btn-text">Book Now</span>
+	</a>
+
 	<!-- JavaScript Libraries -->
 	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -608,7 +615,7 @@
 (function () {
 		  // Paste the deployed Apps Script Web App URL ending in /exec here.
 			const API_URL = 'https://script.google.com/macros/s/AKfycbzGuH7FFtsGWZbAlHVhbFQ7P7b4MX-rlu6yJdgHnlQPQ40miBacE4zT-gjZ0YLgRa8d/exec';
-		  const SALON_WHATSAPP = '919789861660'; // salon's WhatsApp number (country code + number)
+		  const SALON_WHATSAPP = '919789861660'; // salon's WhatsApp number
 
 		  const form = document.getElementById('modernAppointmentForm');
 		  if (!form) return;
